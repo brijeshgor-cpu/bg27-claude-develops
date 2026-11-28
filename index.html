@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BG27 Develops</title>
+<meta name="description" content="Projects designed by Bobby G: BG27 Getaway Driver and BG27 Music Mix.">
+<meta name="theme-color" content="#0d0b14">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(1200px 600px at 15% -10%,#3a1430 0%,transparent 60%),radial-gradient(900px 500px at 100% 0%,#102a4a 0%,transparent 55%),#0d0b14;color:#f4f1f7;font-family:Inter,system-ui,sans-serif;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom))}
+.wrap{max-width:1040px;margin:0 auto}
+header{text-align:center;margin:18px 0 34px}
+.tag{display:inline-block;font-family:"Russo One",sans-serif;letter-spacing:6px;color:#ffd34d;border:2px solid rgba(255,211,77,.45);border-radius:10px;padding:6px 14px 6px 20px;font-size:15px;background:rgba(255,211,77,.07)}
+h1{font-family:"Russo One",sans-serif;font-size:clamp(40px,9vw,76px);line-height:1;margin:14px 0 10px;background:linear-gradient(180deg,#ffffff 30%,#ff7a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:rgba(244,241,247,.72);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+a.card{display:block;text-decoration:none;color:inherit;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.45);border-color:rgba(255,211,77,.55);outline:none}
+.shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.shot img,.shot svg{width:100%;height:100%;display:block;object-fit:cover}
+.play{position:absolute;right:12px;top:12px;font-weight:800;font-size:13px;letter-spacing:.5px;padding:8px 14px;border-radius:999px;background:#ffd34d;color:#241a00;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.info{padding:16px 18px 18px}
+.info h2{font-family:"Russo One",sans-serif;font-size:22px;margin-bottom:6px}
+.info p{color:rgba(244,241,247,.72);font-size:14.5px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(244,241,247,.85)}
+footer{text-align:center;margin-top:40px;color:rgba(244,241,247,.55);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="tag">BG27</div>
+    <h1>BG27 Develops</h1>
+    <p class="sub">Games and music projects designed by Bobby G</p>
+  </header>
+  <main class="grid">
+    <a class="card" href="https://brijeshgor-cpu.github.io/bg27-getaway/" aria-label="Play BG27 Getaway Driver">
+      <div class="shot"><img src="getaway.webp" alt="BG27 Getaway Driver gameplay: red convertible racing down a coastal highway at sunset" loading="lazy"><span class="play">PLAY ▶</span></div>
+      <div class="info"><h2>BG27 Getaway Driver</h2><p>Retro arcade police chase. Dodge cops, traffic and roadblocks, pick a route at every fork and climb the league.</p>
+        <div class="chips"><span>Police Chase</span><span>Daily Challenge</span><span>Arcade</span><span>Leaderboard</span></div></div>
+    </a>
+    <a class="card" href="https://bg27.inquisitivealto3.chatgpt.site" aria-label="Open BG27 Music Mix">
+      <div class="shot">
+        <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BG27 Music Mix TV-style player">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1230"/><stop offset="1" stop-color="#140a18"/></linearGradient>
+            <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".55" stop-color="#c2366e"/><stop offset="1" stop-color="#3b1450"/></linearGradient>
+            <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="rgba(0,0,0,.18)"/></pattern>
+          </defs>
+          <rect width="960" height="540" fill="url(#bg)"/>
+          <rect x="150" y="48" width="660" height="400" rx="34" fill="#1c1020" stroke="#4a2a52" stroke-width="6"/>
+          <rect x="186" y="80" width="500" height="336" rx="22" fill="url(#scr)"/>
+          <circle cx="436" cy="300" r="70" fill="#ffd27a" opacity=".9"/>
+          <g fill="#2a0f2e"><rect x="186" y="300" width="500" height="10" opacity=".55"/><rect x="186" y="322" width="500" height="14" opacity=".6"/><rect x="186" y="350" width="500" height="66"/></g>
+          <g fill="#2a0f2e"><rect x="230" y="250" width="26" height="100"/><rect x="262" y="226" width="34" height="124"/><rect x="560" y="236" width="30" height="114"/><rect x="596" y="210" width="40" height="140"/><path d="M300 350 L300 262 L330 240 L360 262 L360 350Z"/></g>
+          <rect x="186" y="80" width="500" height="336" rx="22" fill="url(#scan)"/>
+          <rect x="206" y="98" width="196" height="38" rx="8" fill="rgba(0,0,0,.45)"/>
+          <text x="222" y="124" font-family="Russo One,Inter,sans-serif" font-size="20" fill="#7dffb0">CH 01 · Bobby's Mix</text>
+          <g transform="translate(212 372)">
+            <rect width="226" height="30" rx="15" fill="rgba(0,0,0,.45)"/>
+            <path d="M18 9 L18 21 L28 15Z" fill="#fff"/><rect x="40" y="9" width="4" height="12" fill="#fff"/><rect x="48" y="9" width="4" height="12" fill="#fff"/>
+            <rect x="66" y="13" width="146" height="4" rx="2" fill="rgba(255,255,255,.3)"/><rect x="66" y="13" width="88" height="4" rx="2" fill="#ffd34d"/>
+          </g>
+          <g transform="translate(712 96)">
+            <circle cx="40" cy="40" r="30" fill="#2b1a30" stroke="#6a4a72" stroke-width="4"/><line x1="40" y1="40" x2="58" y2="24" stroke="#ffd34d" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="40" cy="120" r="22" fill="#2b1a30" stroke="#6a4a72" stroke-width="4"/>
+            <g fill="#ffd34d"><path d="M40 108 L50 124 L30 124Z"/></g>
+            <circle cx="40" cy="180" r="22" fill="#2b1a30" stroke="#6a4a72" stroke-width="4"/>
+            <g fill="#ffd34d"><path d="M40 192 L50 176 L30 176Z"/></g>
+            <g fill="#4a2a52"><rect x="14" y="230" width="52" height="5" rx="2"/><rect x="14" y="242" width="52" height="5" rx="2"/><rect x="14" y="254" width="52" height="5" rx="2"/><rect x="14" y="266" width="52" height="5" rx="2"/></g>
+          </g>
+          <rect x="250" y="448" width="40" height="40" fill="#1c1020"/><rect x="670" y="448" width="40" height="40" fill="#1c1020"/>
+          <g font-family="Inter,sans-serif" font-weight="600" font-size="17" fill="#f4f1f7">
+            <rect x="96" y="494" width="182" height="34" rx="17" fill="rgba(255,255,255,.1)"/><text x="187" y="517" text-anchor="middle">Mumbai Monsoon</text>
+            <rect x="290" y="494" width="84" height="34" rx="17" fill="rgba(255,255,255,.1)"/><text x="332" y="517" text-anchor="middle">Kutch</text>
+            <rect x="386" y="494" width="244" height="34" rx="17" fill="rgba(255,255,255,.1)"/><text x="508" y="517" text-anchor="middle">Bangalore 90s Cinema</text>
+            <rect x="642" y="494" width="84" height="34" rx="17" fill="rgba(255,255,255,.1)"/><text x="684" y="517" text-anchor="middle">Delhi</text>
+            <rect x="738" y="494" width="126" height="34" rx="17" fill="rgba(255,255,255,.1)"/><text x="801" y="517" text-anchor="middle">Chennai</text>
+          </g>
+        </svg>
+        <span class="play">LISTEN ▶</span>
+      </div>
+      <div class="info"><h2>BG27 Music Mix</h2><p>A retro TV-style music player. Flick through channels of city-themed mixes, or add your own songs and YouTube playlists.</p>
+        <div class="chips"><span>Channels</span><span>City Mixes</span><span>YouTube Links</span><span>Slideshow</span></div></div>
+    </a>
+  </main>
+  <footer>Designed by Bobby G · BG27</footer>
+</div>
+</body>
+</html>
