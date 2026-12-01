@@ -262,6 +262,18 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .tabs{display:flex;gap:8px;margin:6px 0 4px}
 .tabs button{flex:1;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:none;color:#ccc;font-size:15px}
 .tabs button.sel{background:#fff;color:#000;border-color:#fff}
+.hands{display:flex;flex-direction:column;gap:10px;margin:10px 0 6px}
+.hrow{background:#17171a;border:1.5px solid #26262b;border-radius:18px;padding:12px 12px 14px}
+.hhd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.hn2{flex:none;width:26px;height:26px;border-radius:50%;background:#26262b;color:#a1a1a8;font-size:13px;display:grid;place-items:center;font-weight:600}
+.hhd b{display:block;color:#fff;font-size:16px;font-weight:600;line-height:1.2}
+.hhd small{display:block;color:#8e8e96;font-size:13px;line-height:1.3}
+.hcs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.hc{aspect-ratio:.72;border-radius:9px;background:linear-gradient(155deg,#fff,#ececf0);color:#1c1c1e;display:flex;flex-direction:column;justify-content:space-between;padding:10% 12% 12%;max-width:62px}
+.hc b{font-size:clamp(15px,4.6vw,22px);font-weight:500;line-height:1}
+.hc i{font-style:normal;font-size:clamp(13px,4vw,19px);line-height:1}
+.hc.red{color:var(--red)}
+.hc.off{opacity:.3}
 .rank{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:8px 0}
 .rank span:nth-child(even){color:var(--mute);font-size:14px;text-align:right;white-space:nowrap}
 .type{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0}
@@ -654,7 +666,20 @@ const cityStat=()=>{const c=curCity().id;ST.tour.cities=ST.tour.cities||{};retur
 function toMenu(){clearTimeout(timer);tour=null;phase='menu';turn=-1;reroll();renderMenu()}
 const DOTS='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 const UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg>';
-const HANDS=[['Royal Flush','A K Q J 10, same suit'],['Straight Flush','Five in a row, same suit'],['Four of a Kind','9 9 9 9'],['Full House','Three + a pair'],['Flush','Any five of one suit'],['Straight','Five in a row, e.g. 5–9'],['Three of a Kind','7 7 7'],['Two Pair','J J 4 4'],['One Pair','Q Q'],['High Card','Nothing made']];
+const HANDS=[
+ ['Royal Flush','A K Q J 10, all the same suit','As Ks Qs Js 10s'],
+ ['Straight Flush','Five in a row, all the same suit','9h 8h 7h 6h 5h'],
+ ['Four of a Kind','Four cards of the same rank','9c 9d 9h 9s Kd*'],
+ ['Full House','Three of a kind plus a pair','Qs Qh Qd 7c 7h'],
+ ['Flush','Any five cards of one suit','Ad Jd 8d 6d 2d'],
+ ['Straight','Five in a row, mixed suits','9c 8d 7s 6h 5c'],
+ ['Three of a Kind','Three cards of the same rank','7s 7h 7d Kc* 2s*'],
+ ['Two Pair','Two different pairs','Jh Jc 4s 4d Ah*'],
+ ['One Pair','Two cards of the same rank','Qs Qd 9c* 6h* 3s*'],
+ ['High Card','No hand made: your highest card plays','As Jd* 8c* 6h* 3c*']
+];
+const handCards=str=>str.split(' ').map(c=>{const off=c.endsWith('*'),x=off?c.slice(0,-1):c,su=x.slice(-1),r=x.slice(0,-1);
+  return `<span class="hc${su==='h'||su==='d'?' red':''}${off?' off':''}"><b>${r}</b><i>${SYM[su]}</i></span>`}).join('');
 function helpHTML(){
   const tab=(k,l)=>`<button data-a="htab" data-v="${k}" class="${helpTab===k?'sel':''}">${l}</button>`;
   let body='';
@@ -672,7 +697,7 @@ function helpHTML(){
   <li><b>Call</b>: match the current bet.</li>
   <li><b>Bet / Raise</b>: put in more. Drag the slider or tap 1 BB, ½ Pot or Pot, then the white arrow to confirm. Slide all the way right to go all-in.</li></ul>
   <h3>All-ins and side pots</h3><p>If you’re all-in you can only win what you put in from each opponent; extra bets between others go to a side pot. If the pot ties, it’s split.</p>`;
-  else if(helpTab==='hands')body=`<h3>Hand rankings</h3><p>Strongest first:</p><div class="rank">${HANDS.map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('')}</div>
+  else if(helpTab==='hands')body=`<h3>Hand rankings</h3><p>Strongest first. Faded cards don’t count towards the hand.</p><div class="hands">${HANDS.map(([a,b,c],k)=>`<div class="hrow"><div class="hhd"><span class="hn2">${k+1}</span><div><b>${a}</b><small>${b}</small></div></div><div class="hcs">${handCards(c)}</div></div>`).join('')}</div>
   <p>The winning five cards are outlined in green at showdown, and your current best hand shows under your chips.</p>`;
   else body=`<h3>AI player types</h3><p>Each AI player gets a random style, so every game plays differently. Easy players also misjudge their odds and make mistakes; Expert players never do. In Tournament mode every city follows the same structure: Easy players in the Qualifier, Medium to Wild in the Semi-final and Experts in the Grand Final.</p>
   ${STYLES.map(s=>`<div class="type"><span class="tag">${s.lvl}</span><b>${s.st}</b><p>${s.d}</p><p class="beat">How to beat them: ${s.b}</p></div>`).join('')}`;
