@@ -274,6 +274,22 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .hc i{font-style:normal;font-size:clamp(13px,4vw,19px);line-height:1}
 .hc.red{color:var(--red)}
 .hc.off{opacity:.3}
+.res{background:#16161a;border:1.5px solid #26262b;border-radius:18px;padding:8px 10px 6px;margin:0 0 12px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto 54px;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px solid #26262b}
+.rr:last-of-type{border-bottom:0}
+.rn b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rn span{display:block;font-size:12px;color:#a1a1a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr.w .rn span{color:var(--go)}
+.rr:not(.w) .rc{opacity:.75}
+.rc{display:flex;gap:3px}
+.hc.xs{width:24px;max-width:none;border-radius:5px;padding:2px 3px 3px;aspect-ratio:.72;position:relative}
+.hc.xs b{font-size:11px;font-weight:600}.hc.xs i{font-size:10px}
+.hc.xs.own::after{content:"";position:absolute;left:3px;right:3px;bottom:-5px;height:2.5px;border-radius:2px;background:var(--lime)}
+.ra{text-align:right;font-size:14px;font-weight:600;color:var(--go);font-variant-numeric:tabular-nums}
+.ra small{display:block;font-size:10.5px;font-weight:400;color:#8e8e96}
+.rr:not(.w) .ra{color:#c9c9cf}
+.rnote{margin:6px 2px 2px;font-size:11.5px;color:#8e8e96}
+.bub.rf{color:#c9c9cf}
 .rank{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:8px 0}
 .rank span:nth-child(even){color:var(--mute);font-size:14px;text-align:right;white-space:nowrap}
 .type{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0}
@@ -735,7 +751,7 @@ function startHand(){
   for(const p of P){
     const was=!p.out;p.out=p.chips<=0;
     if(tour&&was&&p.out&&!p.human&&P[0].chips>0)tour.run.elim++;
-    Object.assign(p,{hand:[],folded:false,allIn:false,bet:0,total:0,acted:false,act:'',show:false,won:0,best:null})}
+    Object.assign(p,{hand:[],folded:false,allIn:false,bet:0,total:0,acted:false,act:'',show:false,won:0,refund:0,best:null})}
   if(P[0].out){
     if(!tour){phase='bust';msg='You’re out of chips';return render()}
     const pos=P.filter(p=>!p.out).length+1;
@@ -848,6 +864,9 @@ function showdown(){
   for(const L of lv){
     let amt=carry;for(const p of P)amt+=Math.min(p.total,L)-Math.min(p.total,prev);
     prev=L;
+    /* a layer only one player paid into is an uncalled bet: it goes back to them, it isn't a win */
+    const payers=P.filter(p=>p.total>=L);
+    if(payers.length===1){payers[0].chips+=amt;payers[0].refund+=amt;carry=0;continue}
     const el=live.filter(p=>p.total>=L);
     if(!el.length){carry=amt;continue}
     carry=0;
@@ -861,9 +880,10 @@ function showdown(){
   const ws=P.filter(p=>p.won>0).sort((a,b)=>b.best.s-a.best.s);
   const lead=ws[0];
   lead.best.cards.forEach(c=>winSet.add(c.id));
-  const names=ws.map(w=>w.human?'You':w.name);
-  const total=ws.reduce((a,w)=>a+w.won,0);
-  msg=(ws.length>1?names.join(' & ')+' share ':(lead.human?'You win ':lead.name+' wins '))+fmt(total)+' · '+handName(lead.best.s);
+  const nm=w=>w.human?'You':w.name,total=ws.reduce((a,w)=>a+w.won,0);
+  if(ws.length===1)msg=`${nm(lead)} ${lead.human?'win':'wins'} ${fmt(total)} with ${handName(lead.best.s)}`;
+  else if(ws.every(w=>w.best.s===lead.best.s))msg=`Split pot: ${ws.map(nm).join(' & ')} share ${fmt(total)} with ${handName(lead.best.s)}`;
+  else msg=ws.map(w=>`${nm(w)} ${w.human?'win':'wins'} ${fmt(w.won)}`).join(' · ');
   render();
 }
 
@@ -873,7 +893,23 @@ function cardHTML(c,cls=''){
   const nw=seen.has(c.id)?'':' new';seen.add(c.id);
   return `<div class="card${c.s==='h'||c.s==='d'?' red':''}${winSet.has(c.id)?' win':''}${nw}"><span class="r">${rn(c.r)}</span><span class="s">${SYM[c.s]}</span></div>`;
 }
-const bubble=p=>p.won?`<div><span class="bub g">+${fmt(p.won)}</span></div>`:p.bet?`<div><span class="bub">${fmt(p.bet)}</span></div>`:'';
+/* showdown results: every player's best five cards, in reading order, hole cards marked */
+function orderFive(cards){
+  const cnt={};cards.forEach(c=>cnt[c.r]=(cnt[c.r]||0)+1);
+  const o=cards.slice().sort((a,b)=>cnt[b.r]-cnt[a.r]||b.r-a.r);
+  const rs=o.map(c=>c.r);
+  if(rs.join()==='14,5,4,3,2')o.push(o.shift());
+  return o;
+}
+function resultsHTML(){
+  const sd=P.filter(p=>p.best).sort((a,b)=>b.best.s-a.best.s);
+  return `<div class="res">${sd.map(p=>{const own=new Set(p.hand.map(c=>c.id));
+    return `<div class="rr${p.won?' w':''}"><div class="rn"><b>${p.won?'🏆 ':''}${p.human?'You':p.name}</b><span>${handName(p.best.s)}</span></div>
+      <div class="rc">${orderFive(p.best.cards).map(c=>`<span class="hc xs${c.s==='h'||c.s==='d'?' red':''}${own.has(c.id)?' own':''}"><b>${rn(c.r)}</b><i>${SYM[c.s]}</i></span>`).join('')}</div>
+      <div class="ra">${p.won?'+'+fmt(p.won):p.refund?'<small>returned</small>'+fmt(p.refund):''}</div></div>`}).join('')}
+    <p class="rnote">Underlined cards are the player’s own two cards; the rest come from the board.</p></div>`;
+}
+const bubble=p=>p.won?`<div><span class="bub g">+${fmt(p.won)}</span></div>`:p.refund?`<div><span class="bub rf">↩ ${fmt(p.refund)}</span></div>`:p.bet?`<div><span class="bub">${fmt(p.bet)}</span></div>`:'';
 function seatHTML(i,t){
   const p=P[i],on=turn===i&&phase==='play';
   const dim=p.out||p.folded;
@@ -892,7 +928,7 @@ function seatHTML(i,t){
 const amtTxt=(v,max)=>v>=max?'All-in '+fmt(v):fmt(v);
 function controlsHTML(){
   const me=P[0];
-  if(phase==='done')return `<div class="msg">${msg}</div><button class="pill btn" data-a="next">Deal next hand</button>`;
+  if(phase==='done')return `<div class="msg">${msg}</div>${P.some(p=>p.best)?resultsHTML():''}<button class="pill btn" data-a="next">Deal next hand</button>`;
   if(phase==='bust'||phase==='champ'||phase==='crowned')return `<div class="msg">${msg}</div><button class="pill btn" data-a="menu">Back to menu</button>`;
   if(phase==='tableWon')return `<div class="msg">${msg}</div><button class="pill btn" data-a="nexttable">Go to the ${STG()[tour.table].name}</button>`;
   const mine=phase==='play'&&turn===0;
