@@ -60,6 +60,17 @@ button:focus-visible{outline:2px solid var(--go);outline-offset:3px}
 .list.ct b{font-size:17px}.list.ct i{font-size:.8em;color:#8e8e96}
 .pill:disabled{opacity:.5}
 .mbl{display:flex;gap:8px}
+.card.dsw{width:17px;height:24px;aspect-ratio:auto;padding:0;border-radius:4px;box-shadow:none;display:block}
+.card.dsw::after{inset:2px!important;border-radius:2.5px!important}
+html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::after{background:repeating-linear-gradient(-45deg,#111 0 1.2px,transparent 1.2px 4px)}
+.dpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 18px}
+.sheet .dopt{background:#2a2a2f;border:2px solid transparent;border-radius:20px;padding:14px 6px 10px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:auto!important;font-size:14px!important}
+.sheet .dopt.sel{border-color:var(--lime);background:#2f3324}
+.dopt b{font-weight:600;font-size:14px}.dopt i{display:block;font-style:normal;font-size:11px;color:#a1a1a8;font-weight:400}
+.dpair{display:flex;justify-content:center}
+.dpair .card{width:40px;border-radius:7px;padding:0;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.dpair .card+.card{margin-left:-24px;transform:translateY(2px)}
+.dpair .card::after{border-radius:4px!important}
 .resume{border:2px solid var(--go);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
 .rh{display:flex;gap:12px;align-items:center}
 .rh .rf{font-size:34px;line-height:1;color:inherit}
@@ -396,6 +407,45 @@ function haptic(){
     hLab.click();
   }catch(e){}
 }
+/* ---- card backs: Classic (striped) is the default; the others are drawn as SVG ---- */
+const SPADE_P='M50 5C42 22 8 38 8 62c0 15 12 25 25 24 8-.6 13-5 15.5-9.5C47.5 89 43 97 34 104h32c-9-7-13.5-15-14.5-27.5C54 81 59 85.4 67 86c13 1 25-9 25-24C92 38 58 22 50 5z';
+const spadeAt=(c='#fff')=>`<path transform="translate(43 62.2) scale(.14)" d="${SPADE_P}" fill="${c}"/>`;
+function backSVG(id){
+  let b='';
+  const rng=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  if(id==='red'){const L='rgba(255,255,255,.45)';
+    b=`<rect width="100" height="140" fill="#d42a2a"/><g fill="none" stroke="${L}" stroke-width="1.3"><circle cx="50" cy="70" r="26"/><circle cx="50" cy="70" r="34"/><circle cx="50" cy="24" r="9"/><circle cx="50" cy="24" r="4.5"/><circle cx="50" cy="116" r="9"/><circle cx="50" cy="116" r="4.5"/><circle cx="4" cy="70" r="12"/><circle cx="96" cy="70" r="12"/><path d="M0 34Q50 62 100 34M0 106Q50 78 100 106M0 8Q30 40 50 33Q70 40 100 8M0 132Q30 100 50 107Q70 100 100 132"/></g><circle cx="50" cy="70" r="18" fill="#d42a2a" stroke="${L}" stroke-width="1.3"/>`+rng(12,i=>{const a=i*30*Math.PI/180;return `<line x1="${(50+6*Math.cos(a)).toFixed(1)}" y1="${(70+6*Math.sin(a)).toFixed(1)}" x2="${(50+13*Math.cos(a)).toFixed(1)}" y2="${(70+13*Math.sin(a)).toFixed(1)}" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>`});}
+  else if(id==='black'){const L='rgba(255,255,255,.38)';
+    b=`<rect width="100" height="140" fill="#232326"/><g fill="none" stroke="${L}" stroke-width="1.2"><rect x="6" y="6" width="88" height="128" rx="6"/><rect x="11" y="11" width="78" height="118" rx="4"/><circle cx="50" cy="70" r="22"/><circle cx="50" cy="70" r="17" stroke-dasharray="1 2.6"/><path d="M50 16L56 36L50 46L44 36Z M50 124L56 104L50 94L44 104Z M12 70L24 65L29 70L24 75Z M88 70L76 65L71 70L76 75Z M11 32Q30 32 30 11 M89 32Q70 32 70 11 M11 108Q30 108 30 129 M89 108Q70 108 70 129 M20 50Q34 54 32 70Q34 86 20 90 M80 50Q66 54 68 70Q66 86 80 90"/></g>`+spadeAt('#e8e8ec');}
+  else if(id==='blue'){const L='rgba(170,195,255,.5)';
+    b=`<rect width="100" height="140" fill="#13306b"/><g fill="none" stroke="${L}" stroke-width=".8">`+rng(12,i=>`<ellipse cx="50" cy="70" rx="46" ry="17" transform="rotate(${i*15} 50 70)"/>`)+rng(8,i=>`<ellipse cx="50" cy="70" rx="30" ry="62" transform="rotate(${i*22.5} 50 70)"/>`)+`</g><circle cx="50" cy="70" r="13" fill="#0c2152"/>`+spadeAt();}
+  else if(id==='green'){const L='rgba(205,255,220,.42)';
+    const star=(r,rot)=>rng(16,i=>{const a=(i*22.5+rot)*Math.PI/180,rr=i%2?r*.78:r;return (i?'L':'M')+(50+rr*Math.cos(a)).toFixed(1)+' '+(70+rr*Math.sin(a)).toFixed(1)})+'Z';
+    b=`<rect width="100" height="140" fill="#1d6b3c"/><g fill="none" stroke="${L}" stroke-width="1.1"><rect x="6" y="6" width="88" height="128" rx="5"/>${rng(7,k=>`<path d="${star(16+k*11,k*11)}"/>`)}</g><circle cx="50" cy="70" r="12" fill="#1d6b3c"/>`+spadeAt();}
+  else if(id==='purple'){const L='rgba(235,215,255,.55)';
+    b=`<rect width="100" height="140" fill="#4a2a7a"/><g fill="none" stroke="${L}" stroke-width="1.1"><rect x="6" y="6" width="88" height="128" rx="5"/><path d="M6 26Q26 26 26 6 M94 26Q74 26 74 6 M6 114Q26 114 26 134 M94 114Q74 114 74 134"/>`+rng(16,i=>`<ellipse cx="50" cy="44" rx="4.5" ry="11" transform="rotate(${i*22.5} 50 70)"/>`)+rng(8,i=>`<ellipse cx="50" cy="35" rx="6.5" ry="9" transform="rotate(${i*45+22.5} 50 70)"/>`)+`<circle cx="50" cy="70" r="15"/><circle cx="50" cy="70" r="19" stroke-dasharray="1 2.6"/></g><circle cx="50" cy="70" r="14.5" fill="#4a2a7a"/>`+spadeAt('#efe6ff');}
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice">${b}</svg>`;
+}
+const DECKS=[{id:'classic',name:'Classic'},{id:'red',name:'Red'},{id:'black',name:'Black'},{id:'blue',name:'Blue'},{id:'green',name:'Green'},{id:'purple',name:'Purple'}];
+let backId='classic';
+try{const d=localStorage.getItem('bg27poker_deck');if(DECKS.some(x=>x.id===d))backId=d}catch(e){}
+(function(){
+  const STRIPE='repeating-linear-gradient(-45deg,#111 0 3px,transparent 3px 13px)';
+  let css=`.card.back.dk-classic.dk-classic::after{background:${STRIPE}}`;
+  for(const d of DECKS.slice(1)){
+    const url=`url("data:image/svg+xml,${encodeURIComponent(backSVG(d.id))}") center/cover no-repeat`;
+    css+=`html[data-deck="${d.id}"] .card.back::after,.card.back.dk-${d.id}.dk-${d.id}::after{background:${url};inset:6%;border-radius:9%/6.5%}`;
+  }
+  css+=`html:not([data-deck="classic"]) .mini .back::after{inset:2px;border-radius:4px}`;
+  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+})();
+function applyDeck(){document.documentElement.dataset.deck=backId}
+applyDeck();
+function showDeckPicker(){
+  sheetRaw('deckpick',`<h2>Card Backs</h2><p>Choose the design for face-down cards.</p>
+    <div class="dpick">${DECKS.map(d=>`<button class="dopt${d.id===backId?' sel':''}" data-s="deck" data-v="${d.id}" aria-label="${d.name} card back${d.id===backId?', selected':''}"><span class="dpair"><span class="card back dk-${d.id}"></span><span class="card back dk-${d.id}"></span></span><b>${d.name}${d.id==='classic'?' <i>Default</i>':''}</b></button>`).join('')}</div>
+    <button class="st" data-s="stay">Done</button>`);
+}
 /* ---- your-turn alert: chime + vibration + banner + glowing buttons ---- */
 let AC=null,sndOn=true;
 try{sndOn=localStorage.getItem('bg27poker_snd')!=='0'}catch(e){}
@@ -637,8 +687,8 @@ function renderMenu(){
     ${bracketHTML(run.tour.table-1+(run.pending?1:0),0)}
     <button class="pill btn" data-a="resume">Resume tournament</button><button class="ab" data-a="abandon">Abandon tournament</button></div>`:'';
   app.innerHTML=`<div class="menu">
-  <div class="mbar"><div class="mbl"><button class="sbtn" data-a="stats">Statistics</button><button class="sbtn" data-a="cab">Trophies</button></div><button class="mbtn" data-a="drop" aria-label="Menu">${DOTS}</button></div>
-  ${dropOpen?`<div class="drop"><button data-a="stats">Statistics</button><button data-a="cab">Trophy cabinet</button><button data-a="help" data-v="rules">How to play</button><button data-a="help" data-v="hands">Hand rankings</button><button data-a="help" data-v="ai">AI player types</button><button data-a="snd">Turn alert sound: ${sndOn?'On':'Off'}</button></div>`:''}
+  <div class="mbar"><div class="mbl"><button class="sbtn" data-a="stats">Statistics</button><button class="sbtn" data-a="cab">Trophies</button></div><div class="mbl"><button class="mbtn" data-a="deck" aria-label="Card backs"><span class="card back dsw"></span></button><button class="mbtn" data-a="drop" aria-label="Menu">${DOTS}</button></div></div>
+  ${dropOpen?`<div class="drop"><button data-a="stats">Statistics</button><button data-a="cab">Trophy cabinet</button><button data-a="deck">Card backs</button><button data-a="help" data-v="rules">How to play</button><button data-a="help" data-v="hands">Hand rankings</button><button data-a="help" data-v="ai">AI player types</button><button data-a="snd">Turn alert sound: ${sndOn?'On':'Off'}</button></div>`:''}
   <div class="logo" role="img" aria-label="BG27 Poker"><svg class="spade" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 5C42 22 8 38 8 62c0 15 12 25 25 24 8-.6 13-5 15.5-9.5C47.5 89 43 97 34 104h32c-9-7-13.5-15-14.5-27.5C54 81 59 85.4 67 86c13 1 25-9 25-24C92 38 58 22 50 5z" fill="none" stroke="#e8403e" stroke-width="5.5" stroke-linejoin="miter"/></svg>
   <div class="wm"><span>BG</span><span class="r27">27</span></div><div class="pk">POKER</div></div>
   <div class="aces" aria-label="Pair of aces"><div class="card"><span class="r">A</span><span class="s">♠</span></div><div class="card red"><span class="r">A</span><span class="s">♥</span></div></div>
@@ -900,6 +950,7 @@ app.addEventListener('click',e=>{
     else if(a==='city'){cityIdx=+b.dataset.v;renderMenu()}
     else if(a==='snd'){sndOn=!sndOn;try{localStorage.setItem('bg27poker_snd',sndOn?'1':'0')}catch(e){}dropOpen=true;renderMenu();if(sndOn)chime()}
     else if(a==='cab'){renderCab();window.scrollTo(0,0)}
+    else if(a==='deck')showDeckPicker();
     else if(a==='resume')resumeRun();
     else if(a==='abandon')sheetRaw('abandon',`<div class="em">🏳️</div><h2>Abandon tournament?</h2><p>Your saved run will be deleted and counted as a tournament played, not won.</p><button class="lv" data-s="abandon">Abandon</button><button class="st" data-s="stay">Keep it</button>`);
     else if(a==='start'){if(mode==='tour'){if(cityIdx<unlocked)startTournament()}else newGame()}
@@ -946,6 +997,7 @@ function hideLeave(){leaveOpen=false;sheetEl.innerHTML=''}
 sheetEl.addEventListener('click',e=>{
   const t=e.target.closest('[data-s]');if(!t)return;
   if(t.dataset.s==='cab'){hideLeave();return renderCab()}
+  if(t.dataset.s==='deck'){backId=t.dataset.v;try{localStorage.setItem('bg27poker_deck',backId)}catch(e){}applyDeck();haptic();showDeckPicker();if(phase==='menu')renderMenu();return}
   if(t.dataset.s==='abandon'){hideLeave();clearRun();return renderMenu()}
   if(t.dataset.s==='yes'){hideLeave();if(['leave','crown','ko'].includes(sheetKind))toMenu();else if(sheetKind==='next'){if(phase==='tableWon'){tour.table++;startTable()}}else{ST=blankAll();saveStats();renderStats()}}
   else if(t===e.target||t.tagName==='BUTTON')hideLeave();
