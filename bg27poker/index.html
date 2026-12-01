@@ -206,13 +206,13 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .stage:empty{visibility:hidden}
 .pv{display:flex;align-items:baseline;gap:8px;font-size:clamp(30px,9vw,42px);font-variant-numeric:tabular-nums;line-height:1}
 .pv small{font-size:15px;color:var(--mute)}
-.status{text-align:center;color:#a1a1a8;font-size:15px;min-height:22px;margin-bottom:10px}
+.status{text-align:center;color:#a1a1a8;font-size:15px;min-height:40px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
 .acts button:disabled{opacity:.3}
 .acts.go button:not(:disabled){animation:glow 1s ease-out 2}
 @keyframes glow{0%{box-shadow:0 0 0 0 rgba(184,242,92,.7)}100%{box-shadow:0 0 0 12px rgba(184,242,92,0)}}
 .status.mine{color:var(--lime);font-weight:600}
-#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);z-index:30;transform:translate(-50%,-200%);visibility:hidden;background:var(--lime);color:#0b0b0d;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .32s cubic-bezier(.2,.9,.3,1),visibility 0s linear .32s;pointer-events:none;white-space:nowrap}
-#toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .32s cubic-bezier(.2,.9,.3,1)}
+#toast{position:absolute;left:50%;top:0;z-index:30;transform:translate(-50%,0) scale(.6);opacity:0;visibility:hidden;background:var(--lime);color:#0b0b0d;font-weight:700;font-size:15px;padding:9px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.55),0 0 0 6px rgba(184,242,92,.15);transition:transform .25s ease-in,opacity .25s ease-in,visibility 0s linear .25s;pointer-events:none;white-space:nowrap}
+#toast.show{transform:translate(-50%,0) scale(1);opacity:1;visibility:visible;transition:transform .34s cubic-bezier(.2,1.5,.4,1),opacity .2s ease-out}
 @media (prefers-reduced-motion:reduce){.acts.go button{animation:none!important}#toast{transition:none}}
 .rz{margin-bottom:12px}
 .msg{text-align:center;color:#fff;font-size:17px;margin-bottom:10px;min-height:24px}
@@ -509,6 +509,9 @@ function alertTurn(){
   try{if(navigator.vibrate)navigator.vibrate([30,70,30])}catch(e){}
   hLast=0;haptic();setTimeout(()=>{hLast=0;haptic()},140);
   const el=document.getElementById('toast');
+  /* sit just below the board cards, in page coordinates so it stays put if the page scrolls */
+  const st=app.querySelector('.status')||app.querySelector('.board');
+  if(st){const r=st.getBoundingClientRect();el.style.top=(r.top+window.scrollY+r.height/2-19)+'px'}
   el.textContent=toCall>0?`Your turn · ${fmt(Math.min(toCall,me.chips))} to call`:'Your turn';
   el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
   clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),1800);
