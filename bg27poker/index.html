@@ -829,7 +829,7 @@ function equity(p,nOpp,N=170){
    Fair play: the AI only ever sees its own two cards, the board and what players have done. */
 let PROF={},aggIdx=-1;
 function profOf(q){
-  const c=PROF[q.name]=PROF[q.name]||{h:0,vp:0,pf:0,ag:0,pa:0,fb:0,ftb:0,sa:0,sb:0};
+  const key=q.human?'\u0000you':q.name,c=PROF[key]=PROF[key]||{h:0,vp:0,pf:0,ag:0,pa:0,fb:0,ftb:0,sa:0,sb:0};
   return {raw:c,                                   /* small priors so a few hands don't swing it wildly */
     vpip:(c.vp+1.2)/(c.h+4), aggr:(c.ag+1.5)/(c.ag+c.pa+5), ftb:(c.ftb+2)/(c.fb+5), bluff:(c.sb+1)/(c.sa+4)};
 }
@@ -909,6 +909,11 @@ const cityCards=()=>`<div class="cities">${CITIES.map((c,k)=>{const lk=k>=unlock
 function seatPlayers(ais,chips=START){
   myName=(myName||'').trim().slice(0,16)||'You';
   try{localStorage.setItem('bg27poker_name',myName==='You'?'':myName);localStorage.setItem('bg27poker_ais',aiCount)}catch(e){}
+  /* never seat an AI with the same name as you (e.g. you are Sarah and AI Sarah was drawn) */
+  const taken=new Set(ais.map(a=>a.name.toLowerCase()));
+  ais=ais.map(a=>{if(a.name.toLowerCase()!==myName.toLowerCase())return a;
+    const sub=shuffle(PEOPLE.filter(([n])=>!taken.has(n.toLowerCase())&&n.toLowerCase()!==myName.toLowerCase()))[0];
+    taken.add(sub[0].toLowerCase());return {...a,name:sub[0],av:sub[1]}});
   P=[{name:myName,av:'🧑🏽',human:true,chips},...ais.map(a=>({...a,chips}))];
   PROF={};
   dealer=Math.floor(Math.random()*P.length);handNo=0;
