@@ -465,12 +465,12 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .game .board .card .r{font-size:min(7.6vw,4.6dvh)}.game .board .card .s{font-size:min(6.4vw,3.9dvh)}
 .game .ctl{flex:none;position:relative}
 .game .status{min-height:clamp(28px,4.4dvh,40px);margin-bottom:clamp(4px,.8dvh,8px);font-size:14px}
-.game .acts{grid-template-columns:minmax(0,1fr) minmax(0,1fr) clamp(52px,15vw,64px);gap:clamp(8px,2.4vw,12px)}
-.game .acts.four{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) clamp(48px,13vw,60px)}
-.game .acts button{min-height:clamp(48px,7dvh,62px);font-size:clamp(15px,4.3vw,18px);font-weight:400;border:0;border-radius:clamp(18px,3dvh,26px);background:#232327;color:#fff;padding:0 6px;white-space:nowrap;letter-spacing:.01em}
+.game .acts{grid-template-columns:minmax(0,1fr) minmax(0,1fr) clamp(46px,13vw,56px);gap:clamp(6px,2vw,10px)}
+.game .acts.four{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) clamp(44px,12vw,52px)}
+.game .acts button{min-height:clamp(40px,5.4dvh,50px);font-size:clamp(14px,3.9vw,16px);font-weight:400;border:0;border-radius:clamp(18px,3dvh,26px);background:#232327;color:#fff;padding:0 6px;white-space:nowrap;letter-spacing:.01em}
 .game .acts button:disabled{opacity:.35}
 .game .acts .arw{display:grid;place-items:center;padding:0}
-.game .acts .arw svg{width:22px;height:22px}
+.game .acts .arw svg{width:19px;height:19px}
 .game .acts .arw.on{background:#34343a;font-size:18px}
 .game .acts.go button{animation:none!important}
 .game .pill{min-height:clamp(48px,6.8dvh,62px)}
@@ -485,7 +485,7 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .rx{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #3a3a40;background:none;color:#ccc;font-size:14px;position:relative}
 .rx::after{content:"";position:absolute;inset:-6px}
 .rshow{display:block;margin:0 auto 6px;background:none;border:0;color:var(--go);font-size:14px;min-height:32px}
-.game .me{flex:none;--mh:min(clamp(96px,21dvh,230px),calc((min(100vw,520px) - 42px) * .5));--cw:calc(var(--mh) * .73);height:var(--mh);margin-top:clamp(6px,1.2dvh,14px);gap:14px;grid-template-columns:calc(var(--cw) * 1.72) minmax(0,1fr)}
+.game .me{flex:none;--mh:min(clamp(104px,24.5dvh,270px),calc((min(100vw,520px) - 42px) * .6));--cw:calc(var(--mh) * .73);height:var(--mh);margin-top:clamp(6px,1.2dvh,14px);gap:14px;grid-template-columns:calc(var(--cw) * 1.72) minmax(0,1fr)}
 .game .hole{height:100%;justify-content:flex-start}
 .game .hole .card{flex:none;height:var(--mh);width:var(--cw);aspect-ratio:auto;border-radius:clamp(10px,1.8dvh,18px);padding:clamp(7px,1.4dvh,14px) clamp(8px,1.6dvh,16px)}
 .game .hole .card .r{font-size:clamp(22px,5.6dvh,52px)}.game .hole .card .s{font-size:clamp(18px,4.6dvh,42px)}
@@ -494,7 +494,7 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .game .box,.game .box.on{border:0;background:#1c1c1f}
 .game .box{padding:clamp(4px,1dvh,12px) 6px;gap:0;border-radius:clamp(16px,2.6dvh,26px);overflow:hidden}
 .game .box .hn.top{font-size:clamp(11px,1.7dvh,15px);margin:0 0 clamp(0px,.5dvh,4px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;text-align:center;flex:none;display:flex;justify-content:center}
-.game .box .av{font-size:clamp(24px,4.6dvh,48px)}
+.game .box .av{font-size:clamp(22px,4dvh,42px)}
 .game .box .nm{font-size:clamp(11px,1.6dvh,14px);margin-top:0}
 .game .box .ch{font-size:clamp(17px,3.2dvh,28px)}
 @media (max-height:640px){.game .sty{display:none}}
@@ -627,12 +627,15 @@ function reroll(names,exclude=[],iqs){
 }
 /* haptic tick: Android vibrates; iOS 18+ Safari gives a tick via a hidden switch toggle */
 let hLab=null,hLast=0;
+/* haptic tick: Android uses vibrate(); iPhone (iOS 18+) has no vibrate(), so toggle a hidden native switch,
+   which Safari answers with a system haptic tick */
 function haptic(){
-  const t=Date.now();if(t-hLast<30)return;hLast=t;
-  try{if(navigator.vibrate&&navigator.vibrate(8))return}catch(e){}
+  const t=Date.now();if(t-hLast<25)return;hLast=t;
+  try{if(navigator.vibrate&&navigator.vibrate(10))return}catch(e){}
   try{
-    if(!hLab){hLab=document.createElement('label');hLab.setAttribute('aria-hidden','true');hLab.style.cssText='position:fixed;left:-200px;top:0;opacity:0;pointer-events:none';hLab.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(hLab)}
-    hLab.click();
+    const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';
+    const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);
+    document.head.appendChild(l);l.click();document.head.removeChild(l);
   }catch(e){}
 }
 /* ---- card backs: Classic (striped) is the default; the others are drawn as SVG ---- */
@@ -1313,15 +1316,26 @@ app.addEventListener('click',e=>{
   else if(a==='rgo'){haptic();act(0,'raise',raiseTo)}
   else if(a==='qraise'){const me=P[0];haptic();act(0,'raise',Math.min(curBet+minRaise,me.bet+me.chips))}
 });
-app.addEventListener('input',e=>{
-  if(e.target.id!=='rg')return;
-  const s=e.target,max=+s.max,min=+s.min;let v=+s.value;
+function slideTo(s,v){
+  const max=+s.max,min=+s.min;
   if(v<max)v=Math.min(max,Math.max(min,Math.round(v/bb)*bb));
   if(v!==raiseTo){raiseTo=v;haptic()}
+  s.value=v;
   s.style.setProperty('--f',(max>min?(v-min)/(max-min)*100:100)+'%');
   const am=document.getElementById('amt');
   if(am)am.textContent=amtTxt(v,max);
-});
+}
+app.addEventListener('input',e=>{if(e.target.id==='rg')slideTo(e.target,+e.target.value)});
+const touchSlide=e=>{
+  const s=e.target;if(s.id!=='rg')return;
+  e.preventDefault();
+  const r=s.getBoundingClientRect(),x=e.touches[0].clientX,th=17;   /* th = half the thumb width */
+  const f=Math.max(0,Math.min(1,(x-r.left-th)/Math.max(1,r.width-2*th)));
+  slideTo(s,Math.round(+s.min+f*(+s.max-+s.min)));
+};
+app.addEventListener('touchstart',touchSlide,{passive:false});
+app.addEventListener('touchmove',touchSlide,{passive:false});
+app.addEventListener('touchend',e=>{if(e.target.id==='rg')haptic()});
 /* leave-the-table sheet: lives outside #app so re-renders don't remove it; AI turns pause while open */
 const sheetEl=document.getElementById('sheet');
 let sheetKind='';
