@@ -15,7 +15,7 @@
    PICTURE: the five board cards, large, centre screen
    COLOUR and TYPE: pure black, white cards, red suits, one mint accent; SF/Inter
    LAYOUT: opponents top row, board middle, actions, your cards + seat bottom */
-:root{color-scheme:dark;--bg:#0e0e11;--lime:#b8f25c;--mute:#8e8e96;--line:#2a2a2f;--red:#e5534b;--go:#7ee8a6}
+:root{color-scheme:dark;--bg:#0e0e11;--lime:#b8f25c;--mute:#8e8e96;--line:#2a2a2f;--red:#f2473e;--go:#7ee8a6}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:#f4f4f6}
 body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none}
@@ -202,8 +202,8 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .table{flex:1;display:flex;flex-direction:column;justify-content:center;padding:16px 0}
 .board{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,2vw,12px)}
 .board .card{width:100%;align-self:start}
-.card{aspect-ratio:.73;border-radius:18px;background:linear-gradient(155deg,#fff 0%,#f5f5f7 60%,#e6e6ea 100%);color:#1c1c1e;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:12% 13% 14%;box-shadow:0 6px 18px rgba(0,0,0,.5)}
-.card .r{font-size:clamp(22px,8.5vw,44px);line-height:1;font-weight:500}
+.card{aspect-ratio:.73;border-radius:18px;background:linear-gradient(90deg,#fdfdfd 0%,#f9f9fa 55%,#ededf0 100%);color:#1c1c1e;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:12% 13% 14%;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.card .r{font-size:clamp(22px,8.5vw,44px);line-height:1;font-weight:400;letter-spacing:-.02em}
 .card .s{font-size:clamp(18px,7vw,36px);line-height:1}
 .card.red{color:var(--red)}
 .card.back::after,.card.slot::after{content:"";position:absolute;inset:9%;border-radius:10px;background:repeating-linear-gradient(-45deg,#111 0 3px,transparent 3px 13px)}
@@ -629,8 +629,8 @@ const spadeAt=(c='#fff')=>`<path transform="translate(43 62.2) scale(.14)" d="${
 function backSVG(id){
   let b='';
   const rng=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-  if(id==='red'){const L='rgba(255,255,255,.45)';
-    b=`<rect width="100" height="140" fill="#d42a2a"/><g fill="none" stroke="${L}" stroke-width="1.3"><circle cx="50" cy="70" r="26"/><circle cx="50" cy="70" r="34"/><circle cx="50" cy="24" r="9"/><circle cx="50" cy="24" r="4.5"/><circle cx="50" cy="116" r="9"/><circle cx="50" cy="116" r="4.5"/><circle cx="4" cy="70" r="12"/><circle cx="96" cy="70" r="12"/><path d="M0 34Q50 62 100 34M0 106Q50 78 100 106M0 8Q30 40 50 33Q70 40 100 8M0 132Q30 100 50 107Q70 100 100 132"/></g><circle cx="50" cy="70" r="18" fill="#d42a2a" stroke="${L}" stroke-width="1.3"/>`+rng(12,i=>{const a=i*30*Math.PI/180;return `<line x1="${(50+6*Math.cos(a)).toFixed(1)}" y1="${(70+6*Math.sin(a)).toFixed(1)}" x2="${(50+13*Math.cos(a)).toFixed(1)}" y2="${(70+13*Math.sin(a)).toFixed(1)}" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>`});}
+  if(id==='red'){const L='rgba(255,255,255,.5)';
+    b=`<rect width="100" height="140" fill="#f24c42"/><g fill="none" stroke="${L}" stroke-width="1.3"><circle cx="50" cy="70" r="26"/><circle cx="50" cy="70" r="34"/><circle cx="50" cy="24" r="9"/><circle cx="50" cy="24" r="4.5"/><circle cx="50" cy="116" r="9"/><circle cx="50" cy="116" r="4.5"/><circle cx="4" cy="70" r="12"/><circle cx="96" cy="70" r="12"/><path d="M0 34Q50 62 100 34M0 106Q50 78 100 106M0 8Q30 40 50 33Q70 40 100 8M0 132Q30 100 50 107Q70 100 100 132"/></g><circle cx="50" cy="70" r="18" fill="#f24c42" stroke="${L}" stroke-width="1.3"/>`+rng(12,i=>{const a=i*30*Math.PI/180;return `<line x1="${(50+6*Math.cos(a)).toFixed(1)}" y1="${(70+6*Math.sin(a)).toFixed(1)}" x2="${(50+13*Math.cos(a)).toFixed(1)}" y2="${(70+13*Math.sin(a)).toFixed(1)}" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>`});}
   else if(id==='black'){const L='rgba(255,255,255,.38)';
     b=`<rect width="100" height="140" fill="#232326"/><g fill="none" stroke="${L}" stroke-width="1.2"><rect x="6" y="6" width="88" height="128" rx="6"/><rect x="11" y="11" width="78" height="118" rx="4"/><circle cx="50" cy="70" r="22"/><circle cx="50" cy="70" r="17" stroke-dasharray="1 2.6"/><path d="M50 16L56 36L50 46L44 36Z M50 124L56 104L50 94L44 104Z M12 70L24 65L29 70L24 75Z M88 70L76 65L71 70L76 75Z M11 32Q30 32 30 11 M89 32Q70 32 70 11 M11 108Q30 108 30 129 M89 108Q70 108 70 129 M20 50Q34 54 32 70Q34 86 20 90 M80 50Q66 54 68 70Q66 86 80 90"/></g>`+spadeAt('#e8e8ec');}
   else if(id==='blue'){const L='rgba(170,195,255,.5)';
@@ -642,13 +642,13 @@ function backSVG(id){
     b=`<rect width="100" height="140" fill="#4a2a7a"/><g fill="none" stroke="${L}" stroke-width="1.1"><rect x="6" y="6" width="88" height="128" rx="5"/><path d="M6 26Q26 26 26 6 M94 26Q74 26 74 6 M6 114Q26 114 26 134 M94 114Q74 114 74 134"/>`+rng(16,i=>`<ellipse cx="50" cy="44" rx="4.5" ry="11" transform="rotate(${i*22.5} 50 70)"/>`)+rng(8,i=>`<ellipse cx="50" cy="35" rx="6.5" ry="9" transform="rotate(${i*45+22.5} 50 70)"/>`)+`<circle cx="50" cy="70" r="15"/><circle cx="50" cy="70" r="19" stroke-dasharray="1 2.6"/></g><circle cx="50" cy="70" r="14.5" fill="#4a2a7a"/>`+spadeAt('#efe6ff');}
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice">${b}</svg>`;
 }
-const DECKS=[{id:'classic',name:'Classic'},{id:'red',name:'Red'},{id:'black',name:'Black'},{id:'blue',name:'Blue'},{id:'green',name:'Green'},{id:'purple',name:'Purple'}];
-let backId='classic';
+const DECKS=[{id:'red',name:'Red'},{id:'classic',name:'Classic'},{id:'black',name:'Black'},{id:'blue',name:'Blue'},{id:'green',name:'Green'},{id:'purple',name:'Purple'}];
+let backId='red';
 try{const d=localStorage.getItem('bg27poker_deck');if(DECKS.some(x=>x.id===d))backId=d}catch(e){}
 (function(){
   const STRIPE='repeating-linear-gradient(-45deg,#111 0 3px,transparent 3px 13px)';
   let css=`.card.back.dk-classic.dk-classic::after{background:${STRIPE}}`;
-  for(const d of DECKS.slice(1)){
+  for(const d of DECKS.filter(x=>x.id!=='classic')){
     const url=`url("data:image/svg+xml,${encodeURIComponent(backSVG(d.id))}") center/cover no-repeat`;
     css+=`html[data-deck="${d.id}"] .card.back::after,.card.back.dk-${d.id}.dk-${d.id}::after{background:${url};inset:6%;border-radius:9%/6.5%}`;
   }
@@ -659,7 +659,7 @@ function applyDeck(){document.documentElement.dataset.deck=backId}
 applyDeck();
 function showDeckPicker(){
   sheetRaw('deckpick',`<h2>Card Backs</h2><p>Choose the design for face-down cards.</p>
-    <div class="dpick">${DECKS.map(d=>`<button class="dopt${d.id===backId?' sel':''}" data-s="deck" data-v="${d.id}" aria-label="${d.name} card back${d.id===backId?', selected':''}"><span class="dpair"><span class="card back dk-${d.id}"></span><span class="card back dk-${d.id}"></span></span><b>${d.name}${d.id==='classic'?' <i>Default</i>':''}</b></button>`).join('')}</div>
+    <div class="dpick">${DECKS.map(d=>`<button class="dopt${d.id===backId?' sel':''}" data-s="deck" data-v="${d.id}" aria-label="${d.name} card back${d.id===backId?', selected':''}"><span class="dpair"><span class="card back dk-${d.id}"></span><span class="card back dk-${d.id}"></span></span><b>${d.name}${d.id==='red'?' <i>Default</i>':''}</b></button>`).join('')}</div>
     <button class="st" data-s="stay">Done</button>`);
 }
 /* ---- your-turn alert: chime + vibration + banner + glowing buttons ---- */
