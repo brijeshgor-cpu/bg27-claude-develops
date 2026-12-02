@@ -1108,7 +1108,7 @@ function endStreet(){
     phase='runout';render();timer=setTimeout(endStreet,1100);return;
   }
   phase='play';render();
-  timer=setTimeout(()=>proceed(dealer),street===1?720:520);
+  timer=setTimeout(()=>proceed(dealer),reduceMotion()?450:(street===1?2*BOARD_STEP:0)+BOARD_DUR+260);
 }
 let HS={vpip:false,pfr:false};
 function recordHand(sd){
@@ -1271,7 +1271,7 @@ function render(t,alert){pulse=!!alert;
 /* ---- dealing animation: cards fly out from the middle of the table ---- */
 let dealAnim=false;
 const reduceMotion=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DEAL_STEP=75,DEAL_DUR=340;
+const DEAL_STEP=75,DEAL_DUR=340,BOARD_STEP=170,BOARD_DUR=520;
 function animateDeal(){
   const bd=app.querySelector&&app.querySelector('.board');
   if(!bd||reduceMotion()||!bd.animate){dealAnim=false;return}
@@ -1286,7 +1286,11 @@ function animateDeal(){
       const el=i===0?app.querySelectorAll('.hole .card')[rnd]:app.querySelectorAll(`.seat[data-v="${i}"] .mini .card`)[rnd];
       if(el){fly(el,k*DEAL_STEP,DEAL_DUR);done.add(el);k++}}
   }
-  let b=0;app.querySelectorAll('.board .card.new').forEach(el=>{fly(el,b*110,380);b++});   /* flop / turn / river */
+  /* flop / turn / river: slide across from a deck at the left edge of the board, flipping face-up as they land */
+  let b=0;app.querySelectorAll('.board .card.new').forEach(el=>{const r=el.getBoundingClientRect(),dx=B.left-r.left-r.width*.35;
+    el.animate([{transform:`perspective(600px) translateX(${dx}px) rotateY(88deg) scale(.92)`,opacity:0},{opacity:1,offset:.15},
+      {transform:`perspective(600px) translateX(${dx*.12}px) rotateY(60deg)`,offset:.6},{transform:'perspective(600px)',opacity:1}],
+      {duration:BOARD_DUR,delay:b*BOARD_STEP,easing:'cubic-bezier(.25,.7,.3,1)',fill:'backwards'});b++});
   app.querySelectorAll('.mini .card.new').forEach(el=>{if(!done.has(el))el.animate([{transform:'rotateY(90deg)'},{transform:'none'}],{duration:300,easing:'ease-out'})});
 }
 app.addEventListener('click',e=>{
