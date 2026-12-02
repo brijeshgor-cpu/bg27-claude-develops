@@ -168,7 +168,18 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 @keyframes fade{from{opacity:0}}
 .opps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px;text-align:center}
 .seat{position:relative;padding-top:6px;transition:opacity .3s}
-.seat.dim{opacity:.35}
+.seat.dim{opacity:1}
+.seat.dim .av{filter:brightness(.22) saturate(.5)}
+.seat.dim .nm,.seat.dim .ch,.seat.dim .sty,.seat.dim .act,.seat.dim .bub{color:#44444a!important}
+.seat.dim .bub{background:#131316}
+.fw{position:relative;display:inline-block;width:1em;height:1em;line-height:1;vertical-align:top}
+.fw .fe{display:block;text-align:center}
+.fw .f3{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;-webkit-user-drag:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.fw.ok .f3{opacity:1}.fw.ok .fe{visibility:hidden}
+.av::before{display:none!important}
+.tarr{position:absolute;left:50%;top:-2px;width:14px;height:10px;margin-left:-7px;background:var(--lime);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:2px;animation:bob 1s ease-in-out infinite;z-index:2;filter:drop-shadow(0 0 6px rgba(184,242,92,.6))}
+@keyframes bob{50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.tarr{animation:none}}
 @property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
 @keyframes pie{to{--p:100%}}
 .av{font-size:clamp(40px,12vw,54px);line-height:1;position:relative;display:inline-block;padding:6px;border-radius:50%}
@@ -427,7 +438,8 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .game .top{flex:none;min-height:40px}
 .game .opps{flex:none;margin-top:2px;gap:4px}
 .game .seat{padding-top:2px}
-.game .av{font-size:clamp(26px,5.4dvh,52px);padding:clamp(3px,.6dvh,6px)}
+.game .av{font-size:clamp(28px,6.2dvh,60px);padding:clamp(2px,.4dvh,4px)}
+.game .seat{padding-top:clamp(10px,1.6dvh,14px)!important}
 .game .d{width:20px;height:20px;font-size:11px;line-height:20px;right:-4px;bottom:-2px}
 .game .nm{font-size:clamp(12px,1.75dvh,15px);margin-top:clamp(1px,.5dvh,6px)}
 .game .sty{font-size:10px;margin-top:-2px}
@@ -439,7 +451,7 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .game .mini .card{width:clamp(18px,3.4dvh,30px);border-radius:clamp(4px,.7dvh,7px);padding:2px 3px}
 .game .mini .card .r{font-size:clamp(10px,1.8dvh,15px)}.game .mini .card .s{font-size:clamp(9px,1.5dvh,12px)}
 .game .hn{min-height:0;font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.game .many .av{font-size:clamp(24px,4.6dvh,46px)}
+.game .many .av{font-size:clamp(26px,5.4dvh,54px)}
 .game .many .mini .card{width:clamp(16px,2.9dvh,26px)}
 .game .table{flex:1 1 auto;min-height:0;padding:clamp(4px,1.2dvh,14px) 0;justify-content:center}
 .game .pot{flex-direction:row;justify-content:center;gap:12px;margin-bottom:clamp(6px,1.4dvh,14px)}
@@ -497,6 +509,23 @@ const PEOPLE=[
  ['Maya','👩🏽'],['Priya','👩🏾'],['Sofia','👩🏼'],['Chloe','👱🏼‍♀️'],['Ella','👩🏻‍🦰'],['Aisha','🧕🏽'],['Nina','👩🏻'],['Grace','👩🏿'],
  ['Zara','👩🏾‍🦱'],['Hannah','👩🏼‍🦰'],['Rosa','👵🏽'],['Mei','👩🏻‍🦱'],['Amara','👩🏿‍🦱'],['Joan','👩🏼‍🦳'],['Isla','👱🏻‍♀️']
 ];
+/* 3D faces: Microsoft Fluent Emoji (MIT licence), loaded from GitHub; if an image can't load, the emoji shows instead */
+const T={'🏻':'Light','🏼':'Medium-Light','🏽':'Medium','🏾':'Medium-Dark','🏿':'Dark'};
+const FACE={'👨':'Man','👩':'Woman','🧑':'Person','🧔':'Person beard','👴':'Old man','👵':'Old woman','🧕':'Woman with headscarf'};
+const HAIR={'🦱':' curly hair','🦰':' red hair','🦲':' bald','🦳':' white hair'};
+function faceURL(e){
+  const cps=[...e];const base=FACE[cps[0]],tone=T[cps[1]];
+  let folder=base;
+  if(cps[0]==='👱')folder=(cps.includes('♀')?'Woman':'Man')+' blond hair';
+  else{const h=cps.find(c=>HAIR[c]);if(h)folder=base+HAIR[h]}
+  if(!folder||!tone)return null;
+  const slug=folder.toLowerCase().replace(/ /g,'_');
+  return `https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/${encodeURIComponent(folder)}/${tone}/3D/${slug}_3d_${tone.toLowerCase()}.png`;
+}
+/* the emoji shows straight away; the 3D image replaces it once loaded (and is remembered so re-draws don't flicker) */
+window.FOK=window.FOK||new Set();window.FBAD=window.FBAD||new Set();
+function face(e){const u=faceURL(e);if(!u||FBAD.has(u))return e;
+  return `<span class="fw${FOK.has(u)?' ok':''}"><span class="fe">${e}</span><img class="f3" src="${u}" alt="" draggable="false" onload="FOK.add(this.src);this.parentNode.classList.add('ok')" onerror="FBAD.add(this.src);this.remove()"></span>`}
 /* ag = how often it bets/raises, bl = bluff rate, lo = call threshold (lower = calls lighter) */
 /* AI personalities: HOW they like to play. Intelligence (IQ below) is separate: HOW WELL they play it.
    tight = how choosy pre-flop, ag = aggression, bl = bluff rate, lo = call strictness vs pot odds (lower calls lighter),
@@ -577,7 +606,9 @@ function reroll(names,exclude=[],iqs){
   const pool=STYLES.filter(x=>names?names.includes(x.st):true);
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   const MIX=['Easy','Easy','Normal','Normal','Normal','Normal','Hard','Hard','Expert'];
-  roster=shuffle(PEOPLE.filter(([n])=>!exclude.includes(n))).slice(0,5).map(([name,av])=>{const sty=pick(pool);
+  /* deal personalities like cards: all different where possible, and never more than one Boss */
+  const deck=shuffle(pool.slice()),rest=deck.filter(x=>x.st!=='Boss');
+  roster=shuffle(PEOPLE.filter(([n])=>!exclude.includes(n))).slice(0,5).map(([name,av],k)=>{const sty=k<deck.length?deck[k]:rest[k%rest.length];
     let iq=iqs?(sty.st==='Boss'?'Legendary':pick(iqs)):pick(MIX);
     if(!iqs&&sty.st==='Boss'&&IQ_NAMES.indexOf(iq)<2)iq='Hard';
     return {name,av,...sty,iq}});
@@ -959,7 +990,7 @@ function renderMenu(){
     <p class="rec">${curCity().name} wins: <b>${fmt(((ST.tour.cities||{})[curCity().id]||{}).won||0)}</b> of ${fmt(((ST.tour.cities||{})[curCity().id]||{}).played||0)}</p></div>`:`
   <div class="opsec"><div class="lrow"><span>AI opponents</span><button class="reroll" data-a="reroll">⟳ New players</button></div>
   <div class="seg">${[1,2,3,4,5].map(n=>`<button data-a="cnt" data-v="${n}" class="${aiCount===n?'sel':''}" aria-label="${n} AI opponent${n>1?'s':''}${n===1?' (heads-up)':''}">${n}</button>`).join('')}</div>
-  <div class="roster" style="grid-template-columns:repeat(${aiCount},minmax(0,1fr))">${roster.slice(0,aiCount).map(a=>`<div class="ai"><span>${a.av}</span><b>${a.name}</b><small>${a.st}</small></div>`).join('')}</div></div>`}
+  <div class="roster" style="grid-template-columns:repeat(${aiCount},minmax(0,1fr))">${roster.slice(0,aiCount).map(a=>`<div class="ai"><span>${face(a.av)}</span><b>${a.name}</b><small>${a.st}</small></div>`).join('')}</div></div>`}
   ${mode==='tour'&&run?'':mode==='tour'&&cityIdx>=unlocked?`<button class="pill" disabled>Locked</button>`:`<button class="pill btn" data-a="start">${mode==='tour'?'Start '+curCity().name+' tournament':'Start game'}</button>`}</div>${helpOpen?helpHTML():''}`;
 }
 function put(p,a){a=Math.min(a,p.chips);p.chips-=a;p.bet+=a;p.total+=a;if(p.chips===0)p.allIn=true}
@@ -1146,7 +1177,7 @@ function seatHTML(i,t){
   if(!p.out&&p.hand.length&&!p.folded)mini=p.show?p.hand.map(c=>cardHTML(c)).join(''):'<div class="card back"></div><div class="card back"></div>';
   const hn=p.show&&board.length>=3?handName(best(p.hand.concat(board)).s):'';
   return `<div class="seat${on?' on':''}${dim?' dim':''}${p.won?' win':''}" style="--t:${t||1000}ms" data-a="prof" data-v="${i}" role="button" tabindex="0" aria-label="${p.name}, ${p.st}: view profile">
-    <div class="av">${p.av}${dealer===i&&!p.out?'<b class="d">D</b>':''}</div>
+    ${on?'<div class="tarr" aria-label="Their turn"></div>':''}<div class="av">${face(p.av)}${dealer===i&&!p.out?'<b class="d">D</b>':''}</div>
     <div class="nm">${p.name}</div><div class="sty">${p.st}</div>
     <div class="ch">${p.out?'Out':fmt(p.chips)}</div>
     <div class="ab"><span class="act${p.folded?' f':''}">${p.act}</span>${bubIn(p)}</div>
@@ -1210,7 +1241,7 @@ function render(t,alert){pulse=!!alert;
   <div class="me"><div class="hole" style="${me.folded?'opacity:.35':''}">${myCards}</div>
   <div class="box${turn===0&&phase==='play'?' on':''}${me.won?' win':''}">
     <div class="hn top">${me.folded?'Folded':label(me)}</div>
-    <div class="av">${me.av}${dealer===0?'<b class="d">D</b>':''}</div>
+    <div class="av">${face(me.av)}${dealer===0?'<b class="d">D</b>':''}</div>
     <div class="nm">${esc(me.name)}</div>
     <div class="ch">${fmt(me.chips)}</div>
     <div class="ab"><span class="act${me.folded?' f':''}">${me.act}</span>${bubIn(me)}</div></div></div>`;
@@ -1292,7 +1323,7 @@ function showProfile(i){
   const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
   const row=(l,v,n)=>`<div><span>${l}</span><b>${v}</b>${n?`<small>${n}</small>`:''}</div>`;
   leaveOpen=true;
-  sheetRaw('prof',`<div class="em" style="font-size:64px">${p.av}</div><h2>${p.name}</h2>
+  sheetRaw('prof',`<div class="em" style="font-size:72px;display:flex;justify-content:center">${face(p.av)}</div><h2>${p.name}</h2>
     <p class="pfsub"><span class="pftag">The ${sty.st}</span><span class="pftag iq">${p.iq} intelligence</span></p>
     <p>${sty.d}</p>
     <div class="pfs"><div class="pfh">What you’ve seen this game <small>${c.h} hand${c.h===1?'':'s'}</small></div>
