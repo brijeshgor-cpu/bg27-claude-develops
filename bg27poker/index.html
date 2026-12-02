@@ -462,7 +462,14 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .game .board .card .r{font-size:min(7.6vw,4.6dvh)}.game .board .card .s{font-size:min(6.4vw,3.9dvh)}
 .game .ctl{flex:none;position:relative}
 .game .status{min-height:clamp(28px,4.4dvh,40px);margin-bottom:clamp(4px,.8dvh,8px);font-size:14px}
-.game .acts button{min-height:clamp(46px,6.6dvh,62px);font-size:16px}
+.game .acts{grid-template-columns:minmax(0,1fr) minmax(0,1fr) clamp(52px,15vw,64px);gap:clamp(8px,2.4vw,12px)}
+.game .acts.four{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) clamp(48px,13vw,60px)}
+.game .acts button{min-height:clamp(48px,7dvh,62px);font-size:clamp(15px,4.3vw,18px);font-weight:400;border:0;border-radius:clamp(18px,3dvh,26px);background:#232327;color:#fff;padding:0 6px;white-space:nowrap;letter-spacing:.01em}
+.game .acts button:disabled{opacity:.35}
+.game .acts .arw{display:grid;place-items:center;padding:0}
+.game .acts .arw svg{width:22px;height:22px}
+.game .acts .arw.on{background:#34343a;font-size:18px}
+.game .acts.go button{animation:none!important}
 .game .pill{min-height:clamp(48px,6.8dvh,62px)}
 .game .msg{font-size:15px;margin-bottom:6px;min-height:0}
 .game .rz{position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:6;background:rgba(18,18,22,.97);border:1.5px solid #2a2a2f;border-radius:22px;padding:10px 12px;gap:10px;box-shadow:0 -10px 30px rgba(0,0,0,.5);margin:0}
@@ -962,10 +969,10 @@ function helpHTML(){
   <h3>All-ins and side pots</h3><p>If you’re all-in you can only win what you put in from each opponent; extra bets between others go to a side pot. If the pot ties, it’s split.</p>`;
   else if(helpTab==='hands')body=`<h3>Hand rankings</h3><p>Strongest first. Faded cards don’t count towards the hand.</p><div class="hands">${HANDS.map(([a,b,c],k)=>`<div class="hrow"><div class="hhd"><span class="hn2">${k+1}</span><div><b>${a}</b><small>${b}</small></div></div><div class="hcs">${handCards(c)}</div></div>`).join('')}</div>
   <p>The winning five cards are outlined in green at showdown, and your current best hand shows under your chips.</p>`;
-  else body=`<h3>AI personalities</h3><p>Every opponent has a personality (how they like to play) and an intelligence level (how well they play it). Tap any opponent at the table to see their profile and what they’ve done so far.</p>
+  else body=`<h3>AI personalities</h3><p>Every opponent has a hidden personality (how they like to play) and a hidden intelligence level (how well they play it). Nobody is labelled: work out who’s who from how they play. Tap any opponent at the table to see the stats you’ve gathered on them.</p>
   ${STYLES.map(s=>`<div class="type"><span class="tag">${s.tag}</span><b>The ${s.st}</b><p>${s.d}</p><p class="beat">How to beat them: ${s.b}</p></div>`).join('')}
   <h3>Intelligence levels</h3><div class="iqt">${IQ_NAMES.map(k=>`<div><b>${k}</b><span>${IQ[k].d}</span></div>`).join('')}</div>
-  <p>In single games the table is a random mix centred on Normal: mostly Normal players, with some Easy, some Hard and the occasional Expert. Tap an opponent to see their level. In tournaments it rises through the rounds: Easy in the Qualifier, Normal to Hard in the Semi-final, Hard to Expert in the Grand Final, and the Boss is always Legendary.</p>
+  <p>In single games the table is a random mix centred on Normal: mostly Normal players, with some Easy, some Hard and the occasional Expert. In tournaments it rises through the rounds: Easy in the Qualifier, Normal to Hard in the Semi-final, Hard to Expert in the Grand Final, and the Boss is always Legendary.</p>
   <h3>They learn how you play</h3><p>Opponents keep a profile of every player at the table: how many hands you play, how often you bet and raise, how often you fold to a bet, and how many bluffs you’ve been caught with. Smarter opponents use it. Bluff a lot and they call you down more; fold too often and they bet at you more. They also mix up their own play, so they’re never completely predictable.</p>
   <h3>Fair play</h3><p>AI players never see your cards, each other’s cards or the cards still to come. Higher difficulty only means better decisions; the deck is always shuffled fairly.</p>`;
   return `<div class="help" role="dialog" aria-label="Help"><div class="in"><header><h2>Help</h2><button class="mbtn" data-a="hclose" aria-label="Close help">✕</button></header>
@@ -992,7 +999,7 @@ function renderMenu(){
     <p class="rec">${curCity().name} wins: <b>${fmt(((ST.tour.cities||{})[curCity().id]||{}).won||0)}</b> of ${fmt(((ST.tour.cities||{})[curCity().id]||{}).played||0)}</p></div>`:`
   <div class="opsec"><div class="lrow"><span>AI opponents</span><button class="reroll" data-a="reroll">⟳ New players</button></div>
   <div class="seg">${[1,2,3,4,5].map(n=>`<button data-a="cnt" data-v="${n}" class="${aiCount===n?'sel':''}" aria-label="${n} AI opponent${n>1?'s':''}${n===1?' (heads-up)':''}">${n}</button>`).join('')}</div>
-  <div class="roster" style="grid-template-columns:repeat(${aiCount},minmax(0,1fr))">${roster.slice(0,aiCount).map(a=>`<div class="ai"><span>${face(a.av)}</span><b>${a.name}</b><small>${a.st}</small></div>`).join('')}</div></div>`}
+  <div class="roster" style="grid-template-columns:repeat(${aiCount},minmax(0,1fr))">${roster.slice(0,aiCount).map(a=>`<div class="ai"><span>${face(a.av)}</span><b>${a.name}</b></div>`).join('')}</div></div>`}
   ${mode==='tour'&&run?'':mode==='tour'&&cityIdx>=unlocked?`<button class="pill" disabled>Locked</button>`:`<button class="pill btn" data-a="start">${mode==='tour'?'Start '+curCity().name+' tournament':'Start game'}</button>`}</div>${helpOpen?helpHTML():''}`;
 }
 function put(p,a){a=Math.min(a,p.chips);p.chips-=a;p.bet+=a;p.total+=a;if(p.chips===0)p.allIn=true}
@@ -1178,9 +1185,9 @@ function seatHTML(i,t){
   let mini='';
   if(!p.out&&p.hand.length&&!p.folded)mini=p.show?p.hand.map(c=>cardHTML(c)).join(''):'<div class="card back"></div><div class="card back"></div>';
   const hn=p.show&&board.length>=3?handName(best(p.hand.concat(board)).s):'';
-  return `<div class="seat${on?' on':''}${dim?' dim':''}${p.won?' win':''}" style="--t:${t||1000}ms" data-a="prof" data-v="${i}" role="button" tabindex="0" aria-label="${p.name}, ${p.st}: view profile">
+  return `<div class="seat${on?' on':''}${dim?' dim':''}${p.won?' win':''}" style="--t:${t||1000}ms" data-a="prof" data-v="${i}" role="button" tabindex="0" aria-label="${p.name}: view what you've seen">
     ${on?'<div class="tarr" aria-label="Their turn"></div>':''}<div class="av">${face(p.av)}${dealer===i&&!p.out?'<b class="d">D</b>':''}</div>
-    <div class="nm">${p.name}</div><div class="sty">${p.st}</div>
+    <div class="nm">${p.name}</div>
     <div class="ch">${p.out?'Out':fmt(p.chips)}</div>
     <div class="ab"><span class="act${p.folded?' f':''}">${p.act}</span>${bubIn(p)}</div>
     <div class="mini">${mini}</div>
@@ -1217,11 +1224,13 @@ function controlsHTML(){
       <div class="prow">${pre.map(([l,v])=>`<button data-a="rset" data-v="${v}">${l}</button>`).join('')}</div></div>`;
   }
   const dis=mine?'':' disabled';
-  const goCls=mine&&pulse?' go':'';
-  return `${panel}${panel?'':`<div class="status${mine?' mine':''}">${status}</div>`}<div class="acts${goCls}">
-    <button class="fold" data-a="fold"${dis}>Fold</button>
-    <button class="call" data-a="call"${dis}>${callTxt}</button>
-    <button data-a="rtoggle" class="${raiseOpen&&canRaise?'on':''}"${canRaise?'':' disabled'}>${raiseOpen&&canRaise?'Close':curBet>me.bet||!mine?'Raise':'Bet'}</button></div>`;
+  const facing=toCall>0&&inHand(me);
+  const quick=canRaise?`${curBet>0?'Raise':'Bet'} ${fmt(minTo>=maxTo?maxTo:minTo)}`:(curBet>0?'Raise':'Bet');
+  return `${panel}${panel?'':`<div class="status${mine?' mine':''}">${status}</div>`}<div class="acts${facing?' four':''}">
+    ${facing?`<button data-a="fold"${dis}>Fold</button>`:''}
+    <button data-a="call"${dis}>${callTxt}</button>
+    <button data-a="qraise"${canRaise?'':' disabled'}>${quick}</button>
+    <button class="arw${raiseOpen&&canRaise?' on':''}" data-a="rtoggle" aria-label="${raiseOpen&&canRaise?'Close bet slider':'Choose bet amount'}"${canRaise?'':' disabled'}>${raiseOpen&&canRaise?'✕':UP}</button></div>`;
 }
 function stage(){
   if(phase==='done')return P.some(p=>p.best)?'Showdown':'Hand over';
@@ -1297,6 +1306,7 @@ app.addEventListener('click',e=>{
   else if(a==='rtoggle'){raiseOpen=!raiseOpen;document.getElementById('toast').classList.remove('show');render()}
   else if(a==='rset'){raiseTo=+b.dataset.v;haptic();render()}
   else if(a==='rgo'){haptic();act(0,'raise',raiseTo)}
+  else if(a==='qraise'){const me=P[0];haptic();act(0,'raise',Math.min(curBet+minRaise,me.bet+me.chips))}
 });
 app.addEventListener('input',e=>{
   if(e.target.id!=='rg')return;
@@ -1321,19 +1331,17 @@ function sheetRaw(kind,inner){
   sheetEl.innerHTML=`<div class="ov" data-s="stay"><div class="sheet tall" role="dialog" aria-modal="true"><div class="grab"></div>${inner}</div></div>`;
 }
 function showProfile(i){
-  const p=P[i],sty=styleOf(p.st),pr=profOf(p),c=pr.raw,Q=IQ[p.iq]||IQ.Normal;
+  const p=P[i],c=profOf(p).raw;
   const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
   const row=(l,v,n)=>`<div><span>${l}</span><b>${v}</b>${n?`<small>${n}</small>`:''}</div>`;
   leaveOpen=true;
   sheetRaw('prof',`<div class="em" style="font-size:72px;display:flex;justify-content:center">${face(p.av)}</div><h2>${p.name}</h2>
-    <p class="pfsub"><span class="pftag">The ${sty.st}</span><span class="pftag iq">${p.iq} intelligence</span></p>
-    <p>${sty.d}</p>
+    <p>Your notes on how ${p.name} has played so far. Watch the numbers build up to work out their style.</p>
     <div class="pfs"><div class="pfh">What you’ve seen this game <small>${c.h} hand${c.h===1?'':'s'}</small></div>
       ${row('Hands played',pct(c.vp,c.h),'voluntarily put chips in')}
       ${row('Bets & raises',pct(c.ag,c.ag+c.pa),'of their actions')}
       ${row('Folds to a bet',pct(c.ftb,c.fb),c.fb?c.ftb+' of '+c.fb:'')}
       ${row('Bluffs caught',c.sa?c.sb+' of '+c.sa:'–','bet, then showed a weak hand')}</div>
-    <p class="pfbeat">${sty.b}</p>
     <button class="st" data-s="stay">Close</button>`);
 }
 function showLeave(){
