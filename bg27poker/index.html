@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="BG27 Poker: Texas Hold'em against AI players, with London, New York and Paris tournaments, statistics and a trophy cabinet.">
-<meta name="theme-color" content="#0e0e11">
+<meta name="description" content="BG27 Poker – Texas Hold'em vs AI players">
+<meta name="theme-color" content="#000000">
 <title>BG27 Poker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
@@ -213,7 +213,7 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .card.slot{background:transparent;border:2px solid var(--line);box-shadow:none}
 .card.slot::after{background:repeating-linear-gradient(-45deg,#1d1d21 0 4px,transparent 4px 18px)}
 .card.win{box-shadow:0 0 0 3px var(--go),0 0 22px rgba(126,232,166,.45)}
-.card.new{animation:deal .38s cubic-bezier(.2,.8,.3,1) both}
+.card.new{animation:none}
 @keyframes deal{from{transform:translateY(-18px) rotate(-4deg) scale(.9);opacity:0}}
 .pot{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:16px}
 .stage{font-size:13px;color:var(--lime);border:1.5px solid rgba(184,242,92,.35);border-radius:999px;padding:3px 12px;min-height:24px}
@@ -463,7 +463,7 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .game .board{display:flex;justify-content:center;gap:6px}
 .game .board .card{flex:none;width:min(calc((100% - 24px) / 5),10.6dvh);border-radius:clamp(9px,1.6dvh,16px);align-self:flex-start;padding:clamp(5px,1.1dvh,10px) clamp(5px,1.2dvh,10px) clamp(6px,1.3dvh,12px)}
 .game .board .card .r{font-size:min(7.6vw,4.6dvh)}.game .board .card .s{font-size:min(6.4vw,3.9dvh)}
-.game .ctl{flex:none;position:relative}
+.game .ctl{flex:none;position:relative;margin-top:clamp(4px,1.4dvh,16px)}
 .game .status{min-height:clamp(28px,4.4dvh,40px);margin-bottom:clamp(4px,.8dvh,8px);font-size:14px}
 .game .acts{grid-template-columns:minmax(0,1fr) minmax(0,1fr) clamp(46px,13vw,56px);gap:clamp(6px,2vw,10px)}
 .game .acts.four{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) clamp(44px,12vw,52px)}
@@ -485,7 +485,7 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .rx{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #3a3a40;background:none;color:#ccc;font-size:14px;position:relative}
 .rx::after{content:"";position:absolute;inset:-6px}
 .rshow{display:block;margin:0 auto 6px;background:none;border:0;color:var(--go);font-size:14px;min-height:32px}
-.game .me{flex:none;--mh:min(clamp(104px,24.5dvh,270px),calc((min(100vw,520px) - 42px) * .6));--cw:calc(var(--mh) * .73);height:var(--mh);margin-top:clamp(6px,1.2dvh,14px);gap:14px;grid-template-columns:calc(var(--cw) * 1.72) minmax(0,1fr)}
+.game .me{flex:none;--mh:min(clamp(104px,24.5dvh,270px),calc((min(100vw,520px) - 42px) * .6));--cw:calc(var(--mh) * .73);height:var(--mh);margin-top:clamp(12px,2.4dvh,26px);gap:14px;grid-template-columns:calc(var(--cw) * 1.72) minmax(0,1fr)}
 .game .hole{height:100%;justify-content:flex-start}
 .game .hole .card{flex:none;height:var(--mh);width:var(--cw);aspect-ratio:auto;border-radius:clamp(10px,1.8dvh,18px);padding:clamp(7px,1.4dvh,14px) clamp(8px,1.6dvh,16px)}
 .game .hole .card .r{font-size:clamp(22px,5.6dvh,52px)}.game .hole .card .s{font-size:clamp(18px,4.6dvh,42px)}
@@ -1055,7 +1055,9 @@ function startHand(){
   for(let k=0;k<2;k++)for(const p of P)if(!p.out)p.hand.push(deck.pop());
   HS={vpip:false,pfr:false};aggIdx=-1;
   for(const q of P)if(!q.out){profOf(q).raw.h++;if(q.adapt&&handNo%5===1)q.gear=[-.15,0,.2][Math.floor(Math.random()*3)]}
-  phase='play';proceed(bbI);
+  phase='play';turn=-1;dealAnim=true;render();
+  const dealMs=reduceMotion()?0:P.filter(p=>!p.out).length*2*DEAL_STEP+DEAL_DUR+60;
+  timer=setTimeout(()=>proceed(bbI),dealMs);
 }
 function act(i,type,to){
   const p=P[i];raiseOpen=false;
@@ -1106,7 +1108,7 @@ function endStreet(){
     phase='runout';render();timer=setTimeout(endStreet,1100);return;
   }
   phase='play';render();
-  timer=setTimeout(()=>proceed(dealer),450);
+  timer=setTimeout(()=>proceed(dealer),street===1?720:520);
 }
 let HS={vpip:false,pfr:false};
 function recordHand(sd){
@@ -1264,6 +1266,28 @@ function render(t,alert){pulse=!!alert;
     <div class="nm">${esc(me.name)}</div>
     <div class="ch">${fmt(me.chips)}</div>
     <div class="ab"><span class="act${me.folded?' f':''}">${me.act}</span>${bubIn(me)}</div></div></div>`;
+  animateDeal();
+}
+/* ---- dealing animation: cards fly out from the middle of the table ---- */
+let dealAnim=false;
+const reduceMotion=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DEAL_STEP=75,DEAL_DUR=340;
+function animateDeal(){
+  const bd=app.querySelector&&app.querySelector('.board');
+  if(!bd||reduceMotion()||!bd.animate){dealAnim=false;return}
+  const B=bd.getBoundingClientRect(),cx=B.left+B.width/2,cy=B.top+B.height/2;
+  const fly=(el,delay,dur)=>{const r=el.getBoundingClientRect(),dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2);
+    el.animate([{transform:`translate(${dx}px,${dy}px) rotate(-14deg) scale(.55)`,opacity:0},{opacity:1,offset:.2},{transform:'none',opacity:1}],
+      {duration:dur,delay,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'})};
+  const done=new Set();
+  if(dealAnim){                                     /* two rounds, one card each, starting left of the dealer */
+    dealAnim=false;let k=0;const L=P.length;
+    for(let rnd=0;rnd<2;rnd++)for(let j=1;j<=L;j++){const i=(dealer+j)%L;if(P[i].out)continue;
+      const el=i===0?app.querySelectorAll('.hole .card')[rnd]:app.querySelectorAll(`.seat[data-v="${i}"] .mini .card`)[rnd];
+      if(el){fly(el,k*DEAL_STEP,DEAL_DUR);done.add(el);k++}}
+  }
+  let b=0;app.querySelectorAll('.board .card.new').forEach(el=>{fly(el,b*110,380);b++});   /* flop / turn / river */
+  app.querySelectorAll('.mini .card.new').forEach(el=>{if(!done.has(el))el.animate([{transform:'rotateY(90deg)'},{transform:'none'}],{duration:300,easing:'ease-out'})});
 }
 app.addEventListener('click',e=>{
   unlockAudio();
