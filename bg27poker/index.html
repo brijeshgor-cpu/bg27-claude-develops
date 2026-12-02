@@ -302,12 +302,19 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .rr.w .rn span{color:var(--go)}
 .rr:not(.w) .rc{opacity:.75}
 .rc{display:flex;gap:3px}
+.hc.sm{width:34px;max-width:none;border-radius:6px;padding:3px 4px 4px;aspect-ratio:.72}
+.hc.sm b{font-size:14px;font-weight:600}.hc.sm i{font-size:12px}
 .hc.xs{width:24px;max-width:none;border-radius:5px;padding:2px 3px 3px;aspect-ratio:.72;position:relative}
 .hc.xs b{font-size:11px;font-weight:600}.hc.xs i{font-size:10px}
 .hc.xs.own::after{content:"";position:absolute;left:3px;right:3px;bottom:-5px;height:2.5px;border-radius:2px;background:var(--lime)}
 .ra{text-align:right;font-size:14px;font-weight:600;color:var(--go);font-variant-numeric:tabular-nums}
 .ra small{display:block;font-size:10.5px;font-weight:400;color:#8e8e96}
 .rr:not(.w) .ra{color:#c9c9cf}
+.held{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.held small,.held5 small,.rh small{font-size:12px;color:#8e8e96}
+.held5{margin:0 0 6px}
+.hcs{display:flex;gap:4px;align-items:center}
+.rh{margin-top:4px;gap:3px}.rh small{margin-right:3px;font-size:11px}
 .rnote{margin:6px 2px 2px;font-size:11.5px;color:#8e8e96}
 .wh{padding:6px 2px 12px}
 .wh+.wh{border-top:1px solid #26262b;padding-top:12px}
@@ -1190,12 +1197,15 @@ function resultsHTML(){
   const nm=p=>p.human?'You':p.name;
   const cardsOf=(p,cls)=>{const own=new Set(p.hand.map(c=>c.id));
     return orderFive(p.best.cards).map(c=>`<span class="hc ${cls}${c.s==='h'||c.s==='d'?' red':''}${own.has(c.id)?' own':''}"><b>${rn(c.r)}</b><i>${SYM[c.s]}</i></span>`).join('')};
+  const held=(p,cls)=>p.hand.map(c=>`<span class="hc ${cls}${c.s==='h'||c.s==='d'?' red':''}"><b>${rn(c.r)}</b><i>${SYM[c.s]}</i></span>`).join('');
   const win=sd.filter(p=>p.won>0),rest=sd.filter(p=>!(p.won>0));
   const big=win.map(p=>`<div class="wh"><div class="whh"><b>🏆 ${nm(p)}${p.human?'r':'’s'} winning hand</b><span>${handName(p.best.s)} · +${fmt(p.won)}</span></div>
+    <div class="held"><small>${p.human?'Your':nm(p)+'’s'} two cards</small><div class="hcs">${held(p,'sm')}</div></div>
+    <div class="held5"><small>Best five</small></div>
     <div class="whc">${cardsOf(p,'md')}</div></div>`).join('');
-  const small=rest.length?`<div class="rlab">Beaten hands</div>`+rest.map(p=>`<div class="rr"><div class="rn"><b>${nm(p)}</b><span>${handName(p.best.s)}</span></div>
+  const small=rest.length?`<div class="rlab">Beaten hands</div>`+rest.map(p=>`<div class="rr"><div class="rn"><b>${nm(p)}</b><span>${handName(p.best.s)}</span><div class="hcs rh"><small>held</small>${held(p,'xs')}</div></div>
       <div class="rc">${cardsOf(p,'xs')}</div><div class="ra">${p.refund?'<small>returned</small>'+fmt(p.refund):''}</div></div>`).join(''):'';
-  return `<div class="res">${big}${small}<p class="rnote">Underlined cards are the player’s own two cards; the rest come from the board.</p></div>`;
+  return `<div class="res">${big}${small}<p class="rnote">Underlined cards in a best five came from the player’s own two cards; the rest come from the board.</p></div>`;
 }
 const bubble=p=>p.won?`<div><span class="bub g">+${fmt(p.won)}</span></div>`:p.refund?`<div><span class="bub rf">↩ ${fmt(p.refund)}</span></div>`:p.bet?`<div><span class="bub">${fmt(p.bet)}</span></div>`:'';
 function seatHTML(i,t){
