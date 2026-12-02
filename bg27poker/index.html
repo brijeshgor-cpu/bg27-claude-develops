@@ -351,6 +351,63 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .reroll{align-self:center;background:none;border:1.5px solid var(--line);color:#ccc;border-radius:999px;min-height:40px;padding:0 16px;font-size:14px}
 .menu .pill{margin-top:auto}
 .box .nm{margin-top:2px;font-size:14px}
+/* ===== menu screen: fit one screen on any phone ===== */
+#app.menuf{height:100dvh;min-height:0;padding:calc(env(safe-area-inset-top) + 6px) 16px calc(env(safe-area-inset-bottom) + 10px)}
+.menuf .menu{flex:1;min-height:0;gap:clamp(6px,1.4dvh,18px);padding-top:0}
+.menuf .mbar{flex:none}
+.menuf .sbtn{min-height:40px;padding:0 14px;font-size:14px}
+.menuf .mbtn{width:40px;height:40px}
+.menuf .logo{flex:none}
+.menuf .spade{width:clamp(18px,3.4dvh,40px);margin-bottom:clamp(2px,.6dvh,8px)}
+.menuf .wm{font-size:clamp(32px,6.6dvh,60px)}
+.menuf .pk{font-size:clamp(10px,1.8dvh,17px);margin-top:clamp(3px,.6dvh,8px)}
+.menuf .aces{flex:none;margin:clamp(0px,.6dvh,6px) 0 clamp(2px,.8dvh,10px)}
+.menuf .aces .card{width:clamp(34px,6.4dvh,64px);border-radius:clamp(7px,1.2dvh,12px);padding:clamp(4px,.9dvh,9px) clamp(5px,1dvh,10px)}
+.menuf .aces .card .r{font-size:clamp(14px,2.6dvh,26px)}.menuf .aces .card .s{font-size:clamp(12px,2.2dvh,22px)}
+.menuf .tag{margin:clamp(-10px,-1dvh,-4px) 0 0;font-size:13px}
+.nmrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px;flex:none}
+.nmrow input{width:100%;height:clamp(44px,6.4dvh,54px);border-radius:16px;border:2px solid var(--line);background:#18181c;color:#fff;font:inherit;font-size:16px;padding:0 14px;-webkit-user-select:text;user-select:text}
+.nmrow input:focus{outline:none;border-color:var(--go)}
+.menuf .seg2 button{min-height:clamp(44px,6.4dvh,54px);border-radius:16px;font-size:14.5px;padding:0 2px;white-space:nowrap}
+.nmrow{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)!important}
+.opsec{display:flex;flex-direction:column;gap:clamp(6px,1.1dvh,12px);flex:none}
+.lrow{display:flex;justify-content:space-between;align-items:center}
+.lrow span{font-size:14px;color:var(--mute);padding-left:4px}
+.menuf .reroll{min-height:36px;padding:0 12px;font-size:13px;align-self:auto}
+.menuf .seg button{min-height:clamp(42px,6dvh,54px);border-radius:16px}
+.menuf .roster{display:grid;gap:6px}
+.menuf .ai{flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:clamp(5px,1dvh,10px) 2px;border-radius:16px;text-align:center;min-width:0}
+.menuf .ai span:first-child{font-size:clamp(22px,4dvh,34px)}
+.menuf .ai b{font-size:12.5px;max-width:100%}
+.menuf .ai small{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.menuf .cities{flex:none;gap:6px}
+.menuf .city{min-height:0;padding:clamp(5px,1dvh,12px) 4px;border-radius:16px;gap:0}
+.menuf .city .fl{font-size:clamp(18px,3.2dvh,30px)}
+.menuf .city b{font-size:13.5px}.menuf .city small{font-size:11px}
+.menuf .tinfo{flex:none;padding:clamp(8px,1.6dvh,16px) 14px;border-radius:20px}
+.menuf .tinfo h3{font-size:clamp(15px,2.3dvh,20px);margin:0 0 clamp(6px,1.2dvh,12px)}
+.menuf .tinfo p{margin-top:clamp(6px,1dvh,10px);font-size:13.5px;line-height:1.4}
+.menuf .lkmsg{margin:0 0 8px!important;font-size:13px}
+.menuf .brk{gap:clamp(4px,.9dvh,10px)}
+.menuf .barr{display:none}
+.menuf .brow{grid-template-columns:clamp(30px,5dvh,46px) minmax(0,1fr) auto;gap:10px}
+.menuf .bic{width:clamp(30px,5dvh,46px);height:clamp(30px,5dvh,46px);border-radius:11px}
+.menuf .bic svg{width:58%;height:58%}
+.menuf .btx{display:block;line-height:1.25}
+.menuf .btx b{display:block;font-size:14px}
+.menuf .btx span{display:inline;font-size:12px}
+.menuf .bst.un{margin:0;padding:2px 9px;font-size:11.5px;align-self:center}
+.menuf .bst.ok{margin:0;font-size:11.5px;align-self:center}
+.menuf .bchamp{flex-direction:row;justify-content:center;gap:8px;padding:clamp(6px,1.1dvh,12px) 10px;border-radius:14px}
+.menuf .bcr svg{width:22px;height:22px}
+.menuf .bchamp b{font-size:14px}.menuf .bchamp span{display:none}
+.menuf .resume{flex:none;padding:clamp(10px,1.6dvh,16px) 14px;gap:clamp(8px,1.2dvh,14px);border-radius:20px}
+.menuf .rh .rf{font-size:clamp(22px,4dvh,34px)}
+.menuf .rh b{font-size:15px}.menuf .rh span{font-size:13px}
+.menuf .ab{min-height:36px;margin-top:-4px}
+.menuf .menu .pill{flex:none;min-height:clamp(48px,6.8dvh,62px)}
+@media (max-height:920px){.menuf .tmode .aces,.menuf .tmode .tag{display:none}}
+@media (max-height:600px){.menuf .smode .tag{display:none}.menuf .ai small{display:none}.menuf .tinfo .rec{display:none}}
 /* ===== table screen: fit one screen on any phone (sizes follow the screen height) ===== */
 #app.game{height:100dvh;min-height:0;padding:calc(env(safe-area-inset-top) + 6px) 14px calc(env(safe-area-inset-bottom) + 8px);gap:0}
 .game .top{flex:none;min-height:40px}
@@ -473,11 +530,11 @@ const CROWN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const DOWN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>';
 /* done = stages cleared; live = stage currently being played (0 = none) */
-function bracketHTML(done,live){
+function bracketHTML(done,live,compact){
   const rows=STG().map((g,k)=>{
     const st=k<done?`<span class="bst ok">${TICK} Cleared</span>`:(k===done&&!live)||k===live-1?`<span class="bst un">${live===k+1?'Playing':'Unlocked'}</span>`:`<span class="bst lk">${LOCK}</span>`;
     return `<div class="brow${k<done?' cl':''}"><div class="bic" style="color:${g.c};background:${g.bg}">${TROPHY}</div>
-      <div class="btx"><b>Table ${k+1} — ${g.name}</b><span>5 ${g.tier} AI opponents</span><span>Starting chips: ${fmt(g.chips)}</span>${st.includes('lk')?'':st}</div>${st.includes('lk')?st:'<span></span>'}</div><div class="barr">${DOWN}</div>`;
+      ${compact?`<div class="btx"><b>Table ${k+1} — ${g.name}</b><span>5 ${g.tier} AI · ${fmt(g.chips)} chips</span></div>${st}`:`<div class="btx"><b>Table ${k+1} — ${g.name}</b><span>5 ${g.tier} AI opponents</span><span>Starting chips: ${fmt(g.chips)}</span>${st.includes('lk')?'':st}</div>${st.includes('lk')?st:'<span></span>'}`}</div><div class="barr">${DOWN}</div>`;
   }).join('');
   const won=done>=STG().length;
   return `<div class="brk">${rows}<div class="bchamp${won?' won':''}"><div class="bcr">${CROWN}</div><b>Tournament Champion</b><span>${won?'Championship trophy unlocked':'Win the Grand Final to unlock the trophy'}</span></div></div>`;
@@ -792,25 +849,23 @@ function renderMenu(){
   if(run&&mode==='tour')cityIdx=run.tour.city;
   const rc=run?CITIES[run.tour.city]:null,rs=run?rc.stages[run.tour.table-1]:null;
   const resume=run?`<div class="resume"><div class="rh"><span class="rf">${rc.flag}</span><div><b>${rc.name} tournament in progress</b><span>${run.pending?rs.name+' cleared':rs.name+' · hand '+(run.handNo+1)} · ${fmt(run.P[0].chips)} chips</span></div></div>
-    ${bracketHTML(run.tour.table-1+(run.pending?1:0),0)}
+    ${bracketHTML(run.tour.table-1+(run.pending?1:0),run.pending?0:run.tour.table,1)}
     <button class="pill btn" data-a="resume">Resume tournament</button><button class="ab" data-a="abandon">Abandon tournament</button></div>`:'';
-  app.className='';
-  app.innerHTML=`<div class="menu">
+  app.className='menuf';
+  app.innerHTML=`<div class="menu ${mode==='tour'?'tmode':'smode'}${run&&mode==='tour'?' rmode':''}">
   <div class="mbar"><div class="mbl"><button class="sbtn" data-a="stats">Statistics</button><button class="sbtn" data-a="cab">Trophies</button></div><div class="mbl"><button class="mbtn" data-a="deck" aria-label="Card backs"><span class="card back dsw"></span></button><button class="mbtn" data-a="drop" aria-label="Menu">${DOTS}</button></div></div>
   ${dropOpen?`<div class="drop"><button data-a="stats">Statistics</button><button data-a="cab">Trophy cabinet</button><button data-a="deck">Card backs</button><button data-a="help" data-v="rules">How to play</button><button data-a="help" data-v="hands">Hand rankings</button><button data-a="help" data-v="ai">AI player types</button><button data-a="snd">Turn alert sound: ${sndOn?'On':'Off'}</button></div>`:''}
   <div class="logo" role="img" aria-label="BG27 Poker"><svg class="spade" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 5C42 22 8 38 8 62c0 15 12 25 25 24 8-.6 13-5 15.5-9.5C47.5 89 43 97 34 104h32c-9-7-13.5-15-14.5-27.5C54 81 59 85.4 67 86c13 1 25-9 25-24C92 38 58 22 50 5z" fill="none" stroke="#e8403e" stroke-width="5.5" stroke-linejoin="miter"/></svg>
   <div class="wm"><span>BG</span><span class="r27">27</span></div><div class="pk">POKER</div></div>
   <div class="aces" aria-label="Pair of aces"><div class="card"><span class="r">A</span><span class="s">♠</span></div><div class="card red"><span class="r">A</span><span class="s">♥</span></div></div>
   <p class="tag">Texas Hold'em</p>
-  <div class="fld"><label for="nm">Your name</label><input id="nm" maxlength="16" autocomplete="off" placeholder="Enter your name" value="${esc(myName==='You'?'':myName)}"></div>
-  <div class="fld"><label>Mode</label><div class="seg2"><button data-a="mode" data-v="single" class="${mode==='single'?'sel':''}">Single game</button><button data-a="mode" data-v="tour" class="${mode==='tour'?'sel':''}">Tournament 🏆</button></div></div>
+  <div class="nmrow"><input id="nm" maxlength="16" autocomplete="off" placeholder="Your name" aria-label="Your name" value="${esc(myName==='You'?'':myName)}"><div class="seg2" role="group" aria-label="Mode"><button data-a="mode" data-v="single" class="${mode==='single'?'sel':''}">Single</button><button data-a="mode" data-v="tour" class="${mode==='tour'?'sel':''}">Tournament</button></div></div>
   ${mode==='tour'&&run?resume:mode==='tour'?`${cityCards()}<div class="tinfo"><h3>${curCity().flag} BG27 ${curCity().name} Championship</h3>
-    ${cityIdx>=unlocked?`<p class="lkmsg">${LOCK} Win the ${CITIES[cityIdx-1].name} Championship to unlock ${curCity().name}.</p>`:''}${bracketHTML(cityIdx>=unlocked?-1:0,0)}
-    <p>Win all three tables in a row to be crowned champion. Lose all your chips at any table and you’re out. Blinds rise every ${curCity().every} hands.</p>
+    ${cityIdx>=unlocked?`<p class="lkmsg">${LOCK} Win the ${CITIES[cityIdx-1].name} Championship to unlock ${curCity().name}.</p>`:''}${bracketHTML(cityIdx>=unlocked?-1:0,0,1)}
     <p class="rec">${curCity().name} wins: <b>${fmt(((ST.tour.cities||{})[curCity().id]||{}).won||0)}</b> of ${fmt(((ST.tour.cities||{})[curCity().id]||{}).played||0)}</p></div>`:`
-  <div class="fld"><label>AI opponents</label><div class="seg">${[1,2,3,4,5].map(n=>`<button data-a="cnt" data-v="${n}" class="${aiCount===n?'sel':''}">${n}<small>${n===1?'1v1':'&nbsp;'}</small></button>`).join('')}</div></div>
-  <div class="roster">${roster.slice(0,aiCount).map(a=>`<div class="ai"><span>${a.av}</span><div><b>${a.name}</b><small>${a.st}</small></div></div>`).join('')}</div>
-  <button class="reroll" data-a="reroll">New random players</button>`}
+  <div class="opsec"><div class="lrow"><span>AI opponents</span><button class="reroll" data-a="reroll">⟳ New players</button></div>
+  <div class="seg">${[1,2,3,4,5].map(n=>`<button data-a="cnt" data-v="${n}" class="${aiCount===n?'sel':''}" aria-label="${n} AI opponent${n>1?'s':''}${n===1?' (heads-up)':''}">${n}</button>`).join('')}</div>
+  <div class="roster" style="grid-template-columns:repeat(${aiCount},minmax(0,1fr))">${roster.slice(0,aiCount).map(a=>`<div class="ai"><span>${a.av}</span><b>${a.name}</b><small>${a.st}</small></div>`).join('')}</div></div>`}
   ${mode==='tour'&&run?'':mode==='tour'&&cityIdx>=unlocked?`<button class="pill" disabled>Locked</button>`:`<button class="pill btn" data-a="start">${mode==='tour'?'Start '+curCity().name+' tournament':'Start game'}</button>`}</div>${helpOpen?helpHTML():''}`;
 }
 function put(p,a){a=Math.min(a,p.chips);p.chips-=a;p.bet+=a;p.total+=a;if(p.chips===0)p.allIn=true}
