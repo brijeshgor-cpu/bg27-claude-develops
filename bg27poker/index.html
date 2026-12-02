@@ -475,11 +475,13 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .rx{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #3a3a40;background:none;color:#ccc;font-size:14px;position:relative}
 .rx::after{content:"";position:absolute;inset:-6px}
 .rshow{display:block;margin:0 auto 6px;background:none;border:0;color:var(--go);font-size:14px;min-height:32px}
-.game .me{flex:none;height:clamp(96px,21dvh,230px);margin-top:clamp(6px,1.2dvh,14px);gap:12px;grid-template-columns:auto minmax(0,1fr)}
+.game .me{flex:none;--mh:min(clamp(96px,21dvh,230px),calc((min(100vw,520px) - 42px) * .5));--cw:calc(var(--mh) * .73);height:var(--mh);margin-top:clamp(6px,1.2dvh,14px);gap:14px;grid-template-columns:calc(var(--cw) * 1.72) minmax(0,1fr)}
 .game .hole{height:100%;justify-content:flex-start}
-.game .hole .card{flex:none;height:100%;width:auto;aspect-ratio:.73;border-radius:clamp(10px,1.8dvh,18px);padding:clamp(7px,1.4dvh,14px) clamp(8px,1.6dvh,16px)}
+.game .hole .card{flex:none;height:var(--mh);width:var(--cw);aspect-ratio:auto;border-radius:clamp(10px,1.8dvh,18px);padding:clamp(7px,1.4dvh,14px) clamp(8px,1.6dvh,16px)}
 .game .hole .card .r{font-size:clamp(22px,5.6dvh,52px)}.game .hole .card .s{font-size:clamp(18px,4.6dvh,42px)}
-.game .hole .card+.card{margin-left:calc(-1 * clamp(14px,3dvh,34px))}
+.game .hole .card+.card{margin-left:calc(var(--cw) * -.28)}
+.game .hole{width:calc(var(--cw) * 1.72);overflow:visible}
+.game .box,.game .box.on{border:0;background:#1c1c1f}
 .game .box{padding:clamp(4px,1dvh,12px) 6px;gap:0;border-radius:clamp(16px,2.6dvh,26px);overflow:hidden}
 .game .box .hn.top{font-size:clamp(11px,1.7dvh,15px);margin:0 0 clamp(0px,.5dvh,4px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;text-align:center;flex:none;display:flex;justify-content:center}
 .game .box .av{font-size:clamp(24px,4.6dvh,48px)}
