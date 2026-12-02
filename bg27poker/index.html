@@ -351,6 +351,60 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .reroll{align-self:center;background:none;border:1.5px solid var(--line);color:#ccc;border-radius:999px;min-height:40px;padding:0 16px;font-size:14px}
 .menu .pill{margin-top:auto}
 .box .nm{margin-top:2px;font-size:14px}
+/* ===== table screen: fit one screen on any phone (sizes follow the screen height) ===== */
+#app.game{height:100dvh;min-height:0;padding:calc(env(safe-area-inset-top) + 6px) 14px calc(env(safe-area-inset-bottom) + 8px);gap:0}
+.game .top{flex:none;min-height:40px}
+.game .opps{flex:none;margin-top:2px;gap:4px}
+.game .seat{padding-top:2px}
+.game .av{font-size:clamp(26px,5.4dvh,52px);padding:clamp(3px,.6dvh,6px)}
+.game .d{width:20px;height:20px;font-size:11px;line-height:20px;right:-4px;bottom:-2px}
+.game .nm{font-size:clamp(12px,1.75dvh,15px);margin-top:clamp(1px,.5dvh,6px)}
+.game .sty{font-size:10px;margin-top:-2px}
+.game .ch{font-size:clamp(14px,2.4dvh,20px);line-height:1.2}
+.game .ab{display:flex;align-items:center;justify-content:center;gap:4px;min-height:clamp(18px,2.6dvh,24px);flex-wrap:wrap}
+.game .act{min-height:0;font-size:12px;line-height:1.2}
+.game .bub{margin-top:0;padding:1px 8px;font-size:12.5px;min-width:0}
+.game .mini{margin-top:clamp(2px,.6dvh,6px);min-height:0;gap:3px}
+.game .mini .card{width:clamp(18px,3.4dvh,30px);border-radius:clamp(4px,.7dvh,7px);padding:2px 3px}
+.game .mini .card .r{font-size:clamp(10px,1.8dvh,15px)}.game .mini .card .s{font-size:clamp(9px,1.5dvh,12px)}
+.game .hn{min-height:0;font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game .many .av{font-size:clamp(24px,4.6dvh,46px)}
+.game .many .mini .card{width:clamp(16px,2.9dvh,26px)}
+.game .table{flex:1 1 auto;min-height:0;padding:clamp(4px,1.2dvh,14px) 0;justify-content:center}
+.game .pot{flex-direction:row;justify-content:center;gap:12px;margin-bottom:clamp(6px,1.4dvh,14px)}
+.game .stage{font-size:12px;padding:2px 10px;min-height:0}
+.game .pv{font-size:clamp(22px,4dvh,36px)}.game .pv small{font-size:13px}
+.game .board{display:flex;justify-content:center;gap:6px}
+.game .board .card{flex:none;width:min(calc((100% - 24px) / 5),10.6dvh);border-radius:clamp(9px,1.6dvh,16px);align-self:flex-start;padding:clamp(5px,1.1dvh,10px) clamp(5px,1.2dvh,10px) clamp(6px,1.3dvh,12px)}
+.game .board .card .r{font-size:min(7.6vw,4.6dvh)}.game .board .card .s{font-size:min(6.4vw,3.9dvh)}
+.game .ctl{flex:none;position:relative}
+.game .status{min-height:clamp(28px,4.4dvh,40px);margin-bottom:clamp(4px,.8dvh,8px);font-size:14px}
+.game .acts button{min-height:clamp(46px,6.6dvh,62px);font-size:16px}
+.game .pill{min-height:clamp(48px,6.8dvh,62px)}
+.game .msg{font-size:15px;margin-bottom:6px;min-height:0}
+.game .rz{position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:6;background:rgba(18,18,22,.97);border:1.5px solid #2a2a2f;border-radius:22px;padding:10px 12px;gap:10px;box-shadow:0 -10px 30px rgba(0,0,0,.5);margin:0}
+.game .rrow{gap:10px}
+.game .prow button{min-height:44px}
+.game .resov{position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:6;max-height:calc(100dvh - 250px);overflow-y:auto;background:rgba(18,18,22,.98);border:1.5px solid #2a2a2f;border-radius:22px;padding:10px 10px 4px;box-shadow:0 -10px 30px rgba(0,0,0,.55)}
+.game .resov .res{border:0;background:none;padding:0 2px;margin:0}
+.resh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.resh .msg{flex:1;text-align:left;margin:0;font-size:15px;font-weight:600}
+.rx{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #3a3a40;background:none;color:#ccc;font-size:14px;position:relative}
+.rx::after{content:"";position:absolute;inset:-6px}
+.rshow{display:block;margin:0 auto 6px;background:none;border:0;color:var(--go);font-size:14px;min-height:32px}
+.game .me{flex:none;height:clamp(96px,21dvh,230px);margin-top:clamp(6px,1.2dvh,14px);gap:12px;grid-template-columns:auto minmax(0,1fr)}
+.game .hole{height:100%;justify-content:flex-start}
+.game .hole .card{flex:none;height:100%;width:auto;aspect-ratio:.73;border-radius:clamp(10px,1.8dvh,18px);padding:clamp(7px,1.4dvh,14px) clamp(8px,1.6dvh,16px)}
+.game .hole .card .r{font-size:clamp(22px,5.6dvh,52px)}.game .hole .card .s{font-size:clamp(18px,4.6dvh,42px)}
+.game .hole .card+.card{margin-left:calc(-1 * clamp(14px,3dvh,34px))}
+.game .box{padding:clamp(4px,1dvh,12px) 6px;gap:0;border-radius:clamp(16px,2.6dvh,26px);overflow:hidden}
+.game .box .hn.top{font-size:clamp(11px,1.7dvh,15px);margin:0 0 clamp(0px,.5dvh,4px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;text-align:center;flex:none;display:flex;justify-content:center}
+.game .box .av{font-size:clamp(24px,4.6dvh,48px)}
+.game .box .nm{font-size:clamp(11px,1.6dvh,14px);margin-top:0}
+.game .box .ch{font-size:clamp(17px,3.2dvh,28px)}
+@media (max-height:640px){.game .sty{display:none}}
+@media (max-height:700px){.game .box .nm{display:none}}
+.game .box .av{margin:clamp(0px,.4dvh,4px) 0}
 @media (prefers-reduced-motion:reduce){.card.new{animation:none}.on .av::before{animation:none;--p:100%}}
 </style>
 </head>
@@ -740,6 +794,7 @@ function renderMenu(){
   const resume=run?`<div class="resume"><div class="rh"><span class="rf">${rc.flag}</span><div><b>${rc.name} tournament in progress</b><span>${run.pending?rs.name+' cleared':rs.name+' · hand '+(run.handNo+1)} · ${fmt(run.P[0].chips)} chips</span></div></div>
     ${bracketHTML(run.tour.table-1+(run.pending?1:0),0)}
     <button class="pill btn" data-a="resume">Resume tournament</button><button class="ab" data-a="abandon">Abandon tournament</button></div>`:'';
+  app.className='';
   app.innerHTML=`<div class="menu">
   <div class="mbar"><div class="mbl"><button class="sbtn" data-a="stats">Statistics</button><button class="sbtn" data-a="cab">Trophies</button></div><div class="mbl"><button class="mbtn" data-a="deck" aria-label="Card backs"><span class="card back dsw"></span></button><button class="mbtn" data-a="drop" aria-label="Menu">${DOTS}</button></div></div>
   ${dropOpen?`<div class="drop"><button data-a="stats">Statistics</button><button data-a="cab">Trophy cabinet</button><button data-a="deck">Card backs</button><button data-a="help" data-v="rules">How to play</button><button data-a="help" data-v="hands">Hand rankings</button><button data-a="help" data-v="ai">AI player types</button><button data-a="snd">Turn alert sound: ${sndOn?'On':'Off'}</button></div>`:''}
@@ -937,15 +992,18 @@ function seatHTML(i,t){
     <div class="av">${p.av}${dealer===i&&!p.out?'<b class="d">D</b>':''}</div>
     <div class="nm">${p.name}</div><div class="sty">${p.st}</div>
     <div class="ch">${p.out?'Out':fmt(p.chips)}</div>
-    <div class="act${p.folded?' f':''}">${p.act}</div>
-    ${bubble(p)}
+    <div class="ab"><span class="act${p.folded?' f':''}">${p.act}</span>${bubIn(p)}</div>
     <div class="mini">${mini}</div>
-    <div class="hn">${hn}</div></div>`;
+    ${hn?`<div class="hn">${hn}</div>`:''}</div>`;
 }
+const bubIn=p=>p.won?`<span class="bub g">+${fmt(p.won)}</span>`:p.refund?`<span class="bub rf">↩ ${fmt(p.refund)}</span>`:p.bet?`<span class="bub">${fmt(p.bet)}</span>`:'';
 const amtTxt=(v,max)=>v>=max?'All-in '+fmt(v):fmt(v);
 function controlsHTML(){
   const me=P[0];
-  if(phase==='done')return `<div class="msg">${msg}</div>${P.some(p=>p.best)?resultsHTML():''}<button class="pill btn" data-a="next">Deal next hand</button>`;
+  if(phase==='done'){
+    if(!P.some(p=>p.best)||resHidden)return `<div class="msg">${msg}</div>${P.some(p=>p.best)?'<button class="rshow" data-a="resshow">Show results</button>':''}<button class="pill btn" data-a="next">Deal next hand</button>`;
+    return `<div class="resov"><div class="resh"><div class="msg">${msg}</div><button class="rx" data-a="reshide" aria-label="Hide results">✕</button></div>${resultsHTML()}</div><button class="pill btn" data-a="next">Deal next hand</button>`;
+  }
   if(phase==='bust'||phase==='champ'||phase==='crowned')return `<div class="msg">${msg}</div><button class="pill btn" data-a="menu">Back to menu</button>`;
   if(phase==='tableWon')return `<div class="msg">${msg}</div><button class="pill btn" data-a="nexttable">Go to the ${STG()[tour.table].name}</button>`;
   const mine=phase==='play'&&turn===0;
@@ -980,8 +1038,10 @@ function stage(){
   if(phase==='play'||phase==='runout')return ['Pre-flop','Flop','Turn','River'][Math.min(street,3)];
   return '';
 }
-let pulse=false;
+let pulse=false,resHidden=false;
 function render(t,alert){pulse=!!alert;
+  app.className='game';
+  if(!(phase==='play'&&turn===0)){const tt=document.getElementById('toast');if(tt)tt.classList.remove('show')}
   const me=P[0];
   const myCards=me.hand.length?me.hand.map(c=>cardHTML(c)).join(''):cardHTML(null,'slot')+cardHTML(null,'slot');
   app.innerHTML=`
@@ -989,14 +1049,14 @@ function render(t,alert){pulse=!!alert;
   <div class="opps${P.length>4?' many':''}" style="grid-template-columns:repeat(${P.length-1},minmax(0,1fr))">${P.slice(1).map((_,k)=>seatHTML(k+1,t)).join('')}</div>
   <div class="table"><div class="pot"><span class="stage">${stage()}</span><div class="pv"><small>Pot</small>${fmt(potTotal())}</div></div>
   <div class="board">${[0,1,2,3,4].map(k=>cardHTML(board[k])).join('')}</div></div>
-  ${controlsHTML()}
+  <div class="ctl">${controlsHTML()}</div>
   <div class="me"><div class="hole" style="${me.folded?'opacity:.35':''}">${myCards}</div>
   <div class="box${turn===0&&phase==='play'?' on':''}${me.won?' win':''}">
     <div class="hn top">${me.folded?'Folded':label(me)}</div>
     <div class="av">${me.av}${dealer===0?'<b class="d">D</b>':''}</div>
     <div class="nm">${esc(me.name)}</div>
     <div class="ch">${fmt(me.chips)}</div>
-    <div class="act${me.folded?' f':''}">${me.act}</div>${bubble(me)}</div></div>`;
+    <div class="ab"><span class="act${me.folded?' f':''}">${me.act}</span>${bubIn(me)}</div></div></div>`;
 }
 app.addEventListener('click',e=>{
   unlockAudio();
@@ -1034,13 +1094,15 @@ app.addEventListener('click',e=>{
     else if(a==='start'){if(mode==='tour'){if(cityIdx<unlocked)startTournament()}else newGame()}
     return;
   }
-  if(a==='next')return startHand();
+  if(a==='next'){resHidden=false;return startHand()}
+  if(a==='reshide'){resHidden=true;return render()}
+  if(a==='resshow'){resHidden=false;return render()}
   if(a==='menu')return toMenu();
   if(a==='nexttable'&&phase==='tableWon'){tour.table++;return startTable()}
   if(turn!==0||phase!=='play')return;
   if(a==='fold')act(0,'fold');
   else if(a==='call')act(0,curBet-P[0].bet>0?'call':'check');
-  else if(a==='rtoggle'){raiseOpen=!raiseOpen;render()}
+  else if(a==='rtoggle'){raiseOpen=!raiseOpen;document.getElementById('toast').classList.remove('show');render()}
   else if(a==='rset'){raiseTo=+b.dataset.v;haptic();render()}
   else if(a==='rgo'){haptic();act(0,'raise',raiseTo)}
 });
@@ -1130,6 +1192,7 @@ function renderStats(){
   const s=statView(),sts=['Preflop','Flop','Turn','River'];
   const ag=pc(s.aggr.reduce((a,b)=>a+b,0),s.acts.reduce((a,b)=>a+b,0));
   const tab=(k,l)=>`<button data-a="stab" data-v="${k}" class="${statTab===k?'sel':''}">${l}</button>`;
+  app.className='';
   app.innerHTML=`<div class="stats">
   <header class="shd"><button class="bk" data-a="sback" aria-label="Back">${BACK}</button><h2>Statistics</h2><button class="bk" data-a="sreset" aria-label="Reset statistics" style="margin:0 -10px 0 0">${RESET}</button></header>
   <div class="stabs">${tab('all','Total')}${tab('hu','Heads-up')}${tab('mid','2–3 AIs')}${tab('big','4–5 AIs')}</div>
@@ -1160,6 +1223,7 @@ function renderCab(){
   const shelf=CITIES.map((c,k)=>{const x=CAB.cities[c.id],won=x&&x.wins,lk=k>=unlocked;
     return `<div class="tro${won?' won':''}${lk?' lk':''}"><div class="tic">${lk&&!won?LOCK:TROPHY}</div><b>${c.flag} ${c.name}</b><span>${won?'Champion ×'+x.wins:lk?'Locked':'Not won yet'}</span>${won?`<small>First won ${x.first}</small><small>Fewest hands: ${x.fewest}</small>`:''}</div>`}).join('');
   const row=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
+  app.className='';
   app.innerHTML=`<div class="stats">
   <header class="shd"><button class="bk" data-a="cback" aria-label="Back">${BACK}</button><h2>Trophy cabinet</h2><span></span></header>
   <div class="shelf"><div class="tros">${shelf}</div><div class="plank"></div></div>
