@@ -411,6 +411,25 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .nmrow input:focus{outline:none;border-color:var(--go)}
 .menuf .seg2 button{min-height:clamp(44px,6.4dvh,54px);border-radius:16px;font-size:14.5px;padding:0 2px;white-space:nowrap}
 .nmrow{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)!important}
+.fsec{display:flex;flex-direction:column;gap:clamp(6px,1dvh,10px);flex:none}
+.flab{font-size:clamp(13px,1.8dvh,15px);color:var(--mute);padding:0 2px}
+.lrow.flab{display:flex;justify-content:space-between;align-items:center}
+.nmin{width:100%;height:clamp(44px,6.4dvh,58px);border-radius:999px;border:2px solid var(--line);background:#18181c;color:#fff;font:inherit;font-size:17px;padding:0 22px;-webkit-user-select:text;user-select:text}
+.nmin:focus{outline:none;border-color:var(--go)}
+.mcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcard{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(2px,.6dvh,6px);text-align:left;border:2px solid var(--line);background:#18181c;border-radius:18px;padding:clamp(10px,1.6dvh,16px) 14px;color:#fff;min-width:0}
+.mcard svg{width:clamp(20px,2.8dvh,26px);height:clamp(20px,2.8dvh,26px);color:#bdbdc4;margin-bottom:clamp(0px,.4dvh,4px)}
+.mcard b{font-size:clamp(16px,2.3dvh,20px);font-weight:600}
+.mcard span{font-size:clamp(12px,1.6dvh,14px);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mcard.sel{border-color:var(--go)}.mcard.sel b,.mcard.sel svg{color:var(--go)}
+.lsel{display:flex;align-items:center;gap:8px}
+.rrl{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:#18181c;color:#ddd;font-size:15px;line-height:1;padding:0}
+.tmode .mcard{flex-direction:row;align-items:center;gap:8px;padding:clamp(8px,1.3dvh,14px) 12px}
+.tmode .mcard svg{margin:0;flex:none}.tmode .mcard span{display:none}
+@media (max-height:740px){.mcard span{display:none}.mcard{padding:10px 12px}}
+@media (max-height:800px){.tmode .fsec>.flab{display:none}}
+@media (max-height:720px){.menuf .tmode .btx span{display:none}}
+@media (max-height:600px){.fsec>.flab{display:none}.tmode .spade{display:none}.nmin{height:42px}.menuf .tinfo .rec{display:none}.tmode .mcard{padding:6px 12px;min-height:40px}.menuf .tag{display:none}.mcard svg{display:none}}
 .opsec{display:flex;flex-direction:column;gap:clamp(6px,1.1dvh,12px);flex:none}
 .lrow{display:flex;justify-content:space-between;align-items:center}
 .lrow span{font-size:14px;color:var(--mute);padding-left:4px}
@@ -1007,6 +1026,8 @@ function helpHTML(){
   return `<div class="help" role="dialog" aria-label="Help"><div class="in"><header><h2>Help</h2><button class="mbtn" data-a="hclose" aria-label="Close help">✕</button></header>
   <div class="tabs">${tab('rules','Rules')}${tab('hands','Hands')}${tab('ai','AI players')}</div>${body}</div></div>`;
 }
+const ICON_CHIPS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7.5" ry="2.8"/><path d="M4.5 6.5v2.2c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6.5M4.5 12.2c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8M4.5 15.7c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg>';
+const ICON_TROPHY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4.5v1.5A3 3 0 0 0 7.3 10.5M17 6h2.5v1.5a3 3 0 0 1-2.8 3M12 14v3M8.5 20h7l-.8-3H9.3z"/></svg>';
 function renderMenu(){
   const run=loadRun();
   if(run&&mode==='tour')cityIdx=run.tour.city;
@@ -1022,11 +1043,14 @@ function renderMenu(){
   <div class="wm"><span>BG</span><span class="r27">27</span></div><div class="pk">POKER</div></div>
   <div class="aces" aria-label="Pair of aces"><div class="card"><span class="r">A</span><span class="s">♠</span></div><div class="card red"><span class="r">A</span><span class="s">♥</span></div></div>
   <p class="tag">Texas Hold'em</p>
-  <div class="nmrow"><input id="nm" maxlength="16" autocomplete="off" placeholder="Your name" aria-label="Your name" value="${esc(myName==='You'?'':myName)}"><div class="seg2" role="group" aria-label="Mode"><button data-a="mode" data-v="single" class="${mode==='single'?'sel':''}">Single</button><button data-a="mode" data-v="tour" class="${mode==='tour'?'sel':''}">Tournament</button></div></div>
+  <div class="fsec"><label class="flab" for="nm">Player name</label><input id="nm" class="nmin" maxlength="16" autocomplete="off" placeholder="Your name" value="${esc(myName==='You'?'':myName)}"></div>
+  <div class="fsec"><div class="flab">Game mode</div><div class="mcards" role="group" aria-label="Game mode">
+    <button class="mcard${mode==='single'?' sel':''}" data-a="mode" data-v="single" aria-pressed="${mode==='single'}">${ICON_CHIPS}<b>Single game</b><span>Quick table</span></button>
+    <button class="mcard${mode==='tour'?' sel':''}" data-a="mode" data-v="tour" aria-pressed="${mode==='tour'}">${ICON_TROPHY}<b>Tournament</b><span>Three-table challenge</span></button></div></div>
   ${mode==='tour'&&run?resume:mode==='tour'?`${cityCards()}<div class="tinfo"><h3>${curCity().flag} BG27 ${curCity().name} Championship</h3>
     ${cityIdx>=unlocked?`<p class="lkmsg">${LOCK} Win the ${CITIES[cityIdx-1].name} Championship to unlock ${curCity().name}.</p>`:''}${bracketHTML(cityIdx>=unlocked?-1:0,0,1)}
     <p class="rec">${curCity().name} wins: <b>${fmt(((ST.tour.cities||{})[curCity().id]||{}).won||0)}</b> of ${fmt(((ST.tour.cities||{})[curCity().id]||{}).played||0)}</p></div>`:`
-  <div class="opsec"><div class="lrow"><span>AI opponents</span><button class="reroll" data-a="reroll">⟳ New players</button></div>
+  <div class="opsec"><div class="lrow flab"><span>AI opponents</span><span class="lsel">${aiCount} selected<button class="rrl" data-a="reroll" aria-label="Deal new AI players" title="New players">⟳</button></span></div>
   <div class="seg">${[1,2,3,4,5].map(n=>`<button data-a="cnt" data-v="${n}" class="${aiCount===n?'sel':''}" aria-label="${n} AI opponent${n>1?'s':''}${n===1?' (heads-up)':''}">${n}</button>`).join('')}</div>
   <div class="roster" style="grid-template-columns:repeat(${aiCount},minmax(0,1fr))">${roster.slice(0,aiCount).map(a=>`<div class="ai"><span>${face(a.av)}</span><b>${a.name}</b></div>`).join('')}</div></div>`}
   ${mode==='tour'&&run?'':mode==='tour'&&cityIdx>=unlocked?`<button class="pill" disabled>Locked</button>`:`<button class="pill btn" data-a="start">${mode==='tour'?'Start '+curCity().name+' tournament':'Start game'}</button>`}</div>${helpOpen?helpHTML():''}`;
