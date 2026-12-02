@@ -60,6 +60,9 @@ button:focus-visible{outline:2px solid var(--go);outline-offset:3px}
 .list.ct b{font-size:17px}.list.ct i{font-size:.8em;color:#8e8e96}
 .pill:disabled{opacity:.5}
 .mbl{display:flex;gap:8px}
+.ibtn{width:clamp(44px,6.4dvh,54px);height:clamp(44px,6.4dvh,54px);border-radius:50%;border:2px solid #2c2c31;background:#141417;color:#ececf0;display:grid;place-items:center;padding:0}
+.ibtn svg{width:46%;height:46%}
+.ibtn:active{background:#222226}
 .card.dsw{width:17px;height:24px;aspect-ratio:auto;padding:0;border-radius:4px;box-shadow:none;display:block}
 .card.dsw::after{inset:2px!important;border-radius:2.5px!important}
 html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::after{background:repeating-linear-gradient(-45deg,#111 0 1.2px,transparent 1.2px 4px)}
@@ -934,6 +937,8 @@ function cabWin(){
 const stageName=()=>STG()[tour.table-1].name;
 const cityStat=()=>{const c=curCity().id;ST.tour.cities=ST.tour.cities||{};return ST.tour.cities[c]=ST.tour.cities[c]||{played:0,won:0}};
 function toMenu(){clearTimeout(timer);tour=null;phase='menu';turn=-1;reroll();renderMenu()}
+const ICON_STATS='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="13" width="3.2" height="7.5" rx="1.6"/><rect x="8.4" y="10" width="3.2" height="10.5" rx="1.6"/><rect x="13.3" y="5" width="3.2" height="15.5" rx="1.6"/><rect x="18.2" y="8.5" width="3.2" height="12" rx="1.6"/></svg>';
+const ICON_GEAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M13.9 2.5l.5 2.3a7.6 7.6 0 0 1 1.9 1.1l2.2-.8 1.9 3.3-1.7 1.6a7.7 7.7 0 0 1 0 2.2l1.7 1.6-1.9 3.3-2.2-.8a7.6 7.6 0 0 1-1.9 1.1l-.5 2.3h-3.8l-.5-2.3a7.6 7.6 0 0 1-1.9-1.1l-2.2.8-1.9-3.3 1.7-1.6a7.7 7.7 0 0 1 0-2.2L3.6 8.4l1.9-3.3 2.2.8a7.6 7.6 0 0 1 1.9-1.1l.5-2.3h3.8zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/></svg>';
 const DOTS='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 const UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg>';
 const HANDS=[
@@ -987,8 +992,8 @@ function renderMenu(){
     <button class="pill btn" data-a="resume">Resume tournament</button><button class="ab" data-a="abandon">Abandon tournament</button></div>`:'';
   app.className='menuf';{const tt=document.getElementById('toast');if(tt)tt.classList.remove('show')}
   app.innerHTML=`<div class="menu ${mode==='tour'?'tmode':'smode'}${run&&mode==='tour'?' rmode':''}">
-  <div class="mbar"><div class="mbl"><button class="sbtn" data-a="stats">Statistics</button><button class="sbtn" data-a="cab">Trophies</button></div><div class="mbl"><button class="mbtn" data-a="deck" aria-label="Card backs"><span class="card back dsw"></span></button><button class="mbtn" data-a="drop" aria-label="Menu">${DOTS}</button></div></div>
-  ${dropOpen?`<div class="drop"><button data-a="stats">Statistics</button><button data-a="cab">Trophy cabinet</button><button data-a="deck">Card backs</button><button data-a="help" data-v="rules">How to play</button><button data-a="help" data-v="hands">Hand rankings</button><button data-a="help" data-v="ai">AI player types</button><button data-a="snd">Turn alert sound: ${sndOn?'On':'Off'}</button></div>`:''}
+  <div class="mbar"><span></span><div class="mbl"><button class="ibtn" data-a="stats" aria-label="Statistics">${ICON_STATS}</button><button class="ibtn" data-a="drop" aria-label="Settings" aria-expanded="${dropOpen}">${ICON_GEAR}</button></div></div>
+  ${dropOpen?`<div class="drop"><button data-a="cab">Trophy cabinet</button><button data-a="deck">Card backs</button><button data-a="help" data-v="rules">How to play</button><button data-a="help" data-v="hands">Hand rankings</button><button data-a="help" data-v="ai">AI player types</button><button data-a="snd">Turn alert sound: ${sndOn?'On':'Off'}</button></div>`:''}
   <div class="logo" role="img" aria-label="BG27 Poker"><svg class="spade" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 5C42 22 8 38 8 62c0 15 12 25 25 24 8-.6 13-5 15.5-9.5C47.5 89 43 97 34 104h32c-9-7-13.5-15-14.5-27.5C54 81 59 85.4 67 86c13 1 25-9 25-24C92 38 58 22 50 5z" fill="none" stroke="#e8403e" stroke-width="5.5" stroke-linejoin="miter"/></svg>
   <div class="wm"><span>BG</span><span class="r27">27</span></div><div class="pk">POKER</div></div>
   <div class="aces" aria-label="Pair of aces"><div class="card"><span class="r">A</span><span class="s">♠</span></div><div class="card red"><span class="r">A</span><span class="s">♥</span></div></div>
