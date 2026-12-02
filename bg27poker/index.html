@@ -365,6 +365,20 @@ html[data-deck="classic"] .card.dsw::after,html:not([data-deck]) .card.dsw::afte
 .menuf .aces .card{width:clamp(34px,6.4dvh,64px);border-radius:clamp(7px,1.2dvh,12px);padding:clamp(4px,.9dvh,9px) clamp(5px,1dvh,10px)}
 .menuf .aces .card .r{font-size:clamp(14px,2.6dvh,26px)}.menuf .aces .card .s{font-size:clamp(12px,2.2dvh,22px)}
 .menuf .tag{margin:clamp(-10px,-1dvh,-4px) 0 0;font-size:13px}
+.menuf .dseg button{font-size:13.5px;padding:0;min-height:clamp(38px,5.2dvh,48px)}
+.iqt{display:flex;flex-direction:column;gap:2px;margin:6px 0 8px}
+.iqt>div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #26262b}
+.iqt b{color:#fff;font-size:15px}.iqt span{color:#c9c9cf;font-size:14.5px;line-height:1.4}
+.seat{cursor:pointer}
+.pfsub{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:-4px auto 12px!important}
+.pftag{background:#2c2c31;border-radius:999px;padding:4px 12px;font-size:13px;color:#fff}
+.pftag.iq{background:#2f3324;color:var(--lime)}
+.pfs{background:#18181c;border-radius:18px;padding:10px 14px;margin:0 0 14px;text-align:left}
+.pfh{font-size:13px;color:#a1a1a8;display:flex;justify-content:space-between;margin-bottom:4px}
+.pfs>div:not(.pfh){display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:7px 0;border-top:1px solid #26262b}
+.pfs span{font-size:15px;color:#fff}.pfs b{font-size:16px;font-variant-numeric:tabular-nums;color:var(--go)}
+.pfs small{grid-column:1/-1;font-size:11.5px;color:#8e8e96}
+.pfbeat{color:#ffe066!important;font-size:15px!important}
 .nmrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px;flex:none}
 .nmrow input{width:100%;height:clamp(44px,6.4dvh,54px);border-radius:16px;border:2px solid var(--line);background:#18181c;color:#fff;font:inherit;font-size:16px;padding:0 14px;-webkit-user-select:text;user-select:text}
 .nmrow input:focus{outline:none;border-color:var(--go)}
@@ -484,35 +498,49 @@ const PEOPLE=[
  ['Zara','👩🏾‍🦱'],['Hannah','👩🏼‍🦰'],['Rosa','👵🏽'],['Mei','👩🏻‍🦱'],['Amara','👩🏿‍🦱'],['Joan','👩🏼‍🦳'],['Isla','👱🏻‍♀️']
 ];
 /* ag = how often it bets/raises, bl = bluff rate, lo = call threshold (lower = calls lighter) */
+/* AI personalities: HOW they like to play. Intelligence (IQ below) is separate: HOW WELL they play it.
+   tight = how choosy pre-flop, ag = aggression, bl = bluff rate, lo = call strictness vs pot odds (lower calls lighter),
+   mix = how much they randomise, plus a few personality-specific traits */
 const STYLES=[
- {st:'Tight',ag:.3,bl:.02,lo:1.15,lvl:'Easy',noise:.16,it:90,slip:.1,
-  d:'Plays only strong starting hands and folds a lot. When a tight player bets big, they usually have it.',
-  b:'Steal their blinds often, and fold to their big raises unless you’re strong.'},
- {st:'Loose',ag:.3,bl:.05,lo:.65,lvl:'Easy',noise:.16,it:90,slip:.1,
-  d:'Plays lots of hands and calls too much, hoping to hit. Rarely raises without a good hand.',
-  b:'Don’t bluff them, they’ll call. Bet your good hands for value.'},
- {st:'Balanced',ag:.55,bl:.07,lo:.95,lvl:'Medium',noise:.06,it:160,slip:.03,
-  d:'Sensible all-rounder: weighs the pot odds, raises good hands and bluffs now and then.',
-  b:'Play solid poker and pick your spots; there’s no obvious leak.'},
- {st:'Aggressive',ag:.9,bl:.12,lo:.9,lvl:'Hard',noise:.05,it:170,slip:.02,
-  d:'Bets and raises constantly to push people off pots. Picky about which hands it plays, but punishing with them.',
-  b:'Let them bet into your strong hands and call down lighter than usual.'},
- {st:'Maniac',ag:1.15,bl:.25,lo:.7,lvl:'Wild',noise:.08,it:140,slip:.04,
-  d:'Loose and aggressive: plays almost anything, raises wildly and bluffs a lot. Big swings both ways.',
-  b:'Tighten up, wait for a good hand and let them pile chips in.'},
- {st:'Shark',ag:.8,bl:.08,lo:1,lvl:'Expert',noise:0,it:320,slip:0,
-  d:'Grand Final only. Tight and aggressive with near-perfect reads of the odds. Rarely makes a mistake and punishes yours.',
-  b:'Avoid marginal spots, mix up your play and pick your moments to bluff.'},
- {st:'Pro',ag:.62,bl:.1,lo:.98,lvl:'Expert',noise:0,it:320,slip:0,
-  d:'Grand Final only. A patient all-rounder who calculates every pot, value-bets well and bluffs at the right times.',
-  b:'Play your strongest hands hard and don’t pay them off without a real hand.'}
+ {st:'Rock',tag:'Tight',tight:.78,ag:.35,bl:.02,lo:1.12,mix:.05,
+  d:'Plays strong hands, avoids unnecessary risks and rarely bluffs. When the Rock bets big, believe it.',
+  b:'Steal their blinds and small pots; fold to their big bets unless you’re strong.'},
+ {st:'Shark',tag:'Exploiter',tight:.55,ag:.8,bl:.1,lo:1,mix:.12,exploit:1.4,
+  d:'Calculates probabilities, spots weaknesses in how you play and bluffs strategically to exploit them.',
+  b:'Mix up your play so there’s no pattern to exploit, and avoid marginal spots.'},
+ {st:'Maniac',tag:'Loose-aggressive',tight:.15,ag:1.2,bl:.28,lo:.78,mix:.2,
+  d:'Frequently raises, plays weaker hands and applies constant pressure.',
+  b:'Tighten up, wait for a good hand and let them pile chips in. Call down lighter than usual.'},
+ {st:'Professor',tag:'Mathematical',tight:.58,ag:.55,bl:.07,lo:1,mix:.07,pos:1.5,
+  d:'Disciplined: uses probabilities, pot odds and position. Plays more hands late in the betting order.',
+  b:'Make them pay the wrong price: bet enough that their draws aren’t worth calling.'},
+ {st:'Ghost',tag:'Tricky',tight:.62,ag:.3,bl:.03,lo:.98,mix:.12,burst:.13,trap:.4,
+  d:'Quiet and cautious, then suddenly bets big. Likes to check strong hands and spring a trap.',
+  b:'Be wary when a quiet Ghost wakes up, but remember some of those big bets are bluffs.'},
+ {st:'Rookie',tag:'Beginner',tight:.28,ag:.45,bl:.07,lo:.7,mix:.24,over:.12,
+  d:'Makes inconsistent decisions and overvalues weak hands like any pair or any ace.',
+  b:'Value-bet your good hands; don’t try to bluff them off a pair.'},
+ {st:'Boss',tag:'Adaptive',tight:.52,ag:.6,bl:.09,lo:1,mix:.12,exploit:1.6,adapt:1,
+  d:'Profiles how you play and changes strategy through the game: calls your bluffs, bullies your folds and switches gear.',
+  b:'Keep changing gear yourself, and don’t fall into habits it can read.'}
 ];
+/* intelligence: better levels simulate more accurately, misjudge less, use position and read players more */
+const IQ={
+ Easy:     {it:70, noise:.17,mistake:.12, pos:0,  prof:0,   d:'Basic hand evaluation with frequent mistakes.'},
+ Normal:   {it:130,noise:.08,mistake:.05, pos:.5, prof:.25, d:'Balanced betting and occasional strategic bluffing.'},
+ Hard:     {it:220,noise:.035,mistake:.02,pos:1,  prof:.6,  d:'Advanced probability calculations and positional awareness.'},
+ Expert:   {it:320,noise:.012,mistake:.006,pos:1, prof:1,   d:'Adaptive strategy, player profiling and calculated aggression.'},
+ Legendary:{it:420,noise:0,  mistake:0,   pos:1.2,prof:1.3, d:'Sophisticated opponent modelling and dynamic strategy adjustments.'}
+};
+const IQ_NAMES=Object.keys(IQ);
+const LEGACY={Tight:'Rock',Loose:'Rookie',Balanced:'Professor',Aggressive:'Shark',Pro:'Professor'};
+const styleOf=n=>STYLES.find(y=>y.st===(LEGACY[n]||n))||STYLES[3];
 /* tournaments: three cities, unlocked in order; each has 3 stages with stronger AI and deeper stacks */
 const BRZ={c:'#d4893a',bg:'#26180c'},SLV={c:'#c9ccd4',bg:'#1d1e22'},GLD={c:'#f2c23e',bg:'#261f08'};
 const STD_STAGES=[
-  {name:'Qualifier',tier:'beginner',styles:['Tight','Loose'],chips:1000,...BRZ},
-  {name:'Semi-final',tier:'advanced',styles:['Balanced','Aggressive','Maniac'],chips:1500,...SLV},
-  {name:'Grand Final',tier:'expert',styles:['Shark','Pro','Aggressive'],chips:2000,...GLD}];
+  {name:'Qualifier',tier:'beginner',styles:['Rookie','Rock','Ghost','Maniac'],iqs:['Easy','Easy','Normal'],chips:1000,...BRZ},
+  {name:'Semi-final',tier:'advanced',styles:['Professor','Ghost','Maniac','Rock','Shark'],iqs:['Normal','Hard'],chips:1500,...SLV},
+  {name:'Grand Final',tier:'expert',styles:['Shark','Professor','Boss','Ghost'],iqs:['Hard','Expert'],chips:2000,...GLD}];
 /* every city uses the same tournament structure; later cities are only locked until the previous one is won */
 const CITIES=[
  {id:'london',name:'London',flag:'🇬🇧',every:8,stages:STD_STAGES},
@@ -542,9 +570,14 @@ function bracketHTML(done,live,compact){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 let roster=[],aiCount=3,myName='',dropOpen=false,helpOpen=false,helpTab='rules';
 try{myName=localStorage.getItem('bg27poker_name')||'';aiCount=Math.min(5,Math.max(1,+localStorage.getItem('bg27poker_ais')||3))}catch(e){}
-function reroll(names,exclude=[]){
-  const pool=STYLES.filter(x=>names?names.includes(x.st):x.lvl!=='Expert');
-  roster=shuffle(PEOPLE.filter(([n])=>!exclude.includes(n))).slice(0,5).map(([name,av])=>({name,av,...pool[Math.floor(Math.random()*pool.length)]}));
+let diff='Normal';
+try{const d=localStorage.getItem('bg27poker_diff');if(IQ[d])diff=d}catch(e){}
+function reroll(names,exclude=[],iqs){
+  /* single games: every opponent plays at the chosen difficulty; the Boss only turns up from Hard upwards */
+  const pool=STYLES.filter(x=>names?names.includes(x.st):(x.st!=='Boss'||IQ_NAMES.indexOf(diff)>=2));
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  roster=shuffle(PEOPLE.filter(([n])=>!exclude.includes(n))).slice(0,5).map(([name,av])=>{const sty=pick(pool);
+    return {name,av,...sty,iq:iqs?(sty.st==='Boss'?'Legendary':pick(iqs)):diff}});
 }
 /* haptic tick: Android vibrates; iOS 18+ Safari gives a tick via a hidden switch toggle */
 let hLab=null,hLast=0;
@@ -703,27 +736,80 @@ function equity(p,nOpp,N=170){
   }
   return w/N;
 }
+/* ---- player profiling: every player's tendencies at this table, learned hand by hand ----
+   Fair play: the AI only ever sees its own two cards, the board and what players have done. */
+let PROF={},aggIdx=-1;
+function profOf(q){
+  const c=PROF[q.name]=PROF[q.name]||{h:0,vp:0,pf:0,ag:0,pa:0,fb:0,ftb:0,sa:0,sb:0};
+  return {raw:c,                                   /* small priors so a few hands don't swing it wildly */
+    vpip:(c.vp+1.2)/(c.h+4), aggr:(c.ag+1.5)/(c.ag+c.pa+5), ftb:(c.ftb+2)/(c.fb+5), bluff:(c.sb+1)/(c.sa+4)};
+}
+const gauss=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.4;
+const sig=x=>1/(1+Math.exp(-x));
 function aiAct(i){
-  const p=P[i];
-  const opp=P.filter(q=>inHand(q)&&q!==p).length;
-  let e=equity(p,opp,p.it||170);
-  if(p.noise){const g=(Math.random()+Math.random()+Math.random()-1.5)*1.4;e=Math.max(0,Math.min(1,e+g*p.noise))}
-  const rel=e*(opp+1);
-  const toCall=curBet-p.bet,pot=potTotal();
-  const odds=toCall/(pot+toCall);
-  const r=Math.random(),ag=p.ag;
+  const p=P[i],Q=IQ[p.iq]||IQ.Normal,n=P.filter(q=>inHand(q)&&q!==p).length;
+  const opps=P.filter(q=>inHand(q)&&q!==p);
+  const toCall=Math.max(0,curBet-p.bet),pot=potTotal(),pre=board.length===0;
   const maxTo=p.bet+p.chips,minTo=Math.min(curBet+minRaise,maxTo);
-  const others=P.some(q=>canAct(q)&&q!==p);
-  const canRaise=maxTo>curBet&&others&&raises<4;
-  const size=f=>{let to=curBet+Math.max(minRaise,Math.round(f*(pot+toCall)/10)*10);if(rel>2.6&&r<.3)to=maxTo;return Math.max(minTo,Math.min(to,maxTo))};
-  if(toCall<=0){
-    if(canRaise&&(rel>1.45-ag*.3||r<p.bl))return act(i,'raise',size(.45+ag*.35));
-    return act(i,'check');
+  const canRaise=maxTo>curBet&&P.some(q=>canAct(q)&&q!==p)&&raises<4;
+  const odds=toCall/(pot+toCall),R=Math.random;
+  /* 1. hand strength: simulate the unseen cards (fair: only own cards + board are known) */
+  let e=equity(p,n,Q.it);
+  if(p.over){                                       /* Rookie overvalues weak made hands, aces and suited cards */
+    if(!pre){if(Math.floor(best(p.hand.concat(board)).s/15**5)>=1)e+=p.over}
+    else if(p.hand.some(c=>c.r===14)||p.hand[0].s===p.hand[1].s)e+=p.over*.6;
   }
-  if(canRaise&&(rel>1.85-ag*.3||r<p.bl*.5))return act(i,'raise',size(.65+ag*.35));
-  if(e>=odds*p.lo||(toCall<=bb&&rel>.8*p.lo))return act(i,'call');
-  if(p.slip&&Math.random()<p.slip)return act(i,'call');
-  return act(i,'fold');
+  if(Q.noise)e+=gauss()*Q.noise;                    /* weaker intelligence = fuzzier read of its own hand */
+  /* 2. who is betting? their range is stronger than random, unless profiling says they bluff a lot */
+  if(toCall>0&&aggIdx>=0&&P[aggIdx]&&P[aggIdx]!==p){
+    const ap=profOf(P[aggIdx]),size=Math.min(1.5,toCall/Math.max(pot-toCall,bb)+.4);
+    const read=.35+.65*Math.min(1,Q.prof*(p.exploit||1));
+    /* how wide is the bettor's range? bluffs seen, how often they bet/raise, how many hands they play */
+    const loose=Math.max(ap.bluff,(ap.aggr-.25)*1.1,ap.vpip-.2);
+    e-=(.13-.38*(loose-.25)*read)*size*(.5+.5*Math.min(1,Q.prof+.2));
+  }
+  e=Math.max(0,Math.min(1,e));
+  const rel=e*(n+1);                                /* 1 = an average hand against this many opponents */
+  /* 3. position: acting last is an advantage */
+  const L=P.length,dist=q=>{const k=(P.indexOf(q)-dealer+L)%L;return k===0?L:k};
+  const inPos=opps.every(q=>dist(q)<dist(p)),early=opps.every(q=>dist(q)>dist(p));
+  const posAdj=Q.pos*(p.pos||1)*(inPos?.12:early?-.06:0);
+  /* 4. stack management */
+  const bbs=p.chips/bb,avg=opps.reduce((a,q)=>a+q.chips,0)/Math.max(1,n);
+  let ag=p.ag+(p.gear||0)+(p.chips>1.6*avg?.15:0)+posAdj;
+  /* 5. profiling + adaptation: bluff more into folders, value-bet (not bluff) callers */
+  const foldT=opps.length?opps.reduce((a,q)=>a+profOf(q).ftb,0)/opps.length:.4;
+  const exploit=Q.prof*(p.exploit||(p.adapt?1.5:.6));
+  const bluffMult=Math.max(.2,1+exploit*(foldT-.4)*3)*(inPos?1.4:.8)*(n===1?1.4:n>=3?.5:1);
+  const stationAdj=exploit*Math.max(0,.4-foldT)*.6;  /* vs calling stations: bet thinner for value */
+  const temp=.1+p.mix*.6;                           /* how 'mixed' (unpredictable) its choices are */
+  const sizeTo=(f)=>{f*=(.8+R()*.45);let to=curBet+Math.max(minRaise,Math.round(f*(pot+toCall)/10)*10);return Math.max(minTo,Math.min(to,maxTo))};
+  let choice;
+  if(bbs<=10&&canRaise&&(pre||toCall>0)){           /* short stack: push or fold */
+    const thr=1.12-p.ag*.15-(inPos?.1:0)+(toCall>p.chips*.5?-.15:0);
+    choice=rel>thr+gauss()*temp*.3?['raise',maxTo]:toCall<=0?['check']:(e>=odds*p.lo?['call']:['fold']);
+  }else if(toCall<=0){
+    if(p.trap&&rel>2.2&&R()<p.trap&&!pre)choice=['check'];          /* Ghost slow-plays a monster */
+    else if(p.burst&&!pre&&board.length>=4&&canRaise&&R()<p.burst)choice=['raise',sizeTo(1.15)]; /* Ghost's surprise */
+    else if(canRaise&&R()<sig((rel-(1.62-ag*.62-stationAdj))/temp))choice=['raise',sizeTo(.45+ag*.3+(rel>2.4?.25:0))];
+    else if(canRaise&&R()<p.bl*bluffMult)choice=['raise',sizeTo(.55+R()*.35)];
+    else choice=['check'];
+  }else{
+    const playThr=pre?.42+p.tight*.95-posAdj:0;      /* pre-flop: personality decides how many hands to play */
+    const rThr=pre?1.36-ag*.62+(toCall>bb?.45:0):2.05-ag*.6;   /* pre-flop open-raising vs re-raising */
+    if(canRaise&&R()<sig((rel-(rThr-stationAdj))/temp))choice=['raise',sizeTo((pre?.9:.65)+ag*.3+(rel>2.6?.3:0))];
+    else if(canRaise&&R()<p.bl*bluffMult*.5)choice=['raise',sizeTo(.7+R()*.3)];
+    else if(pre&&toCall>=bb*.5&&rel<playThr&&!(toCall<=bb&&R()<.3*(1-p.tight)))choice=['fold'];
+    else if(R()<sig((e-odds*p.lo)/(.03+p.mix*.12))||(toCall<=bb&&rel>.8*p.lo))choice=['call'];
+    else choice=['fold'];
+  }
+  /* 6. mistakes: lower intelligence sometimes just gets it wrong */
+  if(Q.mistake&&R()<Q.mistake){
+    if(choice[0]==='fold')choice=['call'];else if(choice[0]==='call')choice=R()<.5?['fold']:['raise',sizeTo(.6)];
+    else if(choice[0]==='raise'&&toCall>0)choice=['call'];
+  }
+  if(choice[0]==='raise'&&!canRaise)choice=toCall>0?['call']:['check'];
+  return act(i,choice[0],choice[1]);
 }
 
 /* ---- game flow ---- */
@@ -735,6 +821,7 @@ function seatPlayers(ais,chips=START){
   myName=(myName||'').trim().slice(0,16)||'You';
   try{localStorage.setItem('bg27poker_name',myName==='You'?'':myName);localStorage.setItem('bg27poker_ais',aiCount)}catch(e){}
   P=[{name:myName,av:'🧑🏽',human:true,chips},...ais.map(a=>({...a,chips}))];
+  PROF={};
   dealer=Math.floor(Math.random()*P.length);handNo=0;
 }
 function newGame(){
@@ -753,7 +840,7 @@ function startTournament(){
 function startTable(){
   clearTimeout(timer);
   const g=STG()[tour.table-1];
-  reroll(g.styles,tour.used);
+  reroll(g.styles,tour.used,g.iqs);
   tour.used.push(...roster.slice(0,5).map(a=>a.name));
   seatPlayers(roster.slice(0,5),g.chips);
   startHand();
@@ -762,7 +849,7 @@ function startTable(){
 const RUNKEY='bg27poker_run';
 function saveRun(pending){
   if(!tour)return;
-  const snap={tour,dealer,handNo,pending:!!pending,P:P.map(p=>({name:p.name,av:p.av,st:p.st,human:!!p.human,chips:p.chips,out:!!p.out}))};
+  const snap={tour,dealer,handNo,pending:!!pending,P:P.map(p=>({name:p.name,av:p.av,st:p.st,iq:p.iq,human:!!p.human,chips:p.chips,out:!!p.out}))};
   try{localStorage.setItem(RUNKEY,JSON.stringify(snap))}catch(e){}
 }
 function loadRun(){try{return JSON.parse(localStorage.getItem(RUNKEY)||'null')}catch(e){return null}}
@@ -771,7 +858,7 @@ function resumeRun(){
   const r=loadRun();if(!r)return;
   clearTimeout(timer);
   tour=r.tour;dealer=r.dealer;handNo=r.handNo;
-  P=r.P.map(x=>({...(x.human?{}:STYLES.find(y=>y.st===x.st)),...x,hand:[],bet:0,total:0,act:'',won:0,folded:false,allIn:false,show:false,best:null}));
+  P=r.P.map(x=>({...(x.human?{}:styleOf(x.st)),...x,st:x.human?x.st:styleOf(x.st).st,iq:x.iq||'Normal',hand:[],bet:0,total:0,act:'',won:0,folded:false,allIn:false,show:false,best:null}));
   board=[];street=0;turn=-1;bb=20*2**(level()-1);
   if(r.pending){phase='tableWon';msg=`${stageName()} cleared!`;render();showNextSheet();return}
   startHand();
@@ -839,8 +926,12 @@ function helpHTML(){
   <h3>All-ins and side pots</h3><p>If you’re all-in you can only win what you put in from each opponent; extra bets between others go to a side pot. If the pot ties, it’s split.</p>`;
   else if(helpTab==='hands')body=`<h3>Hand rankings</h3><p>Strongest first. Faded cards don’t count towards the hand.</p><div class="hands">${HANDS.map(([a,b,c],k)=>`<div class="hrow"><div class="hhd"><span class="hn2">${k+1}</span><div><b>${a}</b><small>${b}</small></div></div><div class="hcs">${handCards(c)}</div></div>`).join('')}</div>
   <p>The winning five cards are outlined in green at showdown, and your current best hand shows under your chips.</p>`;
-  else body=`<h3>AI player types</h3><p>Each AI player gets a random style, so every game plays differently. Easy players also misjudge their odds and make mistakes; Expert players never do. In Tournament mode every city follows the same structure: Easy players in the Qualifier, Medium to Wild in the Semi-final and Experts in the Grand Final.</p>
-  ${STYLES.map(s=>`<div class="type"><span class="tag">${s.lvl}</span><b>${s.st}</b><p>${s.d}</p><p class="beat">How to beat them: ${s.b}</p></div>`).join('')}`;
+  else body=`<h3>AI personalities</h3><p>Every opponent has a personality (how they like to play) and an intelligence level (how well they play it). Tap any opponent at the table to see their profile and what they’ve done so far.</p>
+  ${STYLES.map(s=>`<div class="type"><span class="tag">${s.tag}</span><b>The ${s.st}</b><p>${s.d}</p><p class="beat">How to beat them: ${s.b}</p></div>`).join('')}
+  <h3>Intelligence levels</h3><div class="iqt">${IQ_NAMES.map(k=>`<div><b>${k}</b><span>${IQ[k].d}</span></div>`).join('')}</div>
+  <p>In single games you choose the level. In tournaments it rises through the rounds: Easy in the Qualifier, Normal to Hard in the Semi-final, Hard to Expert in the Grand Final, and the Boss is always Legendary.</p>
+  <h3>They learn how you play</h3><p>Opponents keep a profile of every player at the table: how many hands you play, how often you bet and raise, how often you fold to a bet, and how many bluffs you’ve been caught with. Smarter opponents use it. Bluff a lot and they call you down more; fold too often and they bet at you more. They also mix up their own play, so they’re never completely predictable.</p>
+  <h3>Fair play</h3><p>AI players never see your cards, each other’s cards or the cards still to come. Higher difficulty only means better decisions; the deck is always shuffled fairly.</p>`;
   return `<div class="help" role="dialog" aria-label="Help"><div class="in"><header><h2>Help</h2><button class="mbtn" data-a="hclose" aria-label="Close help">✕</button></header>
   <div class="tabs">${tab('rules','Rules')}${tab('hands','Hands')}${tab('ai','AI players')}</div>${body}</div></div>`;
 }
@@ -851,7 +942,7 @@ function renderMenu(){
   const resume=run?`<div class="resume"><div class="rh"><span class="rf">${rc.flag}</span><div><b>${rc.name} tournament in progress</b><span>${run.pending?rs.name+' cleared':rs.name+' · hand '+(run.handNo+1)} · ${fmt(run.P[0].chips)} chips</span></div></div>
     ${bracketHTML(run.tour.table-1+(run.pending?1:0),run.pending?0:run.tour.table,1)}
     <button class="pill btn" data-a="resume">Resume tournament</button><button class="ab" data-a="abandon">Abandon tournament</button></div>`:'';
-  app.className='menuf';
+  app.className='menuf';{const tt=document.getElementById('toast');if(tt)tt.classList.remove('show')}
   app.innerHTML=`<div class="menu ${mode==='tour'?'tmode':'smode'}${run&&mode==='tour'?' rmode':''}">
   <div class="mbar"><div class="mbl"><button class="sbtn" data-a="stats">Statistics</button><button class="sbtn" data-a="cab">Trophies</button></div><div class="mbl"><button class="mbtn" data-a="deck" aria-label="Card backs"><span class="card back dsw"></span></button><button class="mbtn" data-a="drop" aria-label="Menu">${DOTS}</button></div></div>
   ${dropOpen?`<div class="drop"><button data-a="stats">Statistics</button><button data-a="cab">Trophy cabinet</button><button data-a="deck">Card backs</button><button data-a="help" data-v="rules">How to play</button><button data-a="help" data-v="hands">Hand rankings</button><button data-a="help" data-v="ai">AI player types</button><button data-a="snd">Turn alert sound: ${sndOn?'On':'Off'}</button></div>`:''}
@@ -863,7 +954,9 @@ function renderMenu(){
   ${mode==='tour'&&run?resume:mode==='tour'?`${cityCards()}<div class="tinfo"><h3>${curCity().flag} BG27 ${curCity().name} Championship</h3>
     ${cityIdx>=unlocked?`<p class="lkmsg">${LOCK} Win the ${CITIES[cityIdx-1].name} Championship to unlock ${curCity().name}.</p>`:''}${bracketHTML(cityIdx>=unlocked?-1:0,0,1)}
     <p class="rec">${curCity().name} wins: <b>${fmt(((ST.tour.cities||{})[curCity().id]||{}).won||0)}</b> of ${fmt(((ST.tour.cities||{})[curCity().id]||{}).played||0)}</p></div>`:`
-  <div class="opsec"><div class="lrow"><span>AI opponents</span><button class="reroll" data-a="reroll">⟳ New players</button></div>
+  <div class="opsec"><div class="lrow"><span>Difficulty</span></div>
+  <div class="seg dseg">${IQ_NAMES.map(k=>`<button data-a="diff" data-v="${k}" class="${diff===k?'sel':''}">${k==='Legendary'?'Legend':k}</button>`).join('')}</div>
+  <div class="lrow"><span>AI opponents</span><button class="reroll" data-a="reroll">⟳ New players</button></div>
   <div class="seg">${[1,2,3,4,5].map(n=>`<button data-a="cnt" data-v="${n}" class="${aiCount===n?'sel':''}" aria-label="${n} AI opponent${n>1?'s':''}${n===1?' (heads-up)':''}">${n}</button>`).join('')}</div>
   <div class="roster" style="grid-template-columns:repeat(${aiCount},minmax(0,1fr))">${roster.slice(0,aiCount).map(a=>`<div class="ai"><span>${a.av}</span><b>${a.name}</b><small>${a.st}</small></div>`).join('')}</div></div>`}
   ${mode==='tour'&&run?'':mode==='tour'&&cityIdx>=unlocked?`<button class="pill" disabled>Locked</button>`:`<button class="pill btn" data-a="start">${mode==='tour'?'Start '+curCity().name+' tournament':'Start game'}</button>`}</div>${helpOpen?helpHTML():''}`;
@@ -874,7 +967,7 @@ function startHand(){
   for(const p of P){
     const was=!p.out;p.out=p.chips<=0;
     if(tour&&was&&p.out&&!p.human&&P[0].chips>0)tour.run.elim++;
-    Object.assign(p,{hand:[],folded:false,allIn:false,bet:0,total:0,acted:false,act:'',show:false,won:0,refund:0,best:null})}
+    Object.assign(p,{hand:[],folded:false,allIn:false,bet:0,total:0,acted:false,act:'',show:false,won:0,refund:0,best:null,hv:0,hp:0,la:0})}
   if(P[0].out){
     if(!tour){phase='bust';msg='You’re out of chips';return render()}
     const pos=P.filter(p=>!p.out).length+1;
@@ -911,7 +1004,8 @@ function startHand(){
   curBet=bb;minRaise=bb;raises=0;board=[];street=0;
   deck=shuffle(DECK.slice());
   for(let k=0;k<2;k++)for(const p of P)if(!p.out)p.hand.push(deck.pop());
-  HS={vpip:false,pfr:false};
+  HS={vpip:false,pfr:false};aggIdx=-1;
+  for(const q of P)if(!q.out){profOf(q).raw.h++;if(q.adapt&&handNo%5===1)q.gear=[-.15,0,.2][Math.floor(Math.random()*3)]}
   phase='play';proceed(bbI);
 }
 function act(i,type,to){
@@ -924,6 +1018,11 @@ function act(i,type,to){
     if(k===0&&(type==='call'||type==='raise'))HS.vpip=true;
     if(k===0&&type==='raise')HS.pfr=true;
   }
+  { const c=profOf(p).raw,facing=curBet>p.bet,pre=board.length===0;
+    if(facing){c.fb++;if(type==='fold')c.ftb++}
+    if(type==='raise'){c.ag++;p.la=1;if(pre&&!p.hp){p.hp=1;c.pf++}}
+    if(type==='call'||type==='check')c.pa++;
+    if(pre&&(type==='call'||type==='raise')&&!p.hv){p.hv=1;c.vp++} }
   if(type==='fold'){p.folded=true;p.act='Fold'}
   else if(type==='check'){p.act='Check'}
   else if(type==='call'){put(p,curBet-p.bet);p.act=p.allIn?'All-in':'Call'}
@@ -931,7 +1030,7 @@ function act(i,type,to){
     const prev=curBet;to=Math.min(to,p.bet+p.chips);
     put(p,to-p.bet);
     if(to-prev>=minRaise)minRaise=to-prev;
-    if(to>prev){curBet=to;raises++;for(const q of P)if(q!==p)q.acted=false}
+    if(to>prev){curBet=to;raises++;aggIdx=i;for(const q of P)if(q!==p)q.acted=false}
     p.act=p.allIn?'All-in':(prev===0?'Bet':'Raise');
   }
   p.acted=true;proceed(i);
@@ -944,12 +1043,12 @@ function proceed(from){
   if(P[turn].human){raiseTo=Math.min(curBet+minRaise,P[0].bet+P[0].chips);render(0,true);alertTurn();return}
   const t=650+Math.random()*700;
   render(t);
-  const tick=()=>{if(leaveOpen){timer=setTimeout(tick,300);return}aiAct(turn)};
+  const who=turn,hn=handNo,tick=()=>{if(leaveOpen){timer=setTimeout(tick,300);return}if(phase!=='play'||turn!==who||handNo!==hn||P[who].human)return;aiAct(who)};
   timer=setTimeout(tick,t);
 }
 function endStreet(){
   for(const p of P){p.bet=0;p.acted=false;if(canAct(p))p.act=''}
-  curBet=0;minRaise=bb;raises=0;street++;turn=-1;
+  curBet=0;minRaise=bb;raises=0;street++;turn=-1;aggIdx=-1;
   if(street===4)return showdown();
   deck.pop();
   if(street===1)board.push(deck.pop(),deck.pop(),deck.pop());else board.push(deck.pop());
@@ -981,7 +1080,9 @@ function winUncontested(w){
 function showdown(){
   turn=-1;phase='done';
   const live=P.filter(inHand);
-  for(const p of live){p.show=true;p.best=best(p.hand.concat(board))}
+  for(const p of live){p.show=true;p.best=best(p.hand.concat(board));
+    if(p.la){const c=profOf(p).raw,cat=Math.floor(p.best.s/15**5),t1=Math.floor(p.best.s/15**4)%15;
+      c.sa++;if(cat===0||(cat===1&&t1<10))c.sb++}}   /* bet or raised, then showed a weak hand = a bluff seen */
   const lv=[...new Set(P.map(p=>p.total).filter(t=>t>0))].sort((a,b)=>a-b);
   let prev=0,carry=0;
   for(const L of lv){
@@ -1043,7 +1144,7 @@ function seatHTML(i,t){
   let mini='';
   if(!p.out&&p.hand.length&&!p.folded)mini=p.show?p.hand.map(c=>cardHTML(c)).join(''):'<div class="card back"></div><div class="card back"></div>';
   const hn=p.show&&board.length>=3?handName(best(p.hand.concat(board)).s):'';
-  return `<div class="seat${on?' on':''}${dim?' dim':''}${p.won?' win':''}" style="--t:${t||1000}ms">
+  return `<div class="seat${on?' on':''}${dim?' dim':''}${p.won?' win':''}" style="--t:${t||1000}ms" data-a="prof" data-v="${i}" role="button" tabindex="0" aria-label="${p.name}, ${p.st}: view profile">
     <div class="av">${p.av}${dealer===i&&!p.out?'<b class="d">D</b>':''}</div>
     <div class="nm">${p.name}</div><div class="sty">${p.st}</div>
     <div class="ch">${p.out?'Out':fmt(p.chips)}</div>
@@ -1139,6 +1240,7 @@ app.addEventListener('click',e=>{
     else if(a==='hclose'){helpOpen=false;renderMenu()}
     else if(a==='cnt'){aiCount=+b.dataset.v;renderMenu()}
     else if(a==='reroll'){reroll();renderMenu()}
+    else if(a==='diff'){diff=b.dataset.v;try{localStorage.setItem('bg27poker_diff',diff)}catch(e){}reroll();renderMenu()}
     else if(a==='mode'){mode=b.dataset.v;renderMenu()}
     else if(a==='city'){cityIdx=+b.dataset.v;renderMenu()}
     else if(a==='snd'){sndOn=!sndOn;try{localStorage.setItem('bg27poker_snd',sndOn?'1':'0')}catch(e){}dropOpen=true;renderMenu();if(sndOn)chime()}
@@ -1149,6 +1251,7 @@ app.addEventListener('click',e=>{
     else if(a==='start'){if(mode==='tour'){if(cityIdx<unlocked)startTournament()}else newGame()}
     return;
   }
+  if(a==='prof'&&P[+b.dataset.v])return showProfile(+b.dataset.v);
   if(a==='next'){resHidden=false;return startHand()}
   if(a==='reshide'){resHidden=true;return render()}
   if(a==='resshow'){resHidden=false;return render()}
@@ -1182,6 +1285,22 @@ function sheet(kind,em,title,text,yes,no){
 function sheetRaw(kind,inner){
   sheetKind=kind;
   sheetEl.innerHTML=`<div class="ov" data-s="stay"><div class="sheet tall" role="dialog" aria-modal="true"><div class="grab"></div>${inner}</div></div>`;
+}
+function showProfile(i){
+  const p=P[i],sty=styleOf(p.st),pr=profOf(p),c=pr.raw,Q=IQ[p.iq]||IQ.Normal;
+  const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+  const row=(l,v,n)=>`<div><span>${l}</span><b>${v}</b>${n?`<small>${n}</small>`:''}</div>`;
+  leaveOpen=true;
+  sheetRaw('prof',`<div class="em" style="font-size:64px">${p.av}</div><h2>${p.name}</h2>
+    <p class="pfsub"><span class="pftag">The ${sty.st}</span><span class="pftag iq">${p.iq} intelligence</span></p>
+    <p>${sty.d}</p>
+    <div class="pfs"><div class="pfh">What you’ve seen this game <small>${c.h} hand${c.h===1?'':'s'}</small></div>
+      ${row('Hands played',pct(c.vp,c.h),'voluntarily put chips in')}
+      ${row('Bets & raises',pct(c.ag,c.ag+c.pa),'of their actions')}
+      ${row('Folds to a bet',pct(c.ftb,c.fb),c.fb?c.ftb+' of '+c.fb:'')}
+      ${row('Bluffs caught',c.sa?c.sb+' of '+c.sa:'–','bet, then showed a weak hand')}</div>
+    <p class="pfbeat">${sty.b}</p>
+    <button class="st" data-s="stay">Close</button>`);
 }
 function showLeave(){
   leaveOpen=true;
@@ -1247,7 +1366,7 @@ function renderStats(){
   const s=statView(),sts=['Preflop','Flop','Turn','River'];
   const ag=pc(s.aggr.reduce((a,b)=>a+b,0),s.acts.reduce((a,b)=>a+b,0));
   const tab=(k,l)=>`<button data-a="stab" data-v="${k}" class="${statTab===k?'sel':''}">${l}</button>`;
-  app.className='';
+  app.className='';{const tt=document.getElementById('toast');if(tt)tt.classList.remove('show')}
   app.innerHTML=`<div class="stats">
   <header class="shd"><button class="bk" data-a="sback" aria-label="Back">${BACK}</button><h2>Statistics</h2><button class="bk" data-a="sreset" aria-label="Reset statistics" style="margin:0 -10px 0 0">${RESET}</button></header>
   <div class="stabs">${tab('all','Total')}${tab('hu','Heads-up')}${tab('mid','2–3 AIs')}${tab('big','4–5 AIs')}</div>
@@ -1278,7 +1397,7 @@ function renderCab(){
   const shelf=CITIES.map((c,k)=>{const x=CAB.cities[c.id],won=x&&x.wins,lk=k>=unlocked;
     return `<div class="tro${won?' won':''}${lk?' lk':''}"><div class="tic">${lk&&!won?LOCK:TROPHY}</div><b>${c.flag} ${c.name}</b><span>${won?'Champion ×'+x.wins:lk?'Locked':'Not won yet'}</span>${won?`<small>First won ${x.first}</small><small>Fewest hands: ${x.fewest}</small>`:''}</div>`}).join('');
   const row=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
-  app.className='';
+  app.className='';{const tt=document.getElementById('toast');if(tt)tt.classList.remove('show')}
   app.innerHTML=`<div class="stats">
   <header class="shd"><button class="bk" data-a="cback" aria-label="Back">${BACK}</button><h2>Trophy cabinet</h2><span></span></header>
   <div class="shelf"><div class="tros">${shelf}</div><div class="plank"></div></div>
