@@ -573,11 +573,14 @@ try{myName=localStorage.getItem('bg27poker_name')||'';aiCount=Math.min(5,Math.ma
 let diff='Normal';
 try{const d=localStorage.getItem('bg27poker_diff');if(IQ[d])diff=d}catch(e){}
 function reroll(names,exclude=[],iqs){
-  /* single games: every opponent plays at the chosen difficulty; the Boss only turns up from Hard upwards */
-  const pool=STYLES.filter(x=>names?names.includes(x.st):(x.st!=='Boss'||IQ_NAMES.indexOf(diff)>=2));
+  /* single games: medium overall, with a random mix of intelligence around Normal; the Boss is never below Hard */
+  const pool=STYLES.filter(x=>names?names.includes(x.st):true);
   const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const MIX=['Easy','Easy','Normal','Normal','Normal','Normal','Hard','Hard','Expert'];
   roster=shuffle(PEOPLE.filter(([n])=>!exclude.includes(n))).slice(0,5).map(([name,av])=>{const sty=pick(pool);
-    return {name,av,...sty,iq:iqs?(sty.st==='Boss'?'Legendary':pick(iqs)):diff}});
+    let iq=iqs?(sty.st==='Boss'?'Legendary':pick(iqs)):pick(MIX);
+    if(!iqs&&sty.st==='Boss'&&IQ_NAMES.indexOf(iq)<2)iq='Hard';
+    return {name,av,...sty,iq}});
 }
 /* haptic tick: Android vibrates; iOS 18+ Safari gives a tick via a hidden switch toggle */
 let hLab=null,hLast=0;
@@ -929,7 +932,7 @@ function helpHTML(){
   else body=`<h3>AI personalities</h3><p>Every opponent has a personality (how they like to play) and an intelligence level (how well they play it). Tap any opponent at the table to see their profile and what they’ve done so far.</p>
   ${STYLES.map(s=>`<div class="type"><span class="tag">${s.tag}</span><b>The ${s.st}</b><p>${s.d}</p><p class="beat">How to beat them: ${s.b}</p></div>`).join('')}
   <h3>Intelligence levels</h3><div class="iqt">${IQ_NAMES.map(k=>`<div><b>${k}</b><span>${IQ[k].d}</span></div>`).join('')}</div>
-  <p>In single games you choose the level. In tournaments it rises through the rounds: Easy in the Qualifier, Normal to Hard in the Semi-final, Hard to Expert in the Grand Final, and the Boss is always Legendary.</p>
+  <p>In single games the table is a random mix centred on Normal: mostly Normal players, with some Easy, some Hard and the occasional Expert. Tap an opponent to see their level. In tournaments it rises through the rounds: Easy in the Qualifier, Normal to Hard in the Semi-final, Hard to Expert in the Grand Final, and the Boss is always Legendary.</p>
   <h3>They learn how you play</h3><p>Opponents keep a profile of every player at the table: how many hands you play, how often you bet and raise, how often you fold to a bet, and how many bluffs you’ve been caught with. Smarter opponents use it. Bluff a lot and they call you down more; fold too often and they bet at you more. They also mix up their own play, so they’re never completely predictable.</p>
   <h3>Fair play</h3><p>AI players never see your cards, each other’s cards or the cards still to come. Higher difficulty only means better decisions; the deck is always shuffled fairly.</p>`;
   return `<div class="help" role="dialog" aria-label="Help"><div class="in"><header><h2>Help</h2><button class="mbtn" data-a="hclose" aria-label="Close help">✕</button></header>
@@ -954,9 +957,7 @@ function renderMenu(){
   ${mode==='tour'&&run?resume:mode==='tour'?`${cityCards()}<div class="tinfo"><h3>${curCity().flag} BG27 ${curCity().name} Championship</h3>
     ${cityIdx>=unlocked?`<p class="lkmsg">${LOCK} Win the ${CITIES[cityIdx-1].name} Championship to unlock ${curCity().name}.</p>`:''}${bracketHTML(cityIdx>=unlocked?-1:0,0,1)}
     <p class="rec">${curCity().name} wins: <b>${fmt(((ST.tour.cities||{})[curCity().id]||{}).won||0)}</b> of ${fmt(((ST.tour.cities||{})[curCity().id]||{}).played||0)}</p></div>`:`
-  <div class="opsec"><div class="lrow"><span>Difficulty</span></div>
-  <div class="seg dseg">${IQ_NAMES.map(k=>`<button data-a="diff" data-v="${k}" class="${diff===k?'sel':''}">${k==='Legendary'?'Legend':k}</button>`).join('')}</div>
-  <div class="lrow"><span>AI opponents</span><button class="reroll" data-a="reroll">⟳ New players</button></div>
+  <div class="opsec"><div class="lrow"><span>AI opponents</span><button class="reroll" data-a="reroll">⟳ New players</button></div>
   <div class="seg">${[1,2,3,4,5].map(n=>`<button data-a="cnt" data-v="${n}" class="${aiCount===n?'sel':''}" aria-label="${n} AI opponent${n>1?'s':''}${n===1?' (heads-up)':''}">${n}</button>`).join('')}</div>
   <div class="roster" style="grid-template-columns:repeat(${aiCount},minmax(0,1fr))">${roster.slice(0,aiCount).map(a=>`<div class="ai"><span>${a.av}</span><b>${a.name}</b><small>${a.st}</small></div>`).join('')}</div></div>`}
   ${mode==='tour'&&run?'':mode==='tour'&&cityIdx>=unlocked?`<button class="pill" disabled>Locked</button>`:`<button class="pill btn" data-a="start">${mode==='tour'?'Start '+curCity().name+' tournament':'Start game'}</button>`}</div>${helpOpen?helpHTML():''}`;
