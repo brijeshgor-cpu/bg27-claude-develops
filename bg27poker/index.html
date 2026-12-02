@@ -761,8 +761,11 @@ function handName(s){
 }
 function label(p){
   if(!p.hand.length)return '';
-  /* before the flop your cards speak for themselves; from the flop on, show the hand you've made */
-  return board.length>=3?handName(best(p.hand.concat(board)).s):'';
+  if(board.length>=3)return handName(best(p.hand.concat(board)).s);
+  const [a,b]=p.hand;
+  if(a.r===b.r)return 'Pocket '+plural(a.r);
+  const hi=Math.max(a.r,b.r),lo=Math.min(a.r,b.r);
+  return rn(hi)+'-'+rn(lo)+(a.s===b.s?' suited':'');
 }
 
 /* ---- AI ---- */
