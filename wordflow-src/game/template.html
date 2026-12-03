@@ -658,7 +658,7 @@ function paintPostedApi(msg, form) {
   if (st.posted) {
     form.hidden = true;
     const r = ranked(G.day), me = r.find(e => e.id === ME);
-    msg.innerHTML = `Posted as <b>${esc(st.posted.name)}</b>: <b>${st.posted.s ?? myScore().s}</b> points.` + (me ? ` You're <b>#${me.rank}</b> of ${r.length}.` : "");
+    msg.innerHTML = `Posted as <b>${esc(st.posted.name)}</b>: <b>${st.posted.s ?? myScore().s}</b> points.` + (st.posted.already ? " That name already had a score today, so its first go counts." : "") + (me ? ` You're <b>#${me.rank}</b> of ${r.length}.` : "");
     return;
   }
   if (!postBusy) { form.hidden = false; if (!msg.dataset.err) msg.textContent = "Add a nickname to join the leaderboard:"; }
@@ -680,7 +680,7 @@ async function postScoreApi(nickIn) {
     postBusy = false;
     if (!res.ok) { if (msg) { msg.textContent = j.error || "Couldn't post your score."; msg.dataset.err = 1; } const f = $("postForm"); if (f) { f.hidden = false; $("nick").value = name; } return; }
     store.set("nick", j.name); if (j.key) store.set("key", j.key); ME = j.name.toLowerCase();
-    st.posted = { name: j.name, f: j.f, s: j.s }; delete st.noPost; save();
+    st.posted = { name: j.name, f: j.f, s: j.s, already: !!j.already }; delete st.noPost; save();
     boards[day] = (j.entries || []).map(lbRow); lbState = "ok";
   } catch { postBusy = false; if (msg) { msg.textContent = "Couldn't reach the leaderboard. Check your connection and try again."; msg.dataset.err = 1; } const f = $("postForm"); if (f) f.hidden = false; return; }
   paintPosted(); refreshLB();

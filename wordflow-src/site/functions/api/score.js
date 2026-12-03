@@ -1,6 +1,5 @@
 import { board, json, utcDay, puzzleFor, sortEntries, scoreOf } from "../_lib.js";
 const BAD = /(fuck|shit|cunt|bitch|bastard|wank|twat|dick|cock|pussy|slut|whore|nigg|fag|rape|porn|penis|vagina|arse|piss|nazi)/i;
-const rand = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
 export async function onRequestPost({ request, env }) {
   let b; try { b = await request.json(); } catch { return json({ error: "Bad request" }, 400); }
   const day = Number(b.day), today = utcDay();
@@ -16,11 +15,8 @@ export async function onRequestPost({ request, env }) {
   const sp = words.includes(P.words[0]), sf = words[0] === P.words[0];   // P.words[0] is the spangram; words come in the order found
   const s = scoreOf({ f, n, sp, sf, h, q });
   const id = name.toLowerCase();
-  // Nickname ownership: the first device to post a nickname gets a key; others can't post under it.
-  const owner = await env.WF.get("nick:" + id);
-  let key = String(b.key || "");
-  if (owner && owner !== key) return json({ error: "That nickname is taken. Try another." }, 409);
-  if (!owner) { key = rand(); await env.WF.put("nick:" + id, key); }
+  // Same nickname = same player (case and spacing ignored), whichever device it comes from,
+  // so someone who loses their saved name just types it again. One entry per name per day: the first go counts.
   const sk = `s:${day}:${id}`, prev = await env.WF.get(sk, "json");
   let entry = prev;
   if (!prev) { entry = { name, f, n, s, h, q, t: Date.now() }; await env.WF.put(sk, JSON.stringify(entry), { metadata: entry }); }
@@ -28,5 +24,5 @@ export async function onRequestPost({ request, env }) {
   if (!list.some(e => e.name.toLowerCase() === id)) list = sortEntries([...list, entry]);
   const me = list.find(e => e.name.toLowerCase() === id) || entry;
   const rank = 1 + list.filter(e => e.s > me.s || (e.s === me.s && (e.h || 0) < (me.h || 0))).length;
-  return json({ ok: true, already: !!prev, name: me.name, key: owner ? undefined : key, f: me.f, s: me.s, rank, of: list.length, entries: list.slice(0, 200) });
+  return json({ ok: true, already: !!prev, name: me.name, f: me.f, s: me.s, rank, of: list.length, entries: list.slice(0, 200) });
 }
