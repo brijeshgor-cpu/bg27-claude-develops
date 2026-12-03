@@ -1,0 +1,7 @@
+name = "bg27-wordflow"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "WF"
+id = "c3c09cfc9fd848a0a9818527555f966a"

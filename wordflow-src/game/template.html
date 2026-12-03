@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BG27 WordFlow</title>
+<meta name="description" content="Find the theme words and the spangram hidden in a 6 by 8 letter grid. A new themed puzzle every day.">
+<script>try { if (localStorage.getItem("bg27wf:theme") === '"dark"') document.documentElement.dataset.theme = "dark"; } catch {}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23180D2E'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='18' fill='%2322D3EE' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F7F3FF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: playful daily word game, same family as the other BG27 word games.
+   IDEA: a strands-style letter board; found words light up as joined beads.
+   PICTURE: the 6x8 board itself, centred, as large as the screen allows.
+   COLOUR and TYPE: Retro Arcade palette shared with WordRush and WordCategory; Bricolage + Inter.
+   LAYOUT: header, theme card, current word, board, hint + progress row. */
+:root {
+  --hit: #22D3EE; --near: #FF4DA6; --miss: #392650; --accent: #A855F7; --title: #FF4DA6;
+  --on-hit: #180D2E; --on-near: #FFFFFF; --on-accent: #FFFFFF;
+  --bg: #F7F3FF; --surface: #FFFFFF; --fg: #180D2E; --muted: #6B5A8A; --line: #DCD0F0;
+  --key: #E6DDF5; --title2: #7C3AED; --gold: #B7791F; --good: #0E9AB0;
+  --row: #F1EBFB; --row-me: #E4D2FF; --hint: #7C3AED;
+  --overlay: rgb(24 13 46 / .45);
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #180D2E; --surface: #21143D; --fg: #F3E8FF; --muted: #B9A5D9; --line: #392650;
+  --key: #2A1A47; --title2: #22D3EE; --gold: #FACC15; --good: #22D3EE;
+  --row: #2A1A47; --row-me: #45287A; --hint: #C9A3FF;
+  --overlay: rgb(0 0 0 / .55);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 14px/1.4 var(--body); -webkit-text-size-adjust: 100%; transition: background .2s; }
+.app { max-width: 520px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: calc(env(safe-area-inset-top, 0px) + 12px) calc(env(safe-area-inset-bottom, 0px) + 12px); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(0.85rem, 3.8vw, 1.6rem); margin: 0; line-height: 1; white-space: nowrap; letter-spacing: -0.01em; text-transform: uppercase; color: var(--title); }
+h1 span { color: var(--title2); }
+:root[data-theme="dark"] h1 { text-shadow: 0 0 14px rgb(255 77 166 / .45); }
+:root[data-theme="dark"] h1 span { text-shadow: 0 0 14px rgb(34 211 238 / .45); }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.icons { display: flex; gap: 6px; }
+a.icon-btn { text-decoration: none; }
+.icon-btn { background: var(--surface); border: 1px solid var(--line); color: var(--fg); border-radius: 10px; height: 36px; padding: 0 11px; font: 600 0.85rem var(--body); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.icon-btn.sq { width: 36px; padding: 0; }
+.icon-btn { flex-shrink: 0; }
+@media (max-width: 420px) { .icons { gap: 4px; } .icon-btn.sq { width: 32px; height: 32px; } .icon-btn svg { width: 16px; height: 16px; } .brand { gap: 6px; } }
+.icon-btn svg { width: 18px; height: 18px; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--near); outline-offset: 2px; }
+.test { background: var(--row); border: 1.5px dashed var(--accent); color: var(--muted); border-radius: 10px; padding: 7px 12px; font-size: 0.8rem; text-align: center; }
+.test b { color: var(--fg); }
+
+/* Theme card */
+.themecard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; text-align: center; width: 78%; max-width: 360px; margin: 6px auto 0; }
+.themecard .lbl { background: var(--near); color: var(--on-near); font: 700 0.72rem var(--body); letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 10px; }
+.themecard .clue { font: 800 clamp(1.1rem, 5vw, 1.35rem)/1.15 var(--display); padding: 7px 12px 1px; text-wrap: balance; }
+.themecard .desc { color: var(--fg); font-size: 0.95rem; line-height: 1.45; padding: 2px 16px 8px; max-width: 42ch; margin: 0 auto; text-wrap: pretty; }
+.themecard .meta { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; padding: 0 12px 10px; }
+.themecard .meta span { background: var(--row); border-radius: 999px; padding: 3px 10px; font: 600 0.75rem var(--body); color: var(--muted); }
+.reveal { background: var(--row); border-left: 4px solid var(--near); border-radius: 10px; padding: 10px 12px; color: var(--fg) !important; }
+.themecard .sub { color: var(--muted); font-size: 0.7rem; padding: 0 12px 6px; }
+
+/* Current word */
+.cur { height: 28px; display: flex; align-items: center; justify-content: center; font: 800 1.45rem var(--display); letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
+.cur.good { color: var(--good); } .cur.span { color: var(--near); } .cur.bad { color: var(--muted); }
+.cur.shake { animation: shake .35s; }
+
+/* Board */
+.boardwrap { display: flex; justify-content: center; }
+.board { position: relative; width: 100%; max-width: 480px; aspect-ratio: 3 / 4; container-type: inline-size;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+.board svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cells { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(8, 1fr); pointer-events: none; }
+.cells span { display: flex; align-items: center; justify-content: center; font: 500 var(--lf, 8cqw) var(--body); color: var(--fg); transition: color .15s; }
+.cells span.on { color: var(--on-accent); }
+.cells span.f { color: var(--on-hit); }
+.cells span.fs { color: var(--on-near); }
+.dot { transition: r .12s; }
+.pop { animation: pop .3s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes pop { 0% { transform: scale(.6); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+/* completion: a wave ripples corner to corner, then a short confetti burst */
+.board.win .cells span, .board.win svg .dot { animation: wave .6s ease both; animation-delay: var(--wd, 0s); transform-box: fill-box; transform-origin: center; }
+@keyframes wave { 0% { transform: scale(1); } 45% { transform: scale(1.28); } 100% { transform: scale(1); } }
+.conf { position: absolute; top: -10px; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; z-index: 3; animation: fall var(--t, 1.5s) cubic-bezier(.25,.6,.45,1) var(--dl, 0s) forwards; }
+@keyframes fall { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+@keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+
+/* Bottom row */
+.bar { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; }
+.hintbtn { user-select: none; -webkit-user-select: none; position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--row); color: var(--fg); font: 700 0.95rem var(--body); cursor: pointer; }
+.hintbtn .fill { position: absolute; inset: 0 auto 0 0; background: var(--hit); opacity: .45; transition: width .3s; }
+.hintbtn > :not(.fill) { position: relative; }
+.hintbtn.ready { background: var(--hit); color: var(--on-hit); border-color: var(--hit); }
+.hintbtn.ready .fill { display: none; }
+:root[data-theme="dark"] .hintbtn.ready { box-shadow: 0 0 12px rgb(34 211 238 / .5); }
+.hintbtn svg { width: 20px; height: 20px; }
+.hintbtn:disabled { cursor: default; }
+.prog { text-align: right; font: 500 0.95rem var(--body); color: var(--muted); }
+.prog b { font: 800 1.25rem var(--display); color: var(--near); }
+.prog b + b { color: var(--fg); }
+.prog small { display: block; font-size: 0.75rem; }
+
+.app.res .cur, .app.res .boardwrap { display: none; }
+.app.peek #done { display: none; }
+.peekbar { display: flex; justify-content: center; } .peekbar .btn { padding: 8px 22px; }
+#done { gap: 8px; padding: 12px 14px; }
+.dhead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.dscore { font: 600 0.9rem var(--body); color: var(--muted); white-space: nowrap; }
+.dscore b { font: 800 1.9rem/1 var(--display); color: var(--near); }
+.dparts { color: var(--muted); font-size: 0.74rem; line-height: 1.35; margin-top: -4px; }
+#done .post { border: 2px solid var(--hit); padding: 10px; }
+#done .dline, #done .dnext { font-size: 0.88rem; line-height: 1.4; }
+#done .reveal { font-size: 0.88rem; line-height: 1.4; padding: 8px 10px; }
+.dbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .dbtns .btn { padding: 11px 8px; font-size: 0.92rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.panel h2 { font: 800 1.35rem var(--display); margin: 0; text-wrap: balance; }
+.panel p { margin: 0; line-height: 1.5; color: var(--muted); }
+.panel p b { color: var(--fg); }
+.emo { font-size: 1.5rem; line-height: 1.35; letter-spacing: 0.1em; }
+.btn { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 12px; padding: 13px 20px; font: 700 1rem var(--body); cursor: pointer; }
+.btn.alt { background: var(--hit); color: var(--on-hit); }
+.btn.ghost { background: var(--surface); color: var(--fg); border: 1px solid var(--line); }
+:root[data-theme="dark"] .btn:not(.ghost) { box-shadow: 0 0 12px rgb(168 85 247 / .35); }
+.row2 { display: flex; gap: 8px; flex-wrap: wrap; } .row2 > * { flex: 1 1 auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { background: var(--row); border-radius: 8px; padding: 4px 8px; font: 600 0.8rem var(--body); }
+.label { font: 600 0.72rem var(--body); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.toast { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 70px); left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; z-index: 50; white-space: nowrap; pointer-events: none; }
+.toast.span { background: var(--near); color: var(--on-near); }
+.toast.good { background: var(--hit); color: var(--on-hit); }
+
+dialog { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--fg); width: min(460px, calc(100% - 24px)); max-height: calc(100% - 48px); padding: 22px; }
+dialog::backdrop { background: var(--overlay); }
+dialog h2 { font-family: var(--display); font-size: 1.3rem; margin: 0 0 12px; text-wrap: balance; }
+dialog h3 { font: 600 0.75rem var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 18px 0 8px; }
+dialog p, dialog li { line-height: 1.5; } dialog p { margin: 0 0 10px; } dialog ul { padding-left: 18px; margin: 0 0 10px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+.close { float: right; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 8px; text-align: center; margin: 14px 0 4px; }
+.stats b { display: block; font: 800 2rem/1.1 var(--display); font-variant-numeric: tabular-nums; color: var(--accent); }
+.stats span { font-size: 0.82rem; color: var(--muted); }
+.dist { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
+.dist h3 { margin: 0 0 10px; font: 800 1.05rem var(--display); text-transform: none; letter-spacing: 0; color: var(--fg); }
+.dist .r span { white-space: nowrap; }
+.dist .r { display: grid; grid-template-columns: 6.4em 1fr 2em; align-items: center; gap: 10px; margin: 7px 0; font-size: 0.85rem; color: var(--muted); }
+.dist .r i { display: block; height: 18px; border-radius: 6px; background: var(--accent); opacity: .8; min-width: 4px; }
+.dist .r i.z { opacity: .18; }
+.dist .r b { text-align: right; color: var(--fg); font-variant-numeric: tabular-nums; }
+.arch { display: flex; flex-direction: column; gap: 6px; max-height: 60vh; overflow: auto; }
+.arch button { display: grid; grid-template-columns: 2.6em 1fr auto; gap: 10px; align-items: center; text-align: left; background: var(--row); border: 0; border-radius: 10px; padding: 10px 12px; color: var(--fg); font: 500 0.92rem var(--body); cursor: pointer; }
+.arch button.cur-p { background: var(--row-me); }
+.arch .n { font: 800 1rem var(--display); color: var(--muted); }
+.arch small { display: block; color: var(--muted); font-size: 0.75rem; }
+.arch .st { font: 700 0.72rem var(--body); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.arch .st.done { color: var(--good); } .arch .st.prev { color: var(--near); }
+.subbar { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: -2px; }
+.clock[hidden] { display: none; }
+.clock { display: inline-flex; align-items: center; gap: 6px; font: 800 1.1rem var(--display); font-variant-numeric: tabular-nums; color: var(--fg); }
+.clock svg { width: 18px; height: 18px; color: var(--muted); }
+.clock small { font: 500 0.78rem var(--body); color: var(--muted); }
+.linkbtn { background: none; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font: 600 0.85rem var(--body); padding: 9px 14px; min-height: 40px; cursor: pointer; }
+.linkbtn:hover { color: var(--fg); border-color: var(--muted); }
+.cells span.rv { color: var(--fg); }
+.post { background: var(--row); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.post form { display: flex; gap: 8px; }
+.post input { flex: 1; min-width: 0; font: 500 1rem var(--body); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.post .msg { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.post .msg b { color: var(--fg); }
+.act { background: var(--hit); color: var(--on-hit); border: 0; border-radius: 10px; padding: 10px 14px; font: 700 0.85rem var(--body); cursor: pointer; white-space: nowrap; }
+.lb-head { text-align: center; margin: 4px 0 10px; }
+.lb-head h2 { margin: 0; }
+.lb-head p { margin: 4px 0 0; color: var(--accent); font-weight: 600; }
+.lb-wrap { max-height: 55vh; overflow: auto; }
+table.lb { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-variant-numeric: tabular-nums; }
+.lb th { text-align: left; font: 600 0.68rem var(--body); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 0 6px 2px; white-space: nowrap; }
+.lb td { padding: 11px 6px; background: var(--row); font-size: 0.95rem; }
+.lb td:first-child { border-radius: 10px 0 0 10px; padding-left: 12px; } .lb td:last-child { border-radius: 0 10px 10px 0; padding-right: 12px; }
+.lb th:first-child { padding-left: 12px; } .lb th:last-child { padding-right: 12px; }
+.lb .num { text-align: right; white-space: nowrap; width: 1%; }
+.lb .pts { font-weight: 800; color: var(--fg); }
+.score { text-align: center; margin: 4px 0 10px; font: 600 0.95rem var(--body); color: var(--muted); }
+.score b { display: block; font: 800 2.4rem/1 var(--display); color: var(--near); }
+.score small { display: block; margin-top: 6px; font-size: 0.78rem; line-height: 1.4; }
+.lb .name { font-weight: 600; overflow-wrap: anywhere; }
+.lb .name small { display: block; color: var(--muted); font-weight: 500; font-size: 0.72rem; }
+.lb td.rank { font: 800 1.05rem var(--display); color: var(--muted); width: 1%; }
+.lb td.r1 { color: var(--gold); } .lb td.r2 { color: #7D8597; } .lb td.r3 { color: #B4632F; }
+.lb td.all { color: var(--good); font-weight: 800; }
+.lb tr.me td { background: var(--row-me); }
+.lb td.empty { text-align: center; color: var(--muted); font-size: 0.88rem; }
+@media (prefers-reduced-motion: reduce) { .pop, .cur.shake, .board.win .cells span, .board.win svg .dot { animation: none !important; } .conf { display: none; } body { transition: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <a class="icon-btn sq" href="https://brijeshgor-cpu.github.io/bg27-claude-develops/word-arcade/" aria-label="BG27 Word Arcade: all word games" title="BG27 Word Arcade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+      <h1>BG27 <span>WordFlow</span></h1>
+    </div>
+    <div class="icons">
+      <button class="icon-btn sq" id="themeBtn" aria-label="Switch to dark mode"></button>
+      <button class="icon-btn sq" id="lbBtn" aria-label="Leaderboard" title="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></button>
+      <button class="icon-btn sq" id="archBtn" aria-label="Puzzle archive" title="Puzzle archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+      <button class="icon-btn sq" id="helpBtn" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button>
+      <button class="icon-btn sq" id="statsBtn" aria-label="Your stats" title="Your stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></button>
+    </div>
+  </header>
+  <div class="test" id="testBar"><b>Test build.</b> Every puzzle is open in the archive so you can try them all.</div>
+
+  <section class="themecard" aria-live="polite">
+    <div class="lbl" id="lbl">Today's theme</div>
+    <div class="clue" id="clue"></div>
+    <div class="sub" id="sub"></div>
+  </section>
+
+  <div class="cur" id="cur" aria-live="polite"></div>
+  <div class="boardwrap"><div class="board" id="board" role="application" aria-label="Letter grid. Drag or tap adjacent letters to make words.">
+    <svg id="svg" viewBox="0 0 60 80" aria-hidden="true"></svg>
+    <div class="cells" id="cells"></div>
+  </div></div>
+
+  <div class="bar" id="bar">
+    <button class="hintbtn" id="hintBtn" type="button"><span class="fill" id="hintFill"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span id="hintTxt">Hint</span></button>
+    <div class="prog" id="prog"></div>
+  </div>
+  <div class="subbar" id="subbar">
+    <span class="clock" hidden aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg><span id="clockT">0:00</span><small id="clockNote">starts on your first tap</small></span>
+    <button class="linkbtn" id="quitBtn" type="button">I'm stuck, give up</button>
+  </div>
+  <div class="peekbar" id="peekBar" hidden><button class="btn" id="backRes">Back to results</button></div>
+  <section class="panel" id="done" hidden></section>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<dialog id="helpDlg">
+  <button class="icon-btn close" data-close>Close</button>
+  <h2>How to play</h2>
+  <p>Find all the words that fit today's theme. They fill the board exactly: every letter belongs to one theme word.</p>
+  <ul>
+    <li>Drag across letters, or tap them one at a time and tap the last letter again to submit. Letters can join up, down, sideways or diagonally.</li>
+    <li><span class="sw" style="background:var(--hit)"></span>Theme words turn blue.</li>
+    <li><span class="sw" style="background:var(--near)"></span>The <b>spangram</b> turns pink. It names the theme and stretches from one side of the board to the other (left to right, or top to bottom).</li>
+    <li>Any other real word of 4+ letters counts toward a hint. You start with a free hint, and every 2 more words earns another. A hint circles the <b>first letter</b> of a theme word. If every word left has been hinted, the next hint circles the next letter.</li>
+    <li><b>Scoring:</b> each theme word +100, the spangram +200, finding the spangram first +100, completing the puzzle +300, completing it with no hints +200, each hint used &minus;100. Highest score wins; on a tie, fewer hints. Speed doesn't count. Stuck? Tap <b>Give up</b> to post your score so far and see the answers.</li>
+  </ul>
+  <p class="muted">A new puzzle every day at midnight UK time (UTC). Your progress is saved on this device.</p>
+</dialog>
+
+<dialog id="statsDlg">
+  <button class="icon-btn close" data-close>Close</button>
+  <h2>Your WordFlow statistics</h2>
+  <div class="stats" id="statsGrid"></div>
+  <div class="dist"><h3>Completion time distribution</h3><div id="distRows"></div></div>
+  <p class="muted" style="margin-top:12px">Win rate is puzzles completed without giving up. Streaks count daily puzzles solved on the day. Times are for completed puzzles, saved on this device.</p>
+</dialog>
+
+<dialog id="quitDlg">
+  <h2>Give up on this puzzle?</h2>
+  <p>Your score so far goes on the leaderboard: <b id="quitScore"></b>. Then the rest of the words are shown.</p>
+  <div class="row2"><button class="btn ghost" data-close>Keep trying</button><button class="btn" id="quitYes">Give up and show me</button></div>
+</dialog>
+
+<dialog id="boardDlg">
+  <button class="icon-btn close" data-close>Close</button>
+  <div class="lb-head"><h2>Leaderboard</h2><p id="lbSub"></p></div>
+  <div class="lb-wrap"><table class="lb"><thead><tr><th>Rank</th><th>Player</th><th class="num">Score</th><th class="num">Words</th><th class="num">Hints</th></tr></thead><tbody id="lbBody"></tbody></table></div>
+  <p class="muted" style="margin-top:6px">Theme word +100 · Spangram +200 · Spangram first +100 · Completed +300 · No hints +200 · Each hint &minus;100. Highest score wins; if scores tie, fewer hints wins. Time doesn't count. Only your first go at each puzzle counts.</p>
+</dialog>
+
+<dialog id="archDlg">
+  <button class="icon-btn close" data-close>Close</button>
+  <h2>Puzzle archive</h2>
+  <div class="arch" id="archList"></div>
+</dialog>
+
+<script>
+{
+const PUZZLES = /*DATA*/;
+const W = 6, H = 8;
+const HC = 2;  // words needed per hint; every puzzle starts with one free hint
+/* Test build: every puzzle is open in the archive. Set to false at launch so only today and past days show. */
+const TEST = true;
+const LAUNCH = Date.UTC(2026, 11, 4) / 864e5;   // public launch, Fri 4 Dec 2026: puzzle #1 "Down on the farm"
+const utcDay = () => Math.max(LAUNCH, Math.floor(Date.now() / 864e5));   // before launch, preview puzzle #1
+const puzzleFor = day => ((day - LAUNCH) % PUZZLES.length + PUZZLES.length) % PUZZLES.length;
+const fmtDate = (d, o) => new Date(d * 864e5).toLocaleDateString("en-GB", { timeZone: "UTC", ...o });
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("bg27wf:" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("bg27wf:" + k, JSON.stringify(v)); } catch {} }
+};
+$("testBar").hidden = !TEST;
+
+/* Theme toggle, as in the other BG27 word games */
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $("themeBtn").innerHTML = t === "dark" ? SUN : MOON;
+  $("themeBtn").setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#180D2E" : "#F7F3FF";
+}
+$("themeBtn").onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; store.set("theme", t); applyTheme(t); };
+applyTheme(store.get("theme", "light"));
+
+/* ---------- Game state ---------- */
+let G = null;   // { day, idx, P, bonus:Set, st:{found:[], bonus:[], hintPts, hints, hl:{word:letters}, log:[], done} }
+let sel = [];
+const cellOwner = c => { for (const w of G.st.found) { const t = G.P.words[w]; if (t.p.includes(c)) return t; } return null; };
+
+function load(day) {
+  const idx = puzzleFor(day), P = PUZZLES[idx];
+  const st = store.get("k:" + day, null) || { found: [], bonus: [], hintPts: HC, hints: 0, hl: {}, log: [], done: false, ms: 0, started: false, quit: false };
+  st.ms ||= 0; st.hl ||= {}; if (st.hintWord >= 0 && !st.hl[st.hintWord]) st.hl[st.hintWord] = 1; delete st.hintWord;
+  G = { day, idx, P, bonus: new Set(Array.isArray(P.bonus) ? P.bonus : String(P.bonus || "").split(" ")), st };
+  sel = [];
+  const today = day === utcDay();
+  $("lbl").textContent = today ? "Today's theme" : day > utcDay() ? "Preview theme" : "Theme";
+  $("clue").textContent = "“" + P.clue + "”";
+  $("sub").textContent = `#${day - LAUNCH + 1} · ${fmtDate(day, { weekday: "short", day: "numeric", month: "long" })}`;
+  $("cells").innerHTML = [...P.grid].map(ch => `<span>${ch}</span>`).join("");
+  render(); paintClock();
+  if (st.done) showDone(false);
+}
+const save = () => store.set("k:" + G.day, G.st);
+
+/* ---------- Drawing ---------- */
+/* Board sizing: as wide as the column allows, as tall as the screen allows.
+   Cells may be up to 22% shorter than wide when the screen is short, so the board can stay full width. */
+let CH = 10;
+const cx = c => (c % W) * 10 + 5, cy = c => Math.floor(c / W) * CH + CH / 2;
+const R = () => Math.min(4, CH * 0.4), SW = () => Math.min(1.9, CH * 0.19);
+function sizeBoard() {
+  const b = $("board"), wrap = b.parentElement, app = document.querySelector(".app");
+  b.style.width = "100%"; b.style.height = ""; b.style.aspectRatio = "3 / 4";
+  const w = Math.min(wrap.clientWidth, 480);
+  const cs = getComputedStyle(app), kids = [...app.children].filter(el => el !== wrap && el.id !== "done" && el.offsetParent !== null);
+  const others = kids.reduce((s, el) => s + el.offsetHeight, 0) + kids.length * parseFloat(cs.rowGap || 10) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 8;
+  const avail = Math.max(220, window.innerHeight - others);
+  // square cells, letters well spaced; on short screens rows squash to 85%, then the board narrows
+  let bw = Math.min(w * 0.9, 440), h = bw * 4 / 3;
+  if (h > avail) { h = Math.max(avail, bw * 4 / 3 * 0.85); if (h > avail) { bw = Math.max(w * 0.72, avail / (4 / 3 * 0.85)); h = bw * 4 / 3 * 0.85; } }
+  b.style.aspectRatio = "auto"; b.style.width = bw + "px"; b.style.height = h + "px";
+  CH = (60 * h / bw) / 8;
+  $("svg").setAttribute("viewBox", `0 0 60 ${60 * h / bw}`);
+  b.style.setProperty("--lf", Math.min(bw / 6, h / 8) * 0.5 + "px");
+  if (G) render();
+}
+function pathSVG(cells, color, cls = "") {
+  const pts = cells.map(c => `${cx(c)},${cy(c)}`).join(" ");
+  return `<g class="${cls}">${cells.length > 1 ? `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="${SW()}" stroke-linecap="round" stroke-linejoin="round"/>` : ""}${cells.map(c => `<circle class="dot" cx="${cx(c)}" cy="${cy(c)}" r="${R()}" fill="${color}"/>`).join("")}</g>`;
+}
+let popWord = -1;
+function render() {
+  const { P, st } = G; let s = "";
+  if (!st.done) for (const [w, n] of Object.entries(st.hl)) if (!st.found.includes(+w))
+    s += P.words[w].p.slice(0, n).map(c => `<circle cx="${cx(c)}" cy="${cy(c)}" r="${R() - .1}" fill="rgb(168 85 247 / .16)" stroke="var(--hint)" stroke-width=".7" stroke-dasharray="1.6 1.1"/>`).join("");
+  for (const w of st.found) { const t = P.words[w]; s += pathSVG(t.p, t.s ? "var(--near)" : "var(--hit)", w === popWord ? "pop" : ""); }
+  if (st.quit) P.words.forEach((t, i) => { if (!st.found.includes(i)) s += pathSVG(t.p, t.s ? "rgb(255 77 166 / .35)" : "var(--key)"); });
+  if (sel.length) s += pathSVG(sel, "var(--accent)");
+  $("svg").innerHTML = s; popWord = -1;
+  const spans = $("cells").children, owned = {};
+  st.found.forEach(w => P.words[w].p.forEach(c => owned[c] = P.words[w].s ? "fs" : "f"));
+  for (let i = 0; i < spans.length; i++) spans[i].className = sel.includes(i) ? "on" : owned[i] || (st.quit ? "rv" : "");
+  if (!curLock) { const cur = $("cur"); cur.className = "cur"; cur.textContent = sel.map(c => P.grid[c]).join(""); }
+  const n = P.words.length;
+  $("prog").innerHTML = `<b>${st.found.length}</b> of <b>${n}</b> theme words found${st.bonus.length ? `<small>${st.bonus.length} other ${st.bonus.length === 1 ? "word" : "words"} found</small>` : ""}`;
+  const ready = st.hintPts >= HC && !st.done && hintTarget() !== null;
+  const hb = $("hintBtn"); hb.classList.toggle("ready", ready); hb.disabled = !ready;
+  $("hintFill").style.width = Math.min(HC, st.hintPts) / HC * 100 + "%";
+  $("hintTxt").textContent = st.done ? "Hint" : ready ? "Use hint" : `Hint ${Math.min(HC, st.hintPts)}/${HC}`;
+  hb.setAttribute("aria-label", ready ? "Use a hint" : `Find ${HC - Math.min(HC, st.hintPts)} more non-theme words to earn a hint`);
+}
+
+let curLock = null, toastT;
+function flash(text, cls, shake) {
+  const cur = $("cur"); cur.textContent = text; cur.className = "cur " + (cls || "");
+  if (shake) { void cur.offsetWidth; cur.classList.add("shake"); }
+  clearTimeout(curLock); curLock = setTimeout(() => { curLock = null; render(); }, 900);
+}
+function toast(msg, cls) { const t = $("toast"); t.textContent = msg; t.className = "toast " + (cls || ""); t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 1600); }
+
+/* ---------- Submitting a word ---------- */
+const sameCells = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+function submit() {
+  const { P, st } = G, word = sel.map(c => P.grid[c]).join("");
+  const path = sel.slice(); sel = [];
+  if (st.done) return render();
+  if (word.length < 4) { render(); return flash(word, "bad", true), toast("Too short"); }
+  // Theme word: exact cells, or the same word traced another way (it snaps to its place).
+  let wi = P.words.findIndex(t => sameCells(t.p, path));
+  if (wi < 0) wi = P.words.findIndex(t => t.w === word);
+  if (wi >= 0) {
+    if (st.found.includes(wi)) { render(); return flash(word, "bad"), toast("Already found"); }
+    const t = P.words[wi];
+    st.found.push(wi); st.log.push(t.s ? "S" : "T"); popWord = wi;
+    save(); render();
+    flash(word, t.s ? "span" : "good");
+    if (t.s) toast("SPANGRAM!", "span");
+    if (st.found.length === P.words.length) { tickClock(); st.done = true; save(); recordWin(); setTimeout(celebrate, 350); setTimeout(() => showDone(true), 2100); }
+    return;
+  }
+  if (G.bonus.has(word)) {
+    if (st.bonus.includes(word)) { render(); return flash(word, "bad"), toast("Already found"); }
+    st.bonus.push(word); st.hintPts++; save(); render();
+    flash(word, "");
+    const ready = st.hintPts === HC; return toast(ready ? "Hint ready!" : "Not a theme word", ready ? "good" : "");
+  }
+  render(); flash(word, "bad", true); toast("Not in word list");
+}
+
+/* ---------- Pointer input: drag through letters, or tap them in turn ---------- */
+const board = $("board");
+let drag = null; // { start, moved, prevSel }
+function cellAt(e, strict) {
+  const r = board.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+  const c = Math.floor(x), rr = Math.floor(y);
+  if (c < 0 || c >= W || rr < 0 || rr >= H) return -1;
+  if (strict && Math.hypot(x - c - .5, y - rr - .5) > .42) return -1;  // inner zone, so diagonal drags don't clip a neighbour
+  return rr * W + c;
+}
+const adj = (a, b) => a !== b && Math.abs(a % W - b % W) <= 1 && Math.abs(Math.floor(a / W) - Math.floor(b / W)) <= 1;
+const free = c => c >= 0 && !cellOwner(c);
+board.addEventListener("pointerdown", e => {
+  if (G.st.done) return;
+  const c = cellAt(e, false); if (!free(c)) return;
+  e.preventDefault(); board.setPointerCapture(e.pointerId); startClock();
+  drag = { start: c, moved: false, prev: sel.slice() };
+});
+board.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const c = cellAt(e, true); if (!free(c)) return;
+  if (!drag.moved) { if (c === drag.start) return; drag.moved = true; sel = [drag.start]; }
+  const last = sel[sel.length - 1];
+  if (c === last) return;
+  if (sel.length > 1 && c === sel[sel.length - 2]) { sel.pop(); return render(); }   // back up
+  if (!sel.includes(c) && adj(last, c)) { sel.push(c); render(); }
+});
+function endDrag(e) {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (d.moved) { if (sel.length > 1) submit(); else { sel = []; render(); } return; }
+  // Tap
+  const c = d.start, prev = d.prev, last = prev[prev.length - 1];
+  if (!prev.length) sel = [c];
+  else if (c === last) { sel = prev; return submit(); }
+  else if (prev.includes(c)) sel = prev.slice(0, prev.indexOf(c) + 1);
+  else if (adj(last, c)) sel = [...prev, c];
+  else sel = [c];
+  render();
+}
+board.addEventListener("pointerup", endDrag);
+board.addEventListener("pointercancel", () => { drag = null; sel = []; render(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && sel.length && !document.querySelector("dialog[open]")) { sel = []; render(); }
+  if (e.key === "Enter" && sel.length && !document.querySelector("dialog[open]")) submit();
+});
+
+/* ---------- Hints ---------- */
+/* Each hint circles the first letter of an unfound theme word (spangram last).
+   Once every word left has a hint, the next hint circles one more letter of the shortest-revealed one. */
+function hintTarget() {
+  const { P, st } = G, left = P.words.map((t, i) => i).filter(i => !st.found.includes(i));
+  const fresh = left.filter(i => !st.hl[i]), normal = fresh.filter(i => !P.words[i].s);
+  if (fresh.length) { const pool = normal.length ? normal : fresh; return { w: pool[Math.floor(Math.random() * pool.length)], n: 1 }; }
+  const more = left.filter(i => st.hl[i] < P.words[i].w.length - 1).sort((a, b) => st.hl[a] - st.hl[b]);
+  return more.length ? { w: more[0], n: st.hl[more[0]] + 1 } : null;
+}
+$("hintBtn").onclick = () => {
+  const { st } = G;
+  if (st.hintPts < HC || st.done) return;
+  const h = hintTarget(); if (!h) return;
+  st.hl[h.w] = h.n;
+  startClock(); st.hintPts -= HC; st.hints++; st.log.push("H"); save(); render();
+  toast(h.n === 1 ? "A theme word starts with the circled letter" : "The circled letters start a theme word");
+};
+
+/* ---------- Finished ---------- */
+function emojis(log) {
+  const m = { T: "\u{1F535}", S: "\u{1FA77}", H: "\u{1F4A1}" }, e = log.map(x => m[x]);
+  const rows = []; for (let i = 0; i < e.length; i += 4) rows.push(e.slice(i, i + 4).join(""));
+  return rows.join("\n");
+}
+function celebrate() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const b = $("board"), d = (row, col) => (row + col) * 0.045 + "s";
+  b.querySelectorAll(".cells span").forEach((s, i) => s.style.setProperty("--wd", d(Math.floor(i / W), i % W)));
+  b.querySelectorAll("svg .dot").forEach(c => c.style.setProperty("--wd", d(Math.floor(+c.getAttribute("cy") / CH), Math.floor(+c.getAttribute("cx") / 10))));
+  b.classList.remove("win"); void b.offsetWidth; b.classList.add("win");
+  const cols = ["var(--hit)", "var(--near)", "var(--accent)", "#FFD166"], H = b.offsetHeight;
+  for (let i = 0; i < 36; i++) {
+    const c = document.createElement("i"); c.className = "conf";
+    c.style.cssText = `left:${5 + Math.random() * 90}%;background:${cols[i % 4]};--x:${(Math.random() - .5) * 120}px;--y:${H * (.7 + Math.random() * .4)}px;--r:${(Math.random() - .5) * 900}deg;--t:${1.2 + Math.random() * .7}s;--dl:${Math.random() * .35}s`;
+    b.appendChild(c);
+  }
+  setTimeout(() => { b.classList.remove("win"); b.querySelectorAll(".conf").forEach(c => c.remove()); }, 2600);
+}
+function showDone(fresh) {
+  const { P, st, day } = G, sp = P.words.find(t => t.s).w, n = P.words.length, f = st.found.length;
+  $("bar").hidden = true; $("subbar").hidden = true;
+  const el = $("done"); el.hidden = false; setView("res");
+  const no = day - LAUNCH + 1, nextDay = day === utcDay(), sc = myScore();
+  const head = st.quit ? (f >= n - 2 ? "So close!" : "Good try!") : st.hints === 0 ? "Flawless!" : st.hints === 1 ? "Solved!" : "Got there!";
+  const missed = st.quit ? P.words.filter((t, i) => !st.found.includes(i)).map(t => t.w) : [];
+  const line = st.quit ? `You found <b>${f}</b> of <b>${n}</b>. Missed: <b>${missed.join(", ")}</b>.` + (st.bonus.length ? ` Plus ${st.bonus.length} other ${st.bonus.length === 1 ? "word" : "words"}.` : "")
+    : `You also found ${st.bonus.length} other ${st.bonus.length === 1 ? "word" : "words"}.`;
+  // Results replace the board so everything fits on one screen: score, then the nickname box, then the rest.
+  el.innerHTML = `
+    <div class="dhead"><h2>${head}</h2><div class="dscore"><b>${sc.s}</b> points</div></div>
+    <small class="dparts">${sc.parts.map(([l, v]) => `${l} ${v > 0 ? "+" : "\u2212"}${Math.abs(v)}`).join(" \u00B7 ")}</small>
+    <div class="post" id="post"><p class="msg" id="postMsg">Connecting to the leaderboard…</p>
+      <form id="postForm" hidden><input type="text" id="nick" maxlength="16" placeholder="Your nickname" autocomplete="nickname" aria-label="Your nickname" required><button class="act" type="submit">Post</button></form></div>
+    ${st.quit || st.bonus.length ? `<p class="dline">${line}</p>` : ""}
+    <p class="reveal">${P.reveal}</p>
+    ${nextDay ? `<p class="dnext">Next puzzle in <b id="cd">--:--:--</b></p>` : ""}
+    <div class="dbtns"><button class="btn alt" id="lbOpen">Leaderboard</button><button class="btn ghost" id="seeBoard">See board</button><button class="btn ghost" id="share">Copy result</button><button class="btn ghost" id="toArch">Archive</button></div>
+    <textarea id="shareText" rows="4" readonly hidden style="width:100%;font:0.9rem var(--body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px"></textarea>`;
+  const sh = $("share");
+  sh.onclick = () => {
+    const txt = `BG27 WordFlow #${no}\n\u201C${P.clue}\u201D\n${f}/${n} words \u00B7 ${myScore().s} points${st.quit ? " (gave up)" : ""}\n${emojis(st.log)}`;
+    const ta = $("shareText"), fb = () => { ta.hidden = false; ta.value = txt; ta.select(); };
+    try { navigator.clipboard.writeText(txt).then(() => { sh.textContent = "Copied"; }, fb); } catch { fb(); }
+  };
+  $("toArch").onclick = openArchive;
+  $("lbOpen").onclick = openBoard;
+  $("seeBoard").onclick = () => setView("peek");
+  $("postForm").onsubmit = e => { e.preventDefault(); postScore($("nick").value); };
+  if (nextDay) countdown();
+  if (fresh) toast(st.quit ? "Here are the answers" : st.hints ? "Puzzle solved!" : "Flawless!", st.quit ? "" : "good");
+  postScore();
+}
+/* "" = playing, "res" = results instead of the board, "peek" = board with a button back to the results */
+function setView(v) {
+  const app = document.querySelector(".app"); app.classList.toggle("res", v === "res"); app.classList.toggle("peek", v === "peek");
+  $("peekBar").hidden = v !== "peek";
+  if (v !== "res") sizeBoard(); else window.scrollTo(0, 0);
+}
+
+/* ---------- Clock: counts only while the page is open and visible ---------- */
+const fmtTime = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`; };
+let lastTick = performance.now(), lastSave = 0;
+function startClock() { if (!G.st.started && !G.st.done) { G.st.started = true; lastTick = performance.now(); save(); paintClock(); } }
+function tickClock() {
+  const now = performance.now(), st = G && G.st;
+  if (st && st.started && !st.done && !document.hidden) { st.ms += Math.min(now - lastTick, 2000); if (now - lastSave > 5000) { lastSave = now; save(); } }
+  lastTick = now;
+}
+function paintClock() { $("clockT").textContent = fmtTime(G.st.ms); $("clockNote").hidden = G.st.started; $("quitBtn").hidden = G.st.done; }
+setInterval(() => { tickClock(); if (G) paintClock(); }, 250);
+document.addEventListener("visibilitychange", () => { lastTick = performance.now(); if (G) save(); });
+addEventListener("pagehide", () => { if (G) save(); });
+
+/* ---------- Give up ---------- */
+$("quitBtn").onclick = () => { $("quitScore").textContent = `${G.st.found.length} of ${G.P.words.length} words, ${myScore(true).s} points`; $("quitDlg").showModal(); };
+$("quitYes").onclick = () => {
+  $("quitDlg").close();
+  const st = G.st; tickClock(); startClock(); sel = [];
+  st.quit = true; st.done = true; save(); render(); showDone(true);
+};
+
+/* ---------- Leaderboard ----------
+   Live site (*.pages.dev): the Worker API at /api. Claude preview: this artifact's shared store. */
+const API = /(^|\.)(pages|workers)\.dev$|^localhost$/.test(location.hostname);
+let DB = null, ME = null, players = [], lbState = "loading", boards = {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* Scoring (time doesn't count): theme word +100, spangram +200, spangram found first +100,
+   puzzle completed +300, completed with no hints +200, each hint -100. Never below 0. */
+function scoreOf({ f, n, sp, sf, h, q }) {
+  const done = f >= n && !q, parts = [];
+  if (f - (sp ? 1 : 0)) parts.push([`${f - (sp ? 1 : 0)} theme ${f - (sp ? 1 : 0) === 1 ? "word" : "words"}`, 100 * (f - (sp ? 1 : 0))]);
+  if (sp) parts.push(["Spangram", 200]);
+  if (sf) parts.push(["Spangram first", 100]);
+  if (done) parts.push(["Completed", 300]);
+  if (done && !h) parts.push(["No hints", 200]);
+  if (h) parts.push([`${h} ${h === 1 ? "hint" : "hints"}`, -100 * h]);
+  return { s: Math.max(0, parts.reduce((a, p) => a + p[1], 0)), parts };
+}
+function myScore(asQuit) {
+  const { P, st } = G, w = i => P.words[i];
+  return scoreOf({ f: st.found.length, n: P.words.length, sp: st.found.some(i => w(i).s), sf: st.found.length > 0 && !!w(st.found[0]).s, h: st.hints, q: asQuit || !!st.quit });
+}
+const scoreHTML = sc => `<div class="score"><b>${sc.s}</b> points<small>${sc.parts.map(([l, v]) => `${l} ${v > 0 ? "+" : "\u2212"}${Math.abs(v)}`).join(" \u00B7 ")}</small></div>`;
+const pts = e => typeof e.s === "number" ? e.s : scoreOf({ f: e.f, n: e.n, sp: e.f >= e.n, sf: false, h: e.h || 0, q: e.q }).s;
+const byScore = (a, b) => pts(b) - pts(a) || (a.h || 0) - (b.h || 0) || b.f - a.f || (a.t || a.at || 0) - (b.t || b.at || 0);
+function rows(day) {
+  if (API) return (boards[day] || []).slice().sort(byScore);
+  return players.filter(p => p.r && p.r[day] && typeof p.r[day].f === "number")
+    .map(p => ({ id: p.id, nick: String(p.nick || "Player").slice(0, 16), ...p.r[day] }))
+    .sort(byScore);
+}
+/* Ranking: highest score, then fewest hints. Same score and hints share a place. */
+function ranked(day) { const r = rows(day); r.forEach((e, i) => { const p = r[i - 1]; e.rank = p && pts(p) === pts(e) && (p.h || 0) === (e.h || 0) ? p.rank : i + 1; }); return r; }
+const lbRow = e => ({ id: String(e.name).toLowerCase(), nick: e.name, f: e.f, n: e.n, s: e.s, h: e.h, q: e.q, t: e.t });
+async function fetchBoard(day) {
+  try { const j = await (await fetch("/api/board?day=" + day)).json(); boards[day] = (j.entries || []).map(lbRow); lbState = "ok"; }
+  catch { if (!boards[day]) lbState = "error"; }
+  refreshLB();
+}
+if (API) { ME = String(store.get("nick", "")).toLowerCase() || null; }
+else (async () => {
+  try {
+    if (!window.claude || !claude.use) throw 0;
+    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if (!db) throw 0;
+    DB = db; ME = user ? await user.id() : null;
+    const t = setTimeout(() => { if (lbState === "loading") { lbState = "slow"; refreshLB(); } }, 10000);
+    DB.collection("players").onSnapshot(snap => {
+      if (!snap.metadata.fromCache) clearTimeout(t);
+      players = snap.docs.map(d => ({ id: d.id, ...d.data() })); lbState = "ok"; refreshLB();
+    }, () => { clearTimeout(t); lbState = "error"; refreshLB(); });
+    if (G && G.st.done) postScore();
+  } catch { lbState = "off"; refreshLB(); }
+})();
+const LB_MSG = { loading: "Loading the leaderboard…", slow: "The leaderboard can't be reached yet.", error: "Couldn't load the leaderboard.", off: "The leaderboard needs you to be signed in to Claude, opening this page from its claude.ai link." };
+function refreshLB() {
+  if ($("boardDlg").open) paintBoard();
+  if (G && G.st.done) paintPosted();
+}
+function openBoard() { paintBoard(); if (!$("boardDlg").open) $("boardDlg").showModal(); if (API) fetchBoard(G.day); }
+function paintBoard() {
+  const day = G.day, P = G.P, n = P.words.length, body = $("lbBody");
+  $("lbSub").textContent = `#${day - LAUNCH + 1} \u00B7 \u201C${P.clue}\u201D \u00B7 ${fmtDate(day, { day: "numeric", month: "short" })}`;
+  if (lbState !== "ok") { body.innerHTML = `<tr><td colspan="5" class="empty">${LB_MSG[lbState]}</td></tr>`; return; }
+  const r = ranked(day);
+  body.innerHTML = r.length ? r.map(e => `<tr class="${e.id === ME ? "me" : ""}"><td class="rank${e.rank <= 3 ? " r" + e.rank : ""}">${e.rank}</td><td class="name">${esc(e.nick)}${e.id === ME ? " (You)" : ""}${e.q ? "<small>Gave up</small>" : ""}</td><td class="num pts">${pts(e)}</td><td class="num${e.f >= n ? " all" : ""}">${e.f}/${n}</td><td class="num">${e.h || 0}</td></tr>`).join("")
+    : `<tr><td colspan="5" class="empty">No scores yet. ${G.st.done ? "" : "Finish this puzzle to be first."}</td></tr>`;
+}
+function paintPosted() {
+  const msg = $("postMsg"), form = $("postForm"); if (!msg) return;
+  if (API) return paintPostedApi(msg, form);
+  if (lbState === "off") { msg.textContent = LB_MSG.off; form.hidden = true; return; }
+  if (!DB || lbState === "loading") return;
+  const mine = players.find(p => p.id === ME), res = mine && mine.r && mine.r[G.day];
+  if (res) {
+    const r = ranked(G.day), me = r.find(e => e.id === ME);
+    form.hidden = true;
+    msg.innerHTML = `Posted as <b>${esc(mine.nick)}</b>: <b>${pts(res)}</b> points. You're <b>#${me ? me.rank : "?"}</b> of ${r.length}.` + (pts(res) !== myScore().s ? " Your first go is the one that counts." : "");
+  } else if (!postBusy) {
+    form.hidden = false; msg.textContent = "Add a nickname to join the leaderboard:";
+  }
+}
+const postable = day => day >= utcDay() - 1 && day <= utcDay();
+function paintPostedApi(msg, form) {
+  const st = G.st;
+  if (!postable(G.day) && !st.posted) { form.hidden = true; msg.textContent = "Only the daily puzzle goes on the leaderboard. Past puzzles are just for fun."; return; }
+  if (st.posted) {
+    form.hidden = true;
+    const r = ranked(G.day), me = r.find(e => e.id === ME);
+    msg.innerHTML = `Posted as <b>${esc(st.posted.name)}</b>: <b>${st.posted.s ?? myScore().s}</b> points.` + (me ? ` You're <b>#${me.rank}</b> of ${r.length}.` : "");
+    return;
+  }
+  if (!postBusy) { form.hidden = false; if (!msg.dataset.err) msg.textContent = "Add a nickname to join the leaderboard:"; }
+}
+async function postScoreApi(nickIn) {
+  const st = G.st, day = G.day;
+  if (!st.done || postBusy) return paintPosted();
+  if (st.noPost && !nickIn) return paintPosted();   // score wiped by a leaderboard reset: only post again if the player asks
+  if (st.posted) { fetchBoard(day); return paintPosted(); }
+  if (!postable(day)) return paintPosted();
+  const name = String(nickIn || store.get("nick", "")).trim().slice(0, 16);
+  if (!name) return paintPosted();
+  postBusy = true; const msg = $("postMsg"); if (msg) { msg.textContent = "Posting your score…"; delete msg.dataset.err; }
+  try {
+    const key = store.get("nick", "").toLowerCase() === name.toLowerCase() ? store.get("key", "") : "";
+    const res = await fetch("/api/score", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ day, name, key, words: st.found.map(i => G.P.words[i].w), ms: Math.round(st.ms), h: st.hints, q: !!st.quit }) });
+    const j = await res.json().catch(() => ({}));
+    postBusy = false;
+    if (!res.ok) { if (msg) { msg.textContent = j.error || "Couldn't post your score."; msg.dataset.err = 1; } const f = $("postForm"); if (f) { f.hidden = false; $("nick").value = name; } return; }
+    store.set("nick", j.name); if (j.key) store.set("key", j.key); ME = j.name.toLowerCase();
+    st.posted = { name: j.name, f: j.f, s: j.s }; delete st.noPost; save();
+    boards[day] = (j.entries || []).map(lbRow); lbState = "ok";
+  } catch { postBusy = false; if (msg) { msg.textContent = "Couldn't reach the leaderboard. Check your connection and try again."; msg.dataset.err = 1; } const f = $("postForm"); if (f) f.hidden = false; return; }
+  paintPosted(); refreshLB();
+}
+let postBusy = false;
+async function postScore(nickIn) {
+  if (API) return postScoreApi(nickIn);
+  if (!DB || !ME || !G.st.done || postBusy) return paintPosted();
+  const day = G.day, st = G.st, ref = DB.doc("players/" + ME);
+  postBusy = true;
+  try {
+    const snap = await ref.get(), cur = snap.exists ? snap.data() : null;
+    if (cur && cur.r && cur.r[day]) throw { done: true };
+    const nick = String(nickIn || (cur && cur.nick) || store.get("nick", "")).trim().slice(0, 16);
+    if (!nick) throw { done: true };
+    store.set("nick", nick);
+    const res = { f: st.found.length, n: G.P.words.length, s: myScore().s, ms: Math.round(st.ms), q: !!st.quit, h: st.hints, at: Date.now() };
+    if (cur) await ref.update({ nick, r: { [day]: res } }); else await ref.set({ nick, r: { [day]: res } });
+    const i = players.findIndex(p => p.id === ME), mine = { id: ME, nick, r: { ...((cur && cur.r) || {}), [day]: res } };
+    if (i >= 0) players[i] = mine; else players.push(mine);
+  } catch (e) {
+    postBusy = false;
+    if (e && e.done) return paintPosted();
+    const m = $("postMsg"); if (m) m.textContent = e && e.code === "invalid_argument" ? "You can view the leaderboard, but posting needs Contributor access to this page." : "Couldn't post your score. Check your connection and try again.";
+    const f = $("postForm"); if (f) f.hidden = !!(e && e.code === "invalid_argument");
+    return;
+  }
+  postBusy = false; paintPosted(); refreshLB();
+}
+$("lbBtn").onclick = openBoard;
+$("backRes").onclick = () => setView("res");
+
+let cdT;
+function countdown() {
+  clearInterval(cdT);
+  const tick = () => {
+    const el = $("cd"); if (!el) return clearInterval(cdT);
+    const s = Math.max(0, Math.floor(((utcDay() + 1) * 864e5 - Date.now()) / 1000));
+    el.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(x => String(x).padStart(2, "0")).join(":");
+    if (s === 0) setTimeout(() => open(utcDay()), 1500);
+  };
+  tick(); cdT = setInterval(tick, 1000);
+}
+function recordWin() {
+  const st = store.get("stats", { played: 0, noHint: 0, streak: 0, best: 0, last: null });
+  st.played++; if (!G.st.hints) st.noHint++;
+  if (G.day === utcDay()) { st.streak = st.last === G.day - 1 ? st.streak + 1 : 1; st.last = G.day; st.best = Math.max(st.best, st.streak); }
+  store.set("stats", st);
+}
+function open(day) { tickClock(); if (G) save(); $("done").hidden = true; setView(""); $("bar").hidden = false; $("subbar").hidden = false; clearInterval(cdT); load(day); }
+
+/* ---------- Dialogs ---------- */
+function openArchive() {
+  const today = utcDay(), last = TEST ? LAUNCH + PUZZLES.length - 1 : today, rows = [];
+  for (let d = Math.max(today, last); d >= LAUNCH; d--) {
+    if (d > last && d > today) continue;
+    const P = PUZZLES[puzzleFor(d)], s = store.get("k:" + d, null);
+    const stat = s && s.done ? (s.quit ? `<span class="st">${s.found.length}/${P.words.length}</span>` : `<span class="st done">Solved</span>`) : s && (s.found.length || s.bonus.length) ? `<span class="st">${s.found.length}/${P.words.length}</span>` : d > today ? `<span class="st prev">Preview</span>` : `<span class="st">${d === today ? "Today" : "Play"}</span>`;
+    rows.push(`<button data-d="${d}" class="${G && G.day === d ? "cur-p" : ""}"><span class="n">#${d - LAUNCH + 1}</span><span>“${P.clue}”<small>${fmtDate(d, { weekday: "short", day: "numeric", month: "short" })}</small></span>${stat}</button>`);
+  }
+  $("archList").innerHTML = rows.join("");
+  $("archDlg").showModal();
+}
+$("archList").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (!b) return; $("archDlg").close(); open(Number(b.dataset.d)); window.scrollTo(0, 0); });
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+$("archBtn").onclick = openArchive;
+$("helpBtn").onclick = () => $("helpDlg").showModal();
+$("statsBtn").onclick = () => {
+  const st = store.get("stats", { played: 0, noHint: 0, streak: 0, best: 0, last: null });
+  const streak = st.last >= utcDay() - 1 ? st.streak : 0;
+  // played / win rate / times come from each saved puzzle on this device
+  const games = [], end = Math.max(utcDay(), LAUNCH + PUZZLES.length);
+  for (let d = LAUNCH; d <= end; d++) { const s = store.get("k:" + d, null); if (s && s.done) games.push(s); }
+  const wins = games.filter(s => !s.quit), times = wins.map(s => s.ms || 0).filter(ms => ms > 0);
+  const avg = times.length ? fmtTime(times.reduce((a, b) => a + b, 0) / times.length) : "\u2013";
+  const best = times.length ? fmtTime(Math.min(...times)) : "\u2013";
+  const rate = games.length ? Math.round(100 * wins.length / games.length) + "%" : "\u2013";
+  const cell = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
+  $("statsGrid").innerHTML = cell(games.length, "Played") + cell(rate, "Win rate") + cell(streak, "Current streak") + cell(st.best, "Best streak") + cell(avg, "Avg. time") + cell(best, "Best time");
+  const bins = [["Under 2 min", 0, 2], ["2\u20133 min", 2, 3], ["3\u20134 min", 3, 4], ["4\u20135 min", 4, 5], ["5+ min", 5, 1e9]]
+    .map(([l, a, b]) => [l, times.filter(ms => ms >= a * 6e4 && ms < b * 6e4).length]);
+  const max = Math.max(1, ...bins.map(b => b[1]));
+  $("distRows").innerHTML = bins.map(([l, c]) => `<div class="r"><span>${l}</span><i class="${c ? "" : "z"}" style="width:${c ? Math.max(6, 100 * c / max) : 4}%"></i><b>${c}</b></div>`).join("");
+  $("statsDlg").showModal();
+};
+
+/* Leaderboard resets: forget "already posted" on this device so a wiped score isn't re-sent automatically. */
+const LB_RESET = 1;
+if (store.get("lbReset", 0) < LB_RESET) {
+  for (let d = LAUNCH; d <= Math.max(utcDay(), LAUNCH + PUZZLES.length); d++) { const s = store.get("k:" + d, null); if (s && s.done) { delete s.posted; s.noPost = true; store.set("k:" + d, s); } }
+  store.set("lbReset", LB_RESET);
+}
+load(utcDay());
+sizeBoard();
+addEventListener("resize", () => sizeBoard());
+if (document.fonts) document.fonts.ready.then(() => sizeBoard());
+}
+</script>
+</body>
+</html>
