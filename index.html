@@ -28,6 +28,14 @@ a.card:hover,a.card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 4
 .info p.note{margin-top:10px;font-size:13px;color:#ffd34d;background:rgba(255,211,77,.1);border:1px solid rgba(255,211,77,.3);border-radius:8px;padding:6px 10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .chips span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(244,241,247,.85)}
+.arcade{display:flex;align-items:center;gap:16px;margin:0 0 24px;padding:16px 18px;border-radius:18px;text-decoration:none;color:inherit;background:linear-gradient(90deg,rgba(167,139,250,.18),rgba(94,224,138,.10));border:1px solid rgba(167,139,250,.45);transition:transform .18s,box-shadow .18s,border-color .18s}
+.arcade:hover,.arcade:focus-visible{transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,0,0,.45);border-color:#ffd34d;outline:none}
+.arcade .tiles{display:flex;gap:5px;flex:none}
+.arcade .tiles i{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font:normal 16px "Russo One",sans-serif;color:#12111c}
+.arcade .txt{flex:1;min-width:0}.arcade b{display:block;font-family:"Russo One",sans-serif;font-size:20px;font-weight:400}
+.arcade small{color:rgba(244,241,247,.72);font-size:14px}
+.arcade .go{flex:none;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;background:#ffd34d;color:#241a00}
+@media(max-width:480px){.arcade{flex-wrap:wrap;gap:12px}.arcade .txt{flex-basis:calc(100% - 140px)}.arcade .go{margin-left:auto}}
 footer{text-align:center;margin-top:40px;color:rgba(244,241,247,.55);font-size:13px}
 </style>
 </head>
@@ -38,6 +46,11 @@ footer{text-align:center;margin-top:40px;color:rgba(244,241,247,.55);font-size:1
     <h1>BG27 Claude Develops</h1>
     <p class="sub">Games, music and football projects designed by Bobby G</p>
   </header>
+  <a class="arcade" href="word-arcade/" aria-label="Open BG27 Word Arcade: all six word games">
+    <span class="tiles" aria-hidden="true"><i style="background:#5ee08a">W</i><i style="background:#6aa8ff">O</i><i style="background:#f7c948">R</i><i style="background:#c08cff">D</i></span>
+    <span class="txt"><b>BG27 Word Arcade</b><small>All six word games in one place</small></span>
+    <span class="go">OPEN ▶</span>
+  </a>
   <main class="grid">
     <a class="card" href="https://brijeshgor-cpu.github.io/bg27-getaway/" aria-label="Play BG27 Getaway Driver">
       <div class="shot"><img src="getaway.webp" alt="BG27 Getaway Driver gameplay: red convertible racing down a coastal highway at sunset" loading="lazy"><span class="play">PLAY ▶</span></div>
