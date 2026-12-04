@@ -162,7 +162,7 @@ dialog p, dialog li { line-height: 1.5; } dialog p { margin: 0 0 10px; } dialog 
 .arch .n { font: 800 1rem var(--display); color: var(--muted); }
 .arch small { display: block; color: var(--muted); font-size: 0.75rem; }
 .arch .st { font: 700 0.72rem var(--body); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.arch .st.done { color: var(--good); } .arch .st.prev { color: var(--near); }
+.arch .st.done { color: var(--good); } .arch .st.quit { color: var(--muted); } .arch .st.prev { color: var(--near); }
 .subbar { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: -2px; }
 .clock[hidden] { display: none; }
 .clock { display: inline-flex; align-items: center; gap: 6px; font: 800 1.1rem var(--display); font-variant-numeric: tabular-nums; color: var(--fg); }
@@ -738,7 +738,7 @@ function openArchive() {
   for (let d = Math.max(today, last); d >= LAUNCH; d--) {
     if (d > last && d > today) continue;
     const P = PUZZLES[puzzleFor(d)], s = store.get("k:" + d, null);
-    const stat = s && s.done ? (s.quit ? `<span class="st">${s.found.length}/${P.words.length}</span>` : `<span class="st done">Solved</span>`) : s && (s.found.length || s.bonus.length) ? `<span class="st">${s.found.length}/${P.words.length}</span>` : d > today ? `<span class="st prev">Preview</span>` : `<span class="st">${d === today ? "Today" : "Play"}</span>`;
+    const stat = s && s.done ? (s.quit ? `<span class="st quit">Gave up ${s.found.length}/${P.words.length}</span>` : `<span class="st done">Solved \u2713</span>`) : s && (s.found.length || s.bonus.length) ? `<span class="st">${s.found.length}/${P.words.length}</span>` : d > today ? `<span class="st prev">Preview</span>` : `<span class="st">${d === today ? "Today" : "Play"}</span>`;
     rows.push(`<button data-d="${d}" class="${G && G.day === d ? "cur-p" : ""}"><span class="n">#${d - LAUNCH + 1}</span><span>“${P.clue}”<small>${fmtDate(d, { weekday: "short", day: "numeric", month: "short" })}</small></span>${stat}</button>`);
   }
   $("archList").innerHTML = rows.join("");
