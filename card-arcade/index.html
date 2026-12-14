@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BG27 Card Arcade</title>
+<meta name="description" content="BG27 Card Arcade: three card games against AI opponents. BG27 Poker, BG27 Eights and BG27 Property Wars.">
+<meta name="theme-color" content="#110f16">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#110f16;--card:#221f2c;--fg:#f6f2f4;--muted:#b9b0c2;--line:#353042;
+  --poker:#ff5d6c;--eights:#9b86ff;--wars:#ffc845;--brand:#ffd34d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(900px 500px at 10% -10%,#3d1424 0%,transparent 60%),radial-gradient(800px 500px at 100% 0%,#1d1846 0%,transparent 55%),var(--bg);
+  color:var(--fg);font-family:Inter,system-ui,sans-serif;padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+.wrap{max-width:980px;margin:0 auto}
+.home{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
+.home:hover,.home:focus-visible{color:var(--fg);border-color:var(--brand);outline:none}
+.home svg{width:16px;height:16px}
+header{text-align:center;margin:22px 0 28px}
+.bg{font:800 clamp(28px,7vw,40px)/1 "Bricolage Grotesque",sans-serif;color:var(--brand)}
+h1{font:800 clamp(38px,10vw,68px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;margin:6px 0 10px}
+.sub{color:var(--muted);font-size:clamp(16px,4.2vw,20px)}
+.suits{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.suits span{width:34px;height:46px;border-radius:7px;background:#f6f2f4;display:grid;place-items:center;font-size:22px;line-height:1;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.suits span:nth-child(1){color:#7A4CD9;transform:rotate(-8deg)}.suits span:nth-child(2){color:#E0394A;transform:rotate(-3deg) translateY(-3px)}
+.suits span:nth-child(3){color:#2F74E8;transform:rotate(3deg) translateY(-3px)}.suits span:nth-child(4){color:#25A05E;transform:rotate(8deg)}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr;gap:20px}.grid>.card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 10px)}}
+.card{--c:var(--brand);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--c);box-shadow:0 16px 36px rgba(0,0,0,.45);outline:none}
+.card.poker{--c:var(--poker)}.card.eights{--c:var(--eights)}.card.wars{--c:var(--wars)}
+.shot{aspect-ratio:16/9;background:#000}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:18px 18px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;flex:1}
+.tiles{display:flex;gap:6px}
+.tiles span{width:30px;height:40px;border-radius:7px;background:var(--c);color:#16131c;display:grid;place-items:center;font:800 17px "Bricolage Grotesque",sans-serif}
+.card h2{font:800 24px "Bricolage Grotesque",sans-serif;letter-spacing:.02em;color:var(--c);text-transform:uppercase}
+.card p{color:var(--muted);font-size:15px;line-height:1.45;flex:1}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.chips i{font-style:normal;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.btn{margin-top:4px;display:block;width:100%;max-width:300px;padding:12px;border:2px solid var(--c);border-radius:12px;color:var(--c);font-weight:800;letter-spacing:.06em;font-size:15px}
+.card:hover .btn,.card:focus-visible .btn{background:var(--c);color:#16131c}
+footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.feat{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.feat span{display:inline-flex;gap:6px;align-items:center}.feat svg{width:16px;height:16px}
+footer a{color:var(--brand)}
+footer a.home{color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="bg">BG27</div>
+    <h1>CARD ARCADE</h1>
+    <p class="sub">Three card games. A new deal every time.</p>
+    <div class="suits" aria-hidden="true"><span>♠</span><span>♥</span><span>♦</span><span>♣</span></div>
+  </header>
+  <main class="grid">
+    <a class="card poker" href="https://brijeshgor-cpu.github.io/bg27poker/" aria-label="Play BG27 Poker">
+      <div class="shot"><img src="../poker-card.webp" alt="BG27 Poker: the menu with the BG27 Poker logo and two aces, and a Texas Hold'em table against three AI players on the flop" loading="lazy"></div>
+      <div class="body"><div class="tiles" aria-hidden="true"><span>A</span><span>♠</span><span>K</span><span>♥</span></div>
+        <h2>Poker</h2><p>Texas Hold'em against 1–5 AI players with their own playing styles. Win the London, New York and Paris championships to fill your trophy cabinet.</p>
+        <div class="chips"><i>Texas Hold'em</i><i>Tournaments</i><i>Trophies</i></div><span class="btn">PLAY GAME</span></div>
+    </a>
+    <a class="card eights" href="https://brijeshgor-cpu.github.io/BG27-Eights/" aria-label="Play BG27 Eights">
+      <div class="shot"><img src="../eights-card.webp" alt="BG27 Eights: the game menu with six modes, and a Crazy Eights table against three AI players" loading="lazy"></div>
+      <div class="body"><div class="tiles" aria-hidden="true"><span>8</span><span>+2</span><span>Q</span><span>A</span></div>
+        <h2>Eights</h2><p>Crazy Eights, your house rules. Wild 8s, stacking +2s, Queens and Aces, and six modes from a quick Duel to a six-player Marathon.</p>
+        <div class="chips"><i>Six modes</i><i>Stats &amp; levels</i><i>Plays offline</i></div><span class="btn">PLAY GAME</span></div>
+    </a>
+    <a class="card wars" href="https://bg27-property-wars.fc27-fpl.workers.dev" aria-label="Play BG27 Property Wars">
+      <div class="shot"><img src="../propertywars-card.webp" alt="BG27 Property Wars: the start screen with a London skyline, and a game in progress with properties, cash and a hand of cards" loading="lazy"></div>
+      <div class="body"><div class="tiles" aria-hidden="true"><span>£</span><span>2</span><span>0</span><span>m</span></div>
+        <h2>Property Wars</h2><p>A London property trading card game. Complete three developments and bank £20m in cash before your rivals.</p>
+        <div class="chips"><i>1–3 AI rivals</i><i>Daily deal</i><i>Easy to Shark</i></div><span class="btn">PLAY GAME</span></div>
+    </a>
+  </main>
+  <footer>
+    <div class="feat">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="10" r="1.2"/><circle cx="15" cy="10" r="1.2"/><path d="M9 15h6"/></svg>Play against AI</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Stats in every game</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Made for your phone</span>
+    </div>
+    <a class="home" href="../" aria-label="All BG27 games and apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>All BG27 apps</a>
+    <div>© 2026 BG27 · <a href="../">BG27 Claude Develops</a></div>
+  </footer>
+</div>
+</body>
+</html>
