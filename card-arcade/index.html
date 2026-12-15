@@ -38,6 +38,7 @@ h1{font:800 clamp(38px,10vw,68px)/1 "Bricolage Grotesque",sans-serif;letter-spac
 .tiles span{width:30px;height:40px;border-radius:7px;background:var(--c);color:#16131c;display:grid;place-items:center;font:800 17px "Bricolage Grotesque",sans-serif}
 .card h2{font:800 24px "Bricolage Grotesque",sans-serif;letter-spacing:.02em;color:var(--c);text-transform:uppercase}
 .card p{color:var(--muted);font-size:15px;line-height:1.45;flex:1}
+.insp{margin-top:-6px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em}.insp b{color:var(--fg);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .chips i{font-style:normal;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
 .btn{margin-top:4px;display:block;width:100%;max-width:300px;padding:12px;border:2px solid var(--c);border-radius:12px;color:var(--c);font-weight:800;letter-spacing:.06em;font-size:15px}
@@ -67,25 +68,25 @@ footer a.home{color:var(--muted);margin-top:4px}
     <a class="card eights" href="https://brijeshgor-cpu.github.io/BG27-Eights/" aria-label="Play BG27 Eights">
       <div class="shot"><img src="../eights-card.webp" alt="BG27 Eights: the game menu with six modes, and a Crazy Eights table against three AI players" loading="lazy"></div>
       <div class="body"><div class="tiles" aria-hidden="true"><span>8</span><span>+2</span><span>Q</span><span>A</span></div>
-        <h2>Eights</h2><p>Crazy Eights, your house rules. Wild 8s, stacking +2s, Queens and Aces, and six modes from a quick Duel to a six-player Marathon.</p>
+        <h2>Eights</h2><span class="insp">Inspired by <b>Crazy 8’s</b></span><p>Crazy Eights, your house rules. Wild 8s, stacking +2s, Queens and Aces, and six modes from a quick Duel to a six-player Marathon.</p>
         <div class="chips"><i>Six modes</i><i>Stats &amp; levels</i><i>Plays offline</i></div><span class="btn">PLAY GAME</span></div>
     </a>
     <a class="card zero" href="https://brijeshgor-cpu.github.io/bg27-zero/" aria-label="Play BG27 Zero">
       <div class="shot"><img src="../zero-card.webp" alt="BG27 Zero: the menu with the Daily Challenge and colourful game mode tiles, and a table with three AI players around the pile and an Echo pair of sevens ready to play" loading="lazy"></div>
       <div class="body"><div class="tiles" aria-hidden="true"><span>0</span><span>7</span><span>7</span><span>+4</span></div>
-        <h2>Zero</h2><p>Match the colour, the shape or the number and be first to empty your hand. Echo two cards in one turn, call Last card! and pick from nine modes, from Quick Play to Chaos.</p>
+        <h2>Zero</h2><span class="insp">Inspired by <b>Uno</b></span><p>Match the colour, the shape or the number and be first to empty your hand. Echo two cards in one turn, call Last card! and pick from nine modes, from Quick Play to Chaos.</p>
         <div class="chips"><i>Nine modes</i><i>Daily Challenge</i><i>Plays offline</i></div><span class="btn">PLAY GAME</span></div>
     </a>
     <a class="card wars" href="https://bg27-property-wars.fc27-fpl.workers.dev" aria-label="Play BG27 Property Wars">
       <div class="shot"><img src="../propertywars-card.webp" alt="BG27 Property Wars: the start screen with a London skyline, and a game in progress with properties, cash and a hand of cards" loading="lazy"></div>
       <div class="body"><div class="tiles" aria-hidden="true"><span>£</span><span>2</span><span>0</span><span>m</span></div>
-        <h2>Property Wars</h2><p>A London property trading card game. Complete three developments and bank £20m in cash before your rivals.</p>
+        <h2>Property Wars</h2><span class="insp">Inspired by <b>Monopoly Deal</b></span><p>A London property trading card game. Complete three developments and bank £20m in cash before your rivals.</p>
         <div class="chips"><i>1–3 AI rivals</i><i>Daily deal</i><i>Easy to Shark</i></div><span class="btn">PLAY GAME</span></div>
     </a>
     <a class="card lucky" href="https://brijeshgor-cpu.github.io/bg27-lucky-seven/" aria-label="Play BG27 Lucky Seven">
       <div class="shot"><img src="../luckyseven-card.webp" alt="BG27 Lucky Seven: the menu with a fan of cards and a name box, and a round in progress against three AI players" loading="lazy"></div>
       <div class="body"><div class="tiles" aria-hidden="true"><span>7</span><span>×2</span><span>+4</span><span>−2</span></div>
-        <h2>Lucky Seven</h2><p>Push your luck. Draw cards or bank your points, but a duplicate number busts you. Collect seven different numbers for a bonus, and hit rivals with penalty, Steal, Swap and Discard cards.</p>
+        <h2>Lucky Seven</h2><span class="insp">Inspired by <b>Flip 7</b></span><p>Push your luck. Draw cards or bank your points, but a duplicate number busts you. Collect seven different numbers for a bonus, and hit rivals with penalty, Steal, Swap and Discard cards.</p>
         <div class="chips"><i>3 AI rivals</i><i>Push your luck</i><i>Plays offline</i></div><span class="btn">PLAY GAME</span></div>
     </a>
     <a class="card tosso" href="https://brijeshgor-cpu.github.io/bg27-tosso/" aria-label="Play BG27 Tosso">
@@ -97,7 +98,7 @@ footer a.home{color:var(--muted);margin-top:4px}
     <a class="card chance" href="https://brijeshgor-cpu.github.io/bg27-last-chance/" aria-label="Play BG27 Last Chance: Lost in Space">
       <div class="shot"><img src="../lastchance-card.webp" alt="BG27 Last Chance: the Lost in Space menu with four astronauts, and a game where an Alien Attack card has just been drawn while the player holds a pair of Space Cats and a Shield" loading="lazy"></div>
       <div class="body"><div class="tiles" aria-hidden="true"><span>O₂</span><span>3</span><span>2</span><span>1</span></div>
-        <h2>Last Chance</h2><p>Lost in space with one oxygen tank. Every draw could be a hidden Oxygen Leak or Alien Attack, so hold on to your Shield. Outlast three AI astronauts.</p>
+        <h2>Last Chance</h2><span class="insp">Inspired by <b>Exploding Kittens</b></span><p>Lost in space with one oxygen tank. Every draw could be a hidden Oxygen Leak or Alien Attack, so hold on to your Shield. Outlast three AI astronauts.</p>
         <div class="chips"><i>3 AI astronauts</i><i>Pairs &amp; trios</i><i>Plays offline</i></div><span class="btn">PLAY GAME</span></div>
     </a>
   </main>
