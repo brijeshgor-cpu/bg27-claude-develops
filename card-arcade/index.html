@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BG27 Card Arcade</title>
-<meta name="description" content="BG27 Card Arcade: three card games against AI opponents. BG27 Poker, BG27 Eights and BG27 Property Wars.">
+<meta name="description" content="BG27 Card Arcade: four card games against AI opponents. BG27 Poker, BG27 Eights, BG27 Zero and BG27 Property Wars.">
 <meta name="theme-color" content="#110f16">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#110f16;--card:#221f2c;--fg:#f6f2f4;--muted:#b9b0c2;--line:#353042;
-  --poker:#ff5d6c;--eights:#9b86ff;--wars:#ffc845;--brand:#ffd34d}
+  --poker:#ff5d6c;--eights:#9b86ff;--zero:#f07cc4;--wars:#ffc845;--brand:#ffd34d}
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;background:radial-gradient(900px 500px at 10% -10%,#3d1424 0%,transparent 60%),radial-gradient(800px 500px at 100% 0%,#1d1846 0%,transparent 55%),var(--bg);
   color:var(--fg);font-family:Inter,system-ui,sans-serif;padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
@@ -30,7 +30,7 @@ h1{font:800 clamp(38px,10vw,68px)/1 "Bricolage Grotesque",sans-serif;letter-spac
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr;gap:20px}.grid>.card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 10px)}}
 .card{--c:var(--brand);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .18s,border-color .18s,box-shadow .18s}
 .card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--c);box-shadow:0 16px 36px rgba(0,0,0,.45);outline:none}
-.card.poker{--c:var(--poker)}.card.eights{--c:var(--eights)}.card.wars{--c:var(--wars)}
+.card.poker{--c:var(--poker)}.card.eights{--c:var(--eights)}.card.zero{--c:var(--zero)}.card.wars{--c:var(--wars)}
 .shot{aspect-ratio:16/9;background:#000}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
 .body{padding:18px 18px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;flex:1}
@@ -54,7 +54,7 @@ footer a.home{color:var(--muted);margin-top:4px}
   <header>
     <div class="bg">BG27</div>
     <h1>CARD ARCADE</h1>
-    <p class="sub">Three card games. A new deal every time.</p>
+    <p class="sub">Four card games. A new deal every time.</p>
     <div class="suits" aria-hidden="true"><span>♠</span><span>♥</span><span>♦</span><span>♣</span></div>
   </header>
   <main class="grid">
@@ -69,6 +69,12 @@ footer a.home{color:var(--muted);margin-top:4px}
       <div class="body"><div class="tiles" aria-hidden="true"><span>8</span><span>+2</span><span>Q</span><span>A</span></div>
         <h2>Eights</h2><p>Crazy Eights, your house rules. Wild 8s, stacking +2s, Queens and Aces, and six modes from a quick Duel to a six-player Marathon.</p>
         <div class="chips"><i>Six modes</i><i>Stats &amp; levels</i><i>Plays offline</i></div><span class="btn">PLAY GAME</span></div>
+    </a>
+    <a class="card zero" href="https://brijeshgor-cpu.github.io/bg27-zero/" aria-label="Play BG27 Zero">
+      <div class="shot"><img src="../zero-card.webp" alt="BG27 Zero: the menu with the Daily Challenge and colourful game mode tiles, and a table with three AI players around the pile and an Echo pair of sevens ready to play" loading="lazy"></div>
+      <div class="body"><div class="tiles" aria-hidden="true"><span>0</span><span>7</span><span>7</span><span>+4</span></div>
+        <h2>Zero</h2><p>Match the colour, the shape or the number and be first to empty your hand. Echo two cards in one turn, call Last card! and pick from nine modes, from Quick Play to Chaos.</p>
+        <div class="chips"><i>Nine modes</i><i>Daily Challenge</i><i>Plays offline</i></div><span class="btn">PLAY GAME</span></div>
     </a>
     <a class="card wars" href="https://bg27-property-wars.fc27-fpl.workers.dev" aria-label="Play BG27 Property Wars">
       <div class="shot"><img src="../propertywars-card.webp" alt="BG27 Property Wars: the start screen with a London skyline, and a game in progress with properties, cash and a hand of cards" loading="lazy"></div>
