@@ -3,49 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BG27 Claude Develops</title>
-<meta name="description" content="Projects designed by Bobby G: BG27 Club XI, BG27 Card Arcade (Poker, Eights, Zero, Property Wars, Lucky Seven, Tosso), BG27 Getaway Driver, BG27 GridLock, BG27 Poker, BG27 Eights, BG27 Zero, BG27 Property Wars, BG27 Lucky Seven, BG27 Tosso, BG27 Last Chance, BG27 Tile Go, BG27 Tile Shift, BG27 Chess, BG27 Pool, BG27 WordRush, BG27 Wordhunt, BG27 Wordstack, BG27 WordBuild, BG27 WordCategory, BG27 WordFlow, BG27 WordLink, BG27 Music Mix and Pulse News.">
+<title>BG Studios</title>
+<meta name="description" content="BG Studios: games, daily word puzzles and apps designed by Bobby G. Getaway Driver, GridLock, Pool, Club XI, Poker, Chess, Eights, Zero, Property Wars, Lucky Seven, Tosso, Last Chance, Tile Go, Tile Shift, WordRush, Wordhunt, Wordstack, WordBuild, WordCategory, WordFlow, WordLink, Music Mix, Pulse News.">
 <meta name="theme-color" content="#0d0b14">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BG Studios">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:radial-gradient(1200px 600px at 15% -10%,#3a1430 0%,transparent 60%),radial-gradient(900px 500px at 100% 0%,#102a4a 0%,transparent 55%),#0d0b14;color:#f4f1f7;font-family:Inter,system-ui,sans-serif;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom))}
-.wrap{max-width:1040px;margin:0 auto}
-header{text-align:center;margin:18px 0 34px}
-.tag{display:inline-block;font-family:"Russo One",sans-serif;letter-spacing:6px;color:#ffd34d;border:2px solid rgba(255,211,77,.45);border-radius:10px;padding:6px 14px 6px 20px;font-size:15px;background:rgba(255,211,77,.07)}
-h1{font-family:"Russo One",sans-serif;font-size:clamp(34px,8vw,72px);line-height:1;margin:14px 0 10px;background:linear-gradient(180deg,#ffffff 30%,#ff7a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:rgba(244,241,247,.72);font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-a.card{display:block;text-decoration:none;color:inherit;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
-a.card:hover,a.card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.45);border-color:rgba(255,211,77,.55);outline:none}
-.shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
-.shot img,.shot svg{width:100%;height:100%;display:block;object-fit:cover}
-.play{position:absolute;right:12px;top:12px;font-weight:800;font-size:13px;letter-spacing:.5px;padding:8px 14px;border-radius:999px;background:#ffd34d;color:#241a00;box-shadow:0 4px 14px rgba(0,0,0,.4)}
-.info{padding:16px 18px 18px}
-.info h2{font-family:"Russo One",sans-serif;font-size:22px;margin-bottom:6px}
-.info p{color:rgba(244,241,247,.72);font-size:14.5px;line-height:1.45}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chips span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(244,241,247,.85)}
-.arcade{display:flex;align-items:center;gap:16px;margin:0 0 24px;padding:16px 18px;border-radius:18px;text-decoration:none;color:inherit;background:linear-gradient(90deg,rgba(167,139,250,.18),rgba(94,224,138,.10));border:1px solid rgba(167,139,250,.45);transition:transform .18s,box-shadow .18s,border-color .18s}
-.arcade:hover,.arcade:focus-visible{transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,0,0,.45);border-color:#ffd34d;outline:none}
-.arcade .tiles{display:flex;gap:5px;flex:none}
-.arcade .tiles i{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font:normal 16px "Russo One",sans-serif;color:#12111c}
-.arcade .txt{flex:1;min-width:0}.arcade b{display:block;font-family:"Russo One",sans-serif;font-size:20px;font-weight:400}
-.arcade small{color:rgba(244,241,247,.72);font-size:14px}
-.arcade .go{flex:none;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;background:#ffd34d;color:#241a00}
-@media(max-width:480px){.arcade{flex-wrap:wrap;gap:12px}.arcade .txt{flex-basis:calc(100% - 140px)}.arcade .go{margin-left:auto}}
-.fb{margin:40px 0 0;padding:22px 20px 24px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
-.fb h2{font-family:"Russo One",sans-serif;font-size:24px;font-weight:400;margin-bottom:4px}.fb>p{color:rgba(244,241,247,.72);font-size:14.5px;margin-bottom:18px}
-.fb form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fb label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:rgba(244,241,247,.8)}.fb .full{grid-column:1/-1}
+html{scroll-behavior:smooth}
+body{background:#0d0b14;color:#f4f1f7;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 32px max(40px,env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand i{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:#ffd34d;color:#1a1300;font:normal 18px "Russo One",sans-serif}
+.brand h1{font:400 22px "Russo One",sans-serif;letter-spacing:.5px}
+.nav{display:flex;gap:26px;font-weight:600;font-size:15px}.nav a{text-decoration:none;color:#e8e2ef}.nav a:hover{color:#ffd34d}
+.getapp{margin:0!important}
+.hero{display:flex;flex-wrap:wrap;border-radius:24px;overflow:hidden;background:#1a1424;border:1px solid rgba(255,255,255,.08)}
+.hero .hx{flex:1 1 380px;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.badge{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:1.5px;color:#1a1300;background:#ff7a9a;padding:6px 10px;border-radius:6px}
+.hero h2{font:400 clamp(36px,5vw,56px)/1.02 "Russo One",sans-serif}
+.hero p{font-size:17px;line-height:1.5;color:#cfc8d8;max-width:460px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.play{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:#ffd34d;color:#1a1300;font-weight:800;font-size:16px;text-decoration:none}
+.play:hover{filter:brightness(1.06)}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);font-size:14px;color:#e8e2ef}
+.hero .himg{flex:1 1 460px;min-height:300px;background:#2a1830 url(featured-getaway.webp) center/cover no-repeat}
+.chips{display:flex;gap:10px;margin:30px 0 6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#f4f1f7;font:700 14px Inter,sans-serif;cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:3px}.chip span{opacity:.65;font-weight:600}
+.chip:hover{border-color:rgba(255,255,255,.4)}.chip.on{background:#f4f1f7;color:#0d0b14;border-color:#f4f1f7}
+section{margin-top:30px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sh h2{font:400 24px "Russo One",sans-serif}.sh span{font-size:14px;color:#b9b1c4}
+.strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.dcard{flex:none;width:160px;text-decoration:none;background:#1a1424;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:10px}
+.dcard img{display:block;width:100%;height:76px;object-fit:cover;border-radius:10px;background:#120e1a}
+.dcard b{display:block;font-size:14px;margin-top:9px}.dcard small{display:block;font-size:12px;font-weight:700;margin-top:3px;color:#5ee08a}
+.dcard small.done{color:#b9b1c4}
+.hubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hub{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;text-decoration:none;background:#1a1424;border:1px solid rgba(255,255,255,.1)}
+.hub:hover,.dcard:hover,.rec:hover{border-color:rgba(255,211,77,.55)}
+.hub .tiles{display:flex;gap:4px;flex:none}.hub .tiles i{width:28px;height:32px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font:normal 16px "Russo One",sans-serif;color:#0d0b14}
+.hub b{display:block;font-size:15px}.hub small{display:block;font-size:13px;color:#b9b1c4;margin-top:2px}
+.hub .go{margin-left:auto;flex:none;font-weight:800;font-size:13px;color:#ffd34d}
+.recs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rec{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:#1a1424;border:1px solid rgba(255,255,255,.08);text-decoration:none;min-height:44px}
+.rec img{flex:none;width:76px;height:48px;border-radius:10px;object-fit:cover;background:#120e1a}
+.rec b{display:block;font-size:14px}.rec small{display:block;font-size:12px;color:#b9b1c4}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.tile{display:block;text-decoration:none;background:#1a1424;border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;transition:transform .15s,border-color .15s}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);border-color:rgba(255,211,77,.55);outline:none}
+.tile .art{display:block;aspect-ratio:16/9;background:#120e1a;border-bottom:3px solid var(--c)}
+.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.tile .tx{display:block;padding:11px 14px 14px}
+.tile .ct{display:block;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--c);margin-bottom:4px}
+.tile b{display:block;font-size:16px}.tile small{display:block;font-size:13px;color:#b9b1c4;margin-top:4px;line-height:1.35}
+.tile[hidden],[hidden]{display:none!important}
+footer{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+footer span{font-size:14px;color:#b9b1c4}
+.ghost{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f4f1f7;font:700 14px Inter,sans-serif;cursor:pointer}
+.ghost:hover{border-color:#ffd34d}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal .box{position:relative;background:#1b1626;border:1px solid rgba(255,255,255,.14);border-radius:22px;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:22px 20px 24px}
+.modal .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.07);color:#f4f1f7;font-size:22px;cursor:pointer}
+.fb h2{font:400 22px "Russo One",sans-serif;margin-bottom:4px}.fb>p{color:rgba(244,241,247,.72);font-size:14.5px;margin-bottom:16px}
+.fb form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fb label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:rgba(244,241,247,.8)}.fb .full{grid-column:1/-1}
 .fb select,.fb input,.fb textarea{font:15px/1.4 Inter,system-ui,sans-serif;color:#f4f1f7;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;width:100%;min-height:46px}
-.fb textarea{min-height:120px;resize:vertical}.fb select:focus,.fb input:focus,.fb textarea:focus{outline:2px solid #ffd34d;outline-offset:1px;border-color:transparent}
-.fb select option{background:#1a1622}.stars{display:flex;gap:4px}.stars button{width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.07);color:rgba(244,241,247,.35);font-size:24px;cursor:pointer}.stars button.on{color:#ffd34d}
-.fb .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.fb .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.fb .send{border:0;border-radius:999px;padding:13px 26px;font-weight:800;font-size:15px;background:#ffd34d;color:#241a00;cursor:pointer;min-height:46px}.fb .send:disabled{opacity:.6;cursor:default}
-.fb .msg{font-size:14.5px;color:rgba(244,241,247,.8)}.fb .msg.err{color:#ff8a8a}.fb .done{padding:18px 0 4px;font-size:16px}
-@media(max-width:560px){.fb form{grid-template-columns:1fr}}
-footer{text-align:center;margin-top:40px;color:rgba(244,241,247,.55);font-size:13px}
+.fb textarea{min-height:120px;resize:vertical}
+.fb select:focus,.fb input:focus,.fb textarea:focus{outline:2px solid #ffd34d;outline-offset:1px;border-color:transparent}
+.fb select option{background:#1a1622}.fb .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fb .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fb .send{border:0;border-radius:999px;padding:13px 26px;font-weight:800;font-size:15px;background:#ffd34d;color:#241a00;cursor:pointer;min-height:46px}
+.fb .send:disabled{opacity:.6;cursor:default}.fb .msg{font-size:14.5px;color:rgba(244,241,247,.8)}.fb .msg.err{color:#ff8a8a}.fb .done{padding:18px 0 4px;font-size:16px}
+.stars{display:flex;gap:4px}.stars button{width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.07);color:rgba(244,241,247,.35);font-size:24px;cursor:pointer}.stars button.on{color:#ffd34d}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.recs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{display:none}}
+@media (max-width:640px){.wrap{padding-left:16px;padding-right:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hero .hx{padding:24px 22px}.hero .himg{min-height:200px}
+ .hubs,.recs{grid-template-columns:1fr}.tile b{font-size:15px}.fb form{grid-template-columns:1fr}.hub small{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}.tile:hover{transform:none}}
 .getapp{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:800 15px Inter,system-ui,sans-serif;color:#241a00;background:#ffd34d;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(255,211,77,.25)}
 .getapp:hover{filter:brightness(1.06)}.getapp[hidden]{display:none}
 .appsheet{position:fixed;inset:0;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
@@ -57,201 +102,152 @@ footer{text-align:center;margin-top:40px;color:rgba(244,241,247,.55);font-size:1
 .appsheet .shr{display:inline-block;vertical-align:-4px}
 .appsheet .close{margin-top:16px;width:100%;padding:12px;border-radius:12px;border:0;background:#ffd34d;color:#241a00;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BG27">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="tag">BG27</div>
-    <h1>BG27 Claude Develops</h1>
-    <p class="sub">Card and board games, daily word puzzles, arcade and strategy games, football management, a music player and a news app. All designed by Bobby G.</p>
-    <button class="getapp" id="getApp" type="button">&#128242; Get the app</button>
-  </header>
-  <a class="arcade" href="word-arcade/" aria-label="Open BG27 Word Arcade: all seven word games">
-    <span class="tiles" aria-hidden="true"><i style="background:#5ee08a">W</i><i style="background:#6aa8ff">O</i><i style="background:#f7c948">R</i><i style="background:#c08cff">D</i></span>
-    <span class="txt"><b>BG27 Word Arcade</b><small>All seven word games in one place</small></span>
-    <span class="go">OPEN ▶</span>
-  </a>
-  <a class="arcade" href="card-arcade/" aria-label="Open BG27 Card Arcade: Poker, Eights, Zero, Property Wars, Lucky Seven, Tosso and Last Chance" style="background:linear-gradient(90deg,rgba(255,93,108,.18),rgba(155,134,255,.12));border-color:rgba(255,93,108,.45)">
-    <span class="tiles" aria-hidden="true"><i style="background:#f6f2f4;color:#7A4CD9">♠</i><i style="background:#f6f2f4;color:#E0394A">♥</i><i style="background:#f6f2f4;color:#2F74E8">♦</i><i style="background:#f6f2f4;color:#25A05E">♣</i></span>
-    <span class="txt"><b>BG27 Card Arcade</b><small>Poker, Eights, Zero, Property Wars, Lucky Seven, Tosso and Last Chance</small></span>
-    <span class="go">OPEN ▶</span>
-  </a>
-  <main class="grid">
-    <a class="card" href="https://brijeshgor-cpu.github.io/bg27-club-xi/" aria-label="Play BG27 Club XI">
-      <div class="shot">
-        <img src="clubxi-card.webp" alt="BG27 Club XI: the main menu with the Club XI crest and New career, and a live League Two match paused at 62 minutes with commentary and the momentum chart" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Club XI</h2><p>Football management. Start in League Two and climb: pick the team, set tactics, make live substitutions and changes as matches play out touch by touch, then run transfers, finances and the board.</p>
-        <div class="chips"><span>Football Manager</span><span>Career Mode</span><span>Live Matches</span><span>Transfers &amp; Finances</span></div></div>
-    </a>
-    <a class="card" href="https://brijeshgor-cpu.github.io/bg27-getaway/" aria-label="Play BG27 Getaway Driver">
-      <div class="shot"><img src="getaway.webp" alt="BG27 Getaway Driver gameplay: red convertible racing down a coastal highway at sunset" loading="lazy"><span class="play">PLAY ▶</span></div>
-      <div class="info"><h2>BG27 Getaway Driver</h2><p>Retro arcade police chase. Dodge cops, traffic and roadblocks, pick a route at every fork and climb the league.</p>
-        <div class="chips"><span>Police Chase</span><span>Daily Challenge</span><span>Arcade</span><span>Leaderboard</span></div></div>
-    </a>
-    <a class="card" href="https://brijeshgor-cpu.github.io/bg27-gridlock/" aria-label="Play BG27 GridLock">
-      <div class="shot">
-        <img src="gridlock-card.webp" alt="BG27 GridLock: the home menu with Continue Level 12 and the Challenge and Classic modes, and a Challenge game on the Warp map with towers along the route and the Core Breaker boss" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 GridLock</h2><p>Maze-building tower defence. Place towers to stretch the enemy route, upgrade them and hold the core through 20 waves of drones, flyers and four bosses. 100 levels, 15 Challenge maps with a tower limit, and Classic mode.</p>
-        <div class="chips"><span>Tower Defence</span><span>100 Levels</span><span>15 Challenge Maps</span><span>Plays Offline</span></div></div>
-    </a>
-    <a class="card" href="https://brijeshgor-cpu.github.io/bg27poker/" aria-label="Play BG27 Poker">
-      <div class="shot">
-        <img src="poker-card.webp" alt="BG27 Poker: the menu with the BG27 Poker logo and two aces, and a Texas Hold'em table against three AI players on the flop" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Poker</h2><p>Texas Hold'em against 1–5 AI players with their own playing styles. Win the London, New York and Paris championships to fill your trophy cabinet.</p>
-        <div class="chips"><span>Texas Hold'em</span><span>Tournaments</span><span>Statistics</span><span>Trophy Cabinet</span></div></div>
-    </a>
-    <a class="card" href="https://brijeshgor-cpu.github.io/BG27-Eights/" aria-label="Play BG27 Eights">
-      <div class="shot">
-        <img src="eights-card.webp" alt="BG27 Eights: the game menu with six modes, and a Crazy Eights table against three AI players" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Eights</h2><p>Crazy Eights, your house rules. Wild 8s, stacking +2s, Queens and Aces against AI opponents, with six modes from a quick Duel to a six-player Marathon.</p>
-        <div class="chips"><span>Crazy Eights</span><span>Six Modes</span><span>Stats &amp; Levels</span><span>Plays Offline</span></div></div>
-    </a>
-    <a class="card" href="https://brijeshgor-cpu.github.io/bg27-zero/" aria-label="Play BG27 Zero">
-      <div class="shot">
-        <img src="zero-card.webp" alt="BG27 Zero: the menu with the Daily Challenge and colourful game mode tiles, and a table with three AI players around the pile and an Echo pair of sevens ready to play" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Zero</h2><p>Match the colour, the shape or the number and be first to empty your hand. Echo two cards in one turn, catch bots who forget Last card! and play nine modes, from Quick Play to Chaos and Survival.</p>
-        <div class="chips"><span>Colour &amp; Shape</span><span>Nine Modes</span><span>Daily Challenge</span><span>Plays Offline</span></div></div>
-    </a>
-    <a class="card" href="https://bg27-property-wars.fc27-fpl.workers.dev" aria-label="Play BG27 Property Wars">
-      <div class="shot">
-        <img src="propertywars-card.webp" alt="BG27 Property Wars: the start screen with a London skyline, and a game in progress with properties, cash and a hand of cards" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Property Wars</h2><p>A London property trading card game. Complete three developments and bank £20m in cash before your 1–3 AI rivals.</p>
-        <div class="chips"><span>Card Game</span><span>Daily Deal</span><span>Easy to Shark</span><span>Statistics</span></div></div>
-    </a>
-    <a class="card" href="https://brijeshgor-cpu.github.io/bg27-lucky-seven/" aria-label="Play BG27 Lucky Seven">
-      <div class="shot">
-        <img src="luckyseven-card.webp" alt="BG27 Lucky Seven: the menu with a fan of cards and a name box, and a round in progress against three AI players" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Lucky Seven</h2><p>A push-your-luck card game against three AI players. Draw or bank, avoid a duplicate number, collect seven different numbers for a bonus, and play penalty, Steal, Swap and Discard cards on your rivals.</p>
-        <div class="chips"><span>Push Your Luck</span><span>Action Cards</span><span>Light &amp; Dark</span><span>Plays Offline</span></div></div>
-    </a>
-    <a class="card" href="https://brijeshgor-cpu.github.io/bg27-tosso/" aria-label="Play BG27 Tosso">
-      <div class="shot">
-        <img src="tosso-card.webp" alt="BG27 Tosso: the main menu with the Tosso icon, and a game against Mira, Otto and Juno with hearts led and Juno on her last card" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Tosso</h2><p>A four-player shedding card game. Follow suit or break the trick so someone else picks up, and empty your hand first against three AI opponents who plan ahead. First to 30 points wins.</p>
-        <div class="chips"><span>Card Game</span><span>3 AI Opponents</span><span>Illustrated Guide</span><span>Plays Offline</span></div></div>
-    </a>
-    <a class="card" href="https://brijeshgor-cpu.github.io/bg27-last-chance/" aria-label="Play BG27 Last Chance: Lost in Space">
-      <div class="shot">
-        <img src="lastchance-card.webp" alt="BG27 Last Chance: the Lost in Space menu with four astronauts, and a game where an Alien Attack card has just been drawn while the player holds a pair of Space Cats and a Shield" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Last Chance</h2><p>Lost in space with one oxygen tank. Every draw could be a hidden Alien Attack, so hold on to your Shield. Outlast three AI astronauts.</p>
-        <div class="chips"><span>Survival Card Game</span><span>3 AI Rivals</span><span>Pairs &amp; Trios</span><span>Plays Offline</span></div></div>
-    </a>
-    <a class="card" href="https://brijeshgor-cpu.github.io/bg27-tile-go/" aria-label="Play BG27 Tile Go">
-      <div class="shot">
-        <img src="tilego-card.webp" alt="BG27 Tile Go: the main menu with four coloured tiles and a Continue button, and a game in progress with Green about to lay a tile on the ring" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Tile Go</h2><p>A four-colour connect-five tile game. Lay tiles side by side, block your three AI rivals and get five in a row to win the round. First to 30 points wins the match.</p>
-        <div class="chips"><span>Connect Five</span><span>3 AI Opponents</span><span>Illustrated Guide</span><span>Plays Offline</span></div></div>
-    </a>
-    <a class="card" href="https://brijeshgor-cpu.github.io/bg27-tile-shift/" aria-label="Play BG27 Tile Shift">
-      <div class="shot">
-        <img src="tileshift-card.webp" alt="BG27 Tile Shift: the menu with coloured number tiles and the rules, and a game in progress with runs and sets on the table and your rack of tiles" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Tile Shift</h2><p>A rummy tile game against Fox, Owl and Panda. Build runs and sets, open with 30 points, then split, join and borrow tiles already on the table. Empty your rack first over a four-round match.</p>
-        <div class="chips"><span>Tile Game</span><span>3 AI Opponents</span><span>Illustrated Guide</span><span>Plays Offline</span></div></div>
-    </a>
-    <a class="card" href="https://brijeshgor-cpu.github.io/bg27chess/" aria-label="Play BG27 Chess">
-      <div class="shot">
-        <img src="chess-card.webp" alt="BG27 Chess: the career menu with 100 opponents and daily boards, and a game against Baby Bobby on a blue and white board" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Chess</h2><p>Chess against 100 computer opponents, each with a face, a personality and a playing style. Climb ten tiers from Beginners' Park to Legends, with Stockfish at the top, plus a Daily Challenge and Daily Chaos board.</p>
-        <div class="chips"><span>Career Mode</span><span>Daily Challenge</span><span>Daily Chaos</span><span>Coach &amp; Hints</span></div></div>
-    </a>
-    <a class="card" href="https://brijeshgor-cpu.github.io/bg27-pool/" aria-label="Play BG27 Pool">
-      <div class="shot">
-        <img src="pool-card.webp" alt="BG27 Pool: the home menu with Quick match, Tournament, Daily challenge and Practice, and a red-cloth 8-ball table with the cue lined up on a shot" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Pool</h2><p>8-ball pool with real table physics: spin, throw and cushion bounces that behave like the real thing. Play the computer, win an 8-player knockout, beat the daily par or practise with undo.</p>
-        <div class="chips"><span>8-Ball</span><span>Tournament</span><span>Daily Challenge</span><span>Practice</span></div></div>
-    </a>
-    <a class="card" href="https://bg27-wordrush.pages.dev" aria-label="Play BG27 WordRush">
-      <div class="shot">
-        <img src="wordrush-card.webp" alt="BG27 WordRush in day and night mode: a five-letter guess grid with pink and cyan tiles, the timer, the Daily and Categories tabs and the on-screen keyboard" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 WordRush</h2><p>A daily word puzzle in British English. Six guesses, a weekly and all-time leaderboard, and a surprise category every day.</p>
-        <div class="chips"><span>Daily Word</span><span>Daily Category</span><span>Leaderboard</span></div></div>
-    </a>
-    <a class="card" href="https://bg27-wordhunt.pages.dev" aria-label="Play BG27 Wordhunt">
-      <div class="shot">
-        <img src="wordhunt.webp" alt="BG27 Wordhunt in day and night mode: an 8 by 8 letter grid with found words highlighted, a timer and the word list" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Wordhunt</h2><p>A daily word search against the clock. A surprise theme every day, 8 hidden words on an 8×8 grid running in every direction, and a global leaderboard.</p>
-        <div class="chips"><span>Daily Hunt</span><span>Surprise Theme</span><span>Day &amp; Night</span><span>Leaderboard</span></div></div>
-    </a>
-    <a class="card" href="https://bg27-wordstack.pages.dev" aria-label="Play BG27 Wordstack">
-      <div class="shot">
-        <img src="wordstack.webp" alt="BG27 Wordstack in day and night mode: solved groups in gold, pink, purple and cyan above a grid of word tiles, a timer and mistakes remaining" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Wordstack</h2><p>A daily word-link puzzle. Sort 16 words into four hidden groups of four, from straightforward to devious wordplay. 10 points a group, a bonus for all four, and the quickest time wins.</p>
-        <div class="chips"><span>Daily Stack</span><span>Four Groups</span><span>Day &amp; Night</span><span>Leaderboard</span></div></div>
-    </a>
-    <a class="card" href="https://bg27-wordbuild.pages.dev" aria-label="Play BG27 WordBuild">
-      <div class="shot">
-        <img src="wordbuild-card.webp" alt="BG27 WordBuild in day and night mode: seven letter hexagons around a gold compulsory letter, the word being built, points, words found and a countdown timer" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 WordBuild</h2><p>A daily word builder. Seven new letters every day and one gold letter every word must use. Three minutes to build as many words as you can: double points in the first 30 seconds, and a Mega Stack bonus for using all seven.</p>
-        <div class="chips"><span>Daily Build</span><span>Speed Points</span><span>Day &amp; Night</span><span>Leaderboard</span></div></div>
-    </a>
-    <a class="card" href="https://bg27-wordcategory.pages.dev" aria-label="Play BG27 WordCategory">
-      <div class="shot">
-        <img src="wordcategory-card.webp" alt="BG27 WordCategory in day and night mode: the category Football clubs, the letter H, answers found and a two-minute timer" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 WordCategory</h2><p>A daily category challenge. One category, one letter and two minutes: name as many answers as you can. A new category every day.</p>
-        <div class="chips"><span>Daily Category</span><span>Two Minutes</span><span>Day &amp; Night</span><span>Leaderboard</span></div></div>
-    </a>
-    <a class="card" href="https://bg27-wordflow.pages.dev" aria-label="Play BG27 WordFlow">
-      <div class="shot">
-        <img src="wordflow-card.webp" alt="BG27 WordFlow in day and night mode: a 6 by 8 letter grid with theme words joined in cyan, the pink spangram crossing the board, and the theme Down on the farm" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 WordFlow</h2><p>A daily theme puzzle. Join letters to find the hidden theme words and the spangram that names the theme. Every letter is used, there's a new theme every day, and hints reveal a first letter.</p>
-        <div class="chips"><span>Daily Theme</span><span>Spangram</span><span>Day &amp; Night</span><span>Leaderboard</span></div></div>
-    </a>
-    <a class="card" href="https://bg27-wordlink.pages.dev" aria-label="Play BG27 WordLink">
-      <div class="shot">
-        <img src="wordlink-card.webp" alt="BG27 WordLink in day and night mode: a 4 by 4 letter grid with the word RATES linked in green" loading="lazy">
-        <span class="play">PLAY ▶</span>
-      </div>
-      <div class="info"><h2>BG27 WordLink</h2><p>Sixteen letters. Three minutes. Drag across touching tiles to find every word you can, on a new grid every day.</p>
-        <div class="chips"><span>Daily Grid</span><span>3 Minutes</span><span>Day &amp; Night</span><span>Leaderboard</span></div></div>
-    </a>
-    <a class="card" href="https://bg27.inquisitivealto3.chatgpt.site" aria-label="Open BG27 Music Mix">
-      <div class="shot">
-        <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BG27 Music Mix TV-style player">
+<header class="top">
+  <a class="brand" href="./" aria-label="BG Studios home"><i aria-hidden="true">BG</i><h1>BG Studios</h1></a>
+  <nav class="nav" aria-label="Main"><a href="#games">Games</a><a href="#daily">Daily puzzles</a><a href="#games" data-jump="apps">Apps</a></nav>
+  <button class="getapp" id="getApp" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Get the app</button>
+</header>
+
+<section class="hero" aria-label="Featured game" style="margin-top:6px">
+  <div class="hx">
+    <span class="badge">FEATURED THIS WEEK</span>
+    <h2>Getaway Driver</h2>
+    <p>Retro arcade police chase. Dodge cops and roadblocks, pick a route at every fork and race the clock to the coast.</p>
+    <div class="btns">
+      <a class="play" href="https://brijeshgor-cpu.github.io/bg27-getaway/" data-id="getaway" data-name="BG27 Getaway Driver"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>Play now</a>
+      <span class="pill" id="twist">Daily challenge</span>
+    </div>
+  </div>
+  <div class="himg" role="img" aria-label="Getaway Driver: a red convertible racing down a coastal highway at sunset"></div>
+</section>
+
+<nav class="chips" id="games" aria-label="Filter by category">
+<button type="button" class="chip on" data-f="all" aria-pressed="true"><i style="background:#f4f1f7"></i>All games <span>23</span></button>
+<button type="button" class="chip" data-f="arcade" aria-pressed="false"><i style="background:#ff8a5c"></i>Arcade <span>3</span></button>
+<button type="button" class="chip" data-f="cards" aria-pressed="false"><i style="background:#6aa8ff"></i>Cards &amp; Board <span>10</span></button>
+<button type="button" class="chip" data-f="words" aria-pressed="false"><i style="background:#5ee08a"></i>Word Puzzles <span>7</span></button>
+<button type="button" class="chip" data-f="sport" aria-pressed="false"><i style="background:#c08cff"></i>Sport <span>1</span></button>
+<button type="button" class="chip" data-f="apps" aria-pressed="false"><i style="background:#ff7a9a"></i>Apps <span>2</span></button>
+</nav>
+
+<section id="daily" aria-labelledby="dailyH" data-show="all words">
+  <div class="sh"><h2 id="dailyH">Today's puzzles</h2><span id="dailyCount">New puzzles every day</span></div>
+  <div class="strip">
+<a class="dcard" href="https://bg27-wordrush.pages.dev" data-id="wordrush" data-name="BG27 WordRush"><img src="wordrush-card.webp" alt="" loading="lazy" width="640" height="360"><b>WordRush</b><small class="st" data-st="wordrush">New today</small></a>
+<a class="dcard" href="https://bg27-wordhunt.pages.dev" data-id="wordhunt" data-name="BG27 Wordhunt"><img src="wordhunt.webp" alt="" loading="lazy" width="640" height="360"><b>Wordhunt</b><small class="st" data-st="wordhunt">New today</small></a>
+<a class="dcard" href="https://bg27-wordstack.pages.dev" data-id="wordstack" data-name="BG27 Wordstack"><img src="wordstack.webp" alt="" loading="lazy" width="640" height="360"><b>Wordstack</b><small class="st" data-st="wordstack">New today</small></a>
+<a class="dcard" href="https://bg27-wordbuild.pages.dev" data-id="wordbuild" data-name="BG27 WordBuild"><img src="wordbuild-card.webp" alt="" loading="lazy" width="640" height="360"><b>WordBuild</b><small class="st" data-st="wordbuild">New today</small></a>
+<a class="dcard" href="https://bg27-wordcategory.pages.dev" data-id="wordcategory" data-name="BG27 WordCategory"><img src="wordcategory-card.webp" alt="" loading="lazy" width="640" height="360"><b>WordCategory</b><small class="st" data-st="wordcategory">New today</small></a>
+<a class="dcard" href="https://bg27-wordflow.pages.dev" data-id="wordflow" data-name="BG27 WordFlow"><img src="wordflow-card.webp" alt="" loading="lazy" width="640" height="360"><b>WordFlow</b><small class="st" data-st="wordflow">New today</small></a>
+<a class="dcard" href="https://bg27-wordlink.pages.dev" data-id="wordlink" data-name="BG27 WordLink"><img src="wordlink-card.webp" alt="" loading="lazy" width="640" height="360"><b>WordLink</b><small class="st" data-st="wordlink">New today</small></a>
+  </div>
+</section>
+
+<section aria-labelledby="hubsH" data-show="all">
+  <div class="sh"><h2 id="hubsH">Game hubs</h2></div>
+  <div class="hubs">
+    <a class="hub" href="word-arcade/" data-name="BG27 Word Arcade"><span class="tiles" aria-hidden="true"><i style="background:#5ee08a">W</i><i style="background:#6aa8ff">O</i><i style="background:#f7c948">R</i><i style="background:#c08cff">D</i></span><span><b>Word Arcade</b><small>All seven word games in one place</small></span><span class="go">OPEN ▶</span></a>
+    <a class="hub" href="card-arcade/" data-name="BG27 Card Arcade"><span class="tiles" aria-hidden="true"><i style="background:#f6f2f4;color:#7A4CD9">♠</i><i style="background:#f6f2f4;color:#E0394A">♥</i><i style="background:#f6f2f4;color:#2F74E8">♦</i><i style="background:#f6f2f4;color:#25A05E">♣</i></span><span><b>Card Arcade</b><small>Poker, Eights, Zero, Property Wars, Lucky Seven, Tosso and Last Chance</small></span><span class="go">OPEN ▶</span></a>
+  </div>
+</section>
+
+<section id="recent" aria-labelledby="recH" data-show="all" hidden>
+  <div class="sh"><h2 id="recH">Jump back in</h2></div>
+  <div class="recs" id="recList"></div>
+</section>
+
+<section aria-labelledby="allH">
+  <div class="sh"><h2 id="allH">All games &amp; apps</h2><span id="allCount">23 titles</span></div>
+  <div class="grid" id="grid">
+<a class="tile" href="https://brijeshgor-cpu.github.io/bg27-getaway/" data-id="getaway" data-cat="arcade" data-name="BG27 Getaway Driver" style="--c:#ff8a5c">
+  <span class="art"><img src="getaway.webp" alt="BG27 Getaway Driver gameplay: red convertible racing down a coastal highway at sunset" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Arcade</span><b>Getaway Driver</b><small>Police chase against the clock</small></span>
+</a>
+<a class="tile" href="https://brijeshgor-cpu.github.io/bg27-gridlock/" data-id="gridlock" data-cat="arcade" data-name="BG27 GridLock" style="--c:#ff8a5c">
+  <span class="art"><img src="gridlock-card.webp" alt="BG27 GridLock: the home menu with Continue Level 12 and the Challenge and Classic modes, and a Challenge game on the Warp map with towers along the route and the Core Breaker boss" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Arcade</span><b>GridLock</b><small>Maze-building tower defence</small></span>
+</a>
+<a class="tile" href="https://brijeshgor-cpu.github.io/bg27-pool/" data-id="pool" data-cat="arcade" data-name="BG27 Pool" style="--c:#ff8a5c">
+  <span class="art"><img src="pool-card.webp" alt="BG27 Pool: the home menu with Quick match, Tournament, Daily challenge and Practice, and a red-cloth 8-ball table with the cue lined up on a shot" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Arcade</span><b>Pool</b><small>8-ball with real table physics</small></span>
+</a>
+<a class="tile" href="https://brijeshgor-cpu.github.io/bg27-club-xi/" data-id="clubxi" data-cat="sport" data-name="BG27 Club XI" style="--c:#c08cff">
+  <span class="art"><img src="clubxi-card.webp" alt="BG27 Club XI: the main menu with the Club XI crest and New career, and a live League Two match paused at 62 minutes with commentary and the momentum chart" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Sport</span><b>Club XI</b><small>Football management from League Two</small></span>
+</a>
+<a class="tile" href="https://brijeshgor-cpu.github.io/bg27poker/" data-id="poker" data-cat="cards" data-name="BG27 Poker" style="--c:#6aa8ff">
+  <span class="art"><img src="poker-card.webp" alt="BG27 Poker: the menu with the BG27 Poker logo and two aces, and a Texas Hold&#x27;em table against three AI players on the flop" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Cards &amp; Board</span><b>Poker</b><small>Texas Hold&#x27;em tournaments</small></span>
+</a>
+<a class="tile" href="https://brijeshgor-cpu.github.io/bg27chess/" data-id="chess" data-cat="cards" data-name="BG27 Chess" style="--c:#6aa8ff">
+  <span class="art"><img src="chess-card.webp" alt="BG27 Chess: the career menu with 100 opponents and daily boards, and a game against Baby Bobby on a blue and white board" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Cards &amp; Board</span><b>Chess</b><small>100 opponents with personalities</small></span>
+</a>
+<a class="tile" href="https://brijeshgor-cpu.github.io/BG27-Eights/" data-id="eights" data-cat="cards" data-name="BG27 Eights" style="--c:#6aa8ff">
+  <span class="art"><img src="eights-card.webp" alt="BG27 Eights: the game menu with six modes, and a Crazy Eights table against three AI players" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Cards &amp; Board</span><b>Eights</b><small>Crazy Eights, your house rules</small></span>
+</a>
+<a class="tile" href="https://brijeshgor-cpu.github.io/bg27-zero/" data-id="zero" data-cat="cards" data-name="BG27 Zero" style="--c:#6aa8ff">
+  <span class="art"><img src="zero-card.webp" alt="BG27 Zero: the menu with the Daily Challenge and colourful game mode tiles, and a table with three AI players around the pile and an Echo pair of sevens ready to play" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Cards &amp; Board</span><b>Zero</b><small>Match the colour, shape or number</small></span>
+</a>
+<a class="tile" href="https://bg27-property-wars.fc27-fpl.workers.dev" data-id="propertywars" data-cat="cards" data-name="BG27 Property Wars" style="--c:#6aa8ff">
+  <span class="art"><img src="propertywars-card.webp" alt="BG27 Property Wars: the start screen with a London skyline, and a game in progress with properties, cash and a hand of cards" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Cards &amp; Board</span><b>Property Wars</b><small>London property trading cards</small></span>
+</a>
+<a class="tile" href="https://brijeshgor-cpu.github.io/bg27-lucky-seven/" data-id="luckyseven" data-cat="cards" data-name="BG27 Lucky Seven" style="--c:#6aa8ff">
+  <span class="art"><img src="luckyseven-card.webp" alt="BG27 Lucky Seven: the menu with a fan of cards and a name box, and a round in progress against three AI players" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Cards &amp; Board</span><b>Lucky Seven</b><small>Push your luck, avoid a duplicate</small></span>
+</a>
+<a class="tile" href="https://brijeshgor-cpu.github.io/bg27-tosso/" data-id="tosso" data-cat="cards" data-name="BG27 Tosso" style="--c:#6aa8ff">
+  <span class="art"><img src="tosso-card.webp" alt="BG27 Tosso: the main menu with the Tosso icon, and a game against Mira, Otto and Juno with hearts led and Juno on her last card" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Cards &amp; Board</span><b>Tosso</b><small>Four-player shedding card game</small></span>
+</a>
+<a class="tile" href="https://brijeshgor-cpu.github.io/bg27-last-chance/" data-id="lastchance" data-cat="cards" data-name="BG27 Last Chance" style="--c:#6aa8ff">
+  <span class="art"><img src="lastchance-card.webp" alt="BG27 Last Chance: the Lost in Space menu with four astronauts, and a game where an Alien Attack card has just been drawn while the player holds a pair of Space Cats and a Shield" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Cards &amp; Board</span><b>Last Chance</b><small>Survive the alien attack</small></span>
+</a>
+<a class="tile" href="https://brijeshgor-cpu.github.io/bg27-tile-go/" data-id="tilego" data-cat="cards" data-name="BG27 Tile Go" style="--c:#6aa8ff">
+  <span class="art"><img src="tilego-card.webp" alt="BG27 Tile Go: the main menu with four coloured tiles and a Continue button, and a game in progress with Green about to lay a tile on the ring" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Cards &amp; Board</span><b>Tile Go</b><small>Connect-five tile game</small></span>
+</a>
+<a class="tile" href="https://brijeshgor-cpu.github.io/bg27-tile-shift/" data-id="tileshift" data-cat="cards" data-name="BG27 Tile Shift" style="--c:#6aa8ff">
+  <span class="art"><img src="tileshift-card.webp" alt="BG27 Tile Shift: the menu with coloured number tiles and the rules, and a game in progress with runs and sets on the table and your rack of tiles" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Cards &amp; Board</span><b>Tile Shift</b><small>Rummy tiles vs Fox, Owl and Panda</small></span>
+</a>
+<a class="tile" href="https://bg27-wordrush.pages.dev" data-id="wordrush" data-cat="words" data-name="BG27 WordRush" style="--c:#5ee08a">
+  <span class="art"><img src="wordrush-card.webp" alt="BG27 WordRush in day and night mode: a five-letter guess grid with pink and cyan tiles, the timer, the Daily and Categories tabs and the on-screen keyboard" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Word Puzzles</span><b>WordRush</b><small>Six guesses, one word</small></span>
+</a>
+<a class="tile" href="https://bg27-wordhunt.pages.dev" data-id="wordhunt" data-cat="words" data-name="BG27 Wordhunt" style="--c:#5ee08a">
+  <span class="art"><img src="wordhunt.webp" alt="BG27 Wordhunt in day and night mode: an 8 by 8 letter grid with found words highlighted, a timer and the word list" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Word Puzzles</span><b>Wordhunt</b><small>Daily themed word search</small></span>
+</a>
+<a class="tile" href="https://bg27-wordstack.pages.dev" data-id="wordstack" data-cat="words" data-name="BG27 Wordstack" style="--c:#5ee08a">
+  <span class="art"><img src="wordstack.webp" alt="BG27 Wordstack in day and night mode: solved groups in gold, pink, purple and cyan above a grid of word tiles, a timer and mistakes remaining" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Word Puzzles</span><b>Wordstack</b><small>Sort 16 words into four groups</small></span>
+</a>
+<a class="tile" href="https://bg27-wordbuild.pages.dev" data-id="wordbuild" data-cat="words" data-name="BG27 WordBuild" style="--c:#5ee08a">
+  <span class="art"><img src="wordbuild-card.webp" alt="BG27 WordBuild in day and night mode: seven letter hexagons around a gold compulsory letter, the word being built, points, words found and a countdown timer" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Word Puzzles</span><b>WordBuild</b><small>Seven letters, one gold letter</small></span>
+</a>
+<a class="tile" href="https://bg27-wordcategory.pages.dev" data-id="wordcategory" data-cat="words" data-name="BG27 WordCategory" style="--c:#5ee08a">
+  <span class="art"><img src="wordcategory-card.webp" alt="BG27 WordCategory in day and night mode: the category Football clubs, the letter H, answers found and a two-minute timer" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Word Puzzles</span><b>WordCategory</b><small>One letter, two minutes</small></span>
+</a>
+<a class="tile" href="https://bg27-wordflow.pages.dev" data-id="wordflow" data-cat="words" data-name="BG27 WordFlow" style="--c:#5ee08a">
+  <span class="art"><img src="wordflow-card.webp" alt="BG27 WordFlow in day and night mode: a 6 by 8 letter grid with theme words joined in cyan, the pink spangram crossing the board, and the theme Down on the farm" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Word Puzzles</span><b>WordFlow</b><small>Find the theme and the spangram</small></span>
+</a>
+<a class="tile" href="https://bg27-wordlink.pages.dev" data-id="wordlink" data-cat="words" data-name="BG27 WordLink" style="--c:#5ee08a">
+  <span class="art"><img src="wordlink-card.webp" alt="BG27 WordLink in day and night mode: a 4 by 4 letter grid with the word RATES linked in green" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Word Puzzles</span><b>WordLink</b><small>16 letters, 3 minutes</small></span>
+</a>
+<a class="tile" href="https://bg27.inquisitivealto3.chatgpt.site" data-id="musicmix" data-cat="apps" data-name="BG27 Music Mix" style="--c:#ff7a9a">
+  <span class="art"><svg preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BG27 Music Mix TV-style player">
           <defs>
             <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1230"/><stop offset="1" stop-color="#140a18"/></linearGradient>
             <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".55" stop-color="#c2366e"/><stop offset="1" stop-color="#3b1450"/></linearGradient>
@@ -287,25 +283,27 @@ footer{text-align:center;margin-top:40px;color:rgba(244,241,247,.55);font-size:1
             <rect x="642" y="494" width="84" height="34" rx="17" fill="rgba(255,255,255,.1)"/><text x="684" y="517" text-anchor="middle">Delhi</text>
             <rect x="738" y="494" width="126" height="34" rx="17" fill="rgba(255,255,255,.1)"/><text x="801" y="517" text-anchor="middle">Chennai</text>
           </g>
-        </svg>
-        <span class="play">LISTEN ▶</span>
-      </div>
-      <div class="info"><h2>BG27 Music Mix</h2><p>A retro TV-style music player. Flick through channels of city-themed mixes, or add your own songs and YouTube playlists.</p>
-        <div class="chips"><span>Channels</span><span>City Mixes</span><span>YouTube Links</span><span>Slideshow</span></div></div>
-    </a>
-    <a class="card" href="https://pulsenewstoday.uk" aria-label="Open Pulse News">
-      <div class="shot">
-        <img src="pulse-card.webp" alt="Pulse News: the evening Briefing in light mode with the day's top stories and how many outlets carry each, and the Latest feed in dark mode with topic rings and minute-by-minute news" loading="lazy">
-        <span class="play">OPEN ▶</span>
-      </div>
-      <div class="info"><h2>Pulse News</h2><p>The day at a glance. A Briefing of the top 5 stories each morning, afternoon and evening, ranked by how many outlets carry them, plus minute-by-minute news across the topics and clubs you choose.</p>
-        <div class="chips"><span>Daily Briefing</span><span>Latest News</span><span>Your Topics</span><span>Add to Home Screen</span></div></div>
-    </a>
-  </main>
-  <section class="fb" id="feedback" aria-labelledby="fbh">
-    <h2 id="fbh">Send feedback</h2>
-    <p>Found a bug, got an idea or just enjoying a game? Let me know.</p>
-    <form id="fbf" novalidate>
+        </svg></span>
+  <span class="tx"><span class="ct">Apps</span><b>Music Mix</b><small>Retro TV-style music channels</small></span>
+</a>
+<a class="tile" href="https://pulsenewstoday.uk" data-id="pulse" data-cat="apps" data-name="Pulse News" style="--c:#ff7a9a">
+  <span class="art"><img src="pulse-card.webp" alt="Pulse News: the evening Briefing in light mode with the day&#x27;s top stories and how many outlets carry each, and the Latest feed in dark mode with topic rings and minute-by-minute news" loading="lazy" width="640" height="360"></span>
+  <span class="tx"><span class="ct">Apps</span><b>Pulse News</b><small>The day&#x27;s news at a glance</small></span>
+</a>
+  </div>
+</section>
+
+<footer>
+  <span>BG Studios · Designed by Bobby G</span>
+  <button class="ghost" type="button" id="fbOpen">Send feedback</button>
+</footer>
+</div>
+
+<div class="modal" id="fbModal" hidden role="dialog" aria-modal="true" aria-labelledby="fbh"><div class="box fb">
+  <button class="x" type="button" aria-label="Close">×</button>
+  <h2 id="fbh">Send feedback</h2>
+  <p>Found a bug, got an idea or just enjoying a game? Let me know.</p>
+  <form id="fbf" novalidate>
       <label>App<select name="app" id="fbapp"><option>General</option></select></label>
       <label>Rating (optional)<span class="stars" id="fbstars" role="radiogroup" aria-label="Rating out of 5"></span></label>
       <label class="full">Your feedback<textarea name="msg" required maxlength="2000" placeholder="What did you like, what went wrong, what would you add?"></textarea></label>
@@ -314,14 +312,12 @@ footer{text-align:center;margin-top:40px;color:rgba(244,241,247,.55);font-size:1
       <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <div class="row full"><button class="send" type="submit">Send feedback</button><span class="msg" id="fbmsg" role="status"></span></div>
     </form>
-  </section>
-  <footer>Designed by Bobby G · BG27</footer>
-</div>
+</div></div>
 <script>
 (() => {
   const API = "https://bg27-feedback.fc27-fpl.workers.dev/api/feedback";
   const f = document.getElementById("fbf"), sel = document.getElementById("fbapp"), st = document.getElementById("fbstars"), out = document.getElementById("fbmsg");
-  const apps = [...document.querySelectorAll(".info h2, .arcade b")].map((h) => h.textContent.trim());
+  const apps = [...document.querySelectorAll("[data-name]")].map((h) => h.dataset.name);
   for (const a of [...new Set(apps)].sort()) sel.add(new Option(a));
   let rating = 0;
   for (let i = 1; i <= 5; i++) { const b = document.createElement("button"); b.type = "button"; b.textContent = "★"; b.setAttribute("role", "radio"); b.setAttribute("aria-label", i + " star" + (i > 1 ? "s" : ""));
@@ -338,8 +334,52 @@ footer{text-align:center;margin-top:40px;color:rgba(244,241,247,.55);font-size:1
   });
 })();
 </script>
+<script>
+(() => {
+  const GAMES = {"getaway": {"n": "Getaway Driver", "u": "https://brijeshgor-cpu.github.io/bg27-getaway/", "img": "getaway.webp", "c": "Arcade", "col": "#ff8a5c"}, "gridlock": {"n": "GridLock", "u": "https://brijeshgor-cpu.github.io/bg27-gridlock/", "img": "gridlock-card.webp", "c": "Arcade", "col": "#ff8a5c"}, "pool": {"n": "Pool", "u": "https://brijeshgor-cpu.github.io/bg27-pool/", "img": "pool-card.webp", "c": "Arcade", "col": "#ff8a5c"}, "clubxi": {"n": "Club XI", "u": "https://brijeshgor-cpu.github.io/bg27-club-xi/", "img": "clubxi-card.webp", "c": "Sport", "col": "#c08cff"}, "poker": {"n": "Poker", "u": "https://brijeshgor-cpu.github.io/bg27poker/", "img": "poker-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "chess": {"n": "Chess", "u": "https://brijeshgor-cpu.github.io/bg27chess/", "img": "chess-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "eights": {"n": "Eights", "u": "https://brijeshgor-cpu.github.io/BG27-Eights/", "img": "eights-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "zero": {"n": "Zero", "u": "https://brijeshgor-cpu.github.io/bg27-zero/", "img": "zero-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "propertywars": {"n": "Property Wars", "u": "https://bg27-property-wars.fc27-fpl.workers.dev", "img": "propertywars-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "luckyseven": {"n": "Lucky Seven", "u": "https://brijeshgor-cpu.github.io/bg27-lucky-seven/", "img": "luckyseven-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "tosso": {"n": "Tosso", "u": "https://brijeshgor-cpu.github.io/bg27-tosso/", "img": "tosso-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "lastchance": {"n": "Last Chance", "u": "https://brijeshgor-cpu.github.io/bg27-last-chance/", "img": "lastchance-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "tilego": {"n": "Tile Go", "u": "https://brijeshgor-cpu.github.io/bg27-tile-go/", "img": "tilego-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "tileshift": {"n": "Tile Shift", "u": "https://brijeshgor-cpu.github.io/bg27-tile-shift/", "img": "tileshift-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "wordrush": {"n": "WordRush", "u": "https://bg27-wordrush.pages.dev", "img": "wordrush-card.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "wordhunt": {"n": "Wordhunt", "u": "https://bg27-wordhunt.pages.dev", "img": "wordhunt.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "wordstack": {"n": "Wordstack", "u": "https://bg27-wordstack.pages.dev", "img": "wordstack.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "wordbuild": {"n": "WordBuild", "u": "https://bg27-wordbuild.pages.dev", "img": "wordbuild-card.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "wordcategory": {"n": "WordCategory", "u": "https://bg27-wordcategory.pages.dev", "img": "wordcategory-card.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "wordflow": {"n": "WordFlow", "u": "https://bg27-wordflow.pages.dev", "img": "wordflow-card.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "wordlink": {"n": "WordLink", "u": "https://bg27-wordlink.pages.dev", "img": "wordlink-card.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "musicmix": {"n": "Music Mix", "u": "https://bg27.inquisitivealto3.chatgpt.site", "img": "icons/icon-192.png", "c": "Apps", "col": "#ff7a9a"}, "pulse": {"n": "Pulse News", "u": "https://pulsenewstoday.uk", "img": "pulse-card.webp", "c": "Apps", "col": "#ff7a9a"}};
+  const TW = ['Rush Hour','Hot Pursuit','Storm','Glass Car','SWAT Day','Interceptors','Midnight Run'];
+  const tw = document.getElementById('twist'); if (tw) tw.textContent = "Today's challenge: " + TW[Math.floor(Date.now() / 86400000) % TW.length];
+  const day = new Date().toISOString().slice(0, 10);
+  const ls = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  // remember what was opened, for Jump back in and Today's puzzles
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-id]'); if (!a) return; const id = a.dataset.id;
+    const r = ls.get('bgs_recent', []).filter((x) => x !== id); r.unshift(id); ls.set('bgs_recent', r.slice(0, 4));
+    const d = ls.get('bgs_daily', {}); if (d.day !== day) { d.day = day; d.ids = []; } if (!d.ids.includes(id)) d.ids.push(id); ls.set('bgs_daily', d);
+  });
+  const d = ls.get('bgs_daily', {}), opened = d.day === day ? d.ids : [];
+  let n = 0; document.querySelectorAll('[data-st]').forEach((el) => { if (opened.includes(el.dataset.st)) { el.textContent = 'Played today ✓'; el.classList.add('done'); n++; } });
+  const dc = document.getElementById('dailyCount'); if (dc) dc.textContent = n ? n + ' of 7 played today' : 'New puzzles every day';
+  const rec = ls.get('bgs_recent', []).filter((id) => GAMES[id]);
+  if (rec.length) {
+    const list = document.getElementById('recList');
+    for (const id of rec) { const g = GAMES[id], a = document.createElement('a'); a.className = 'rec'; a.href = g.u; a.dataset.id = id;
+      const im = document.createElement('img'); im.src = g.img; im.alt = ''; const s = document.createElement('span'); const b = document.createElement('b'); b.textContent = g.n; const sm = document.createElement('small'); sm.textContent = g.c;
+      s.append(b, sm); a.append(im, s); list.append(a); }
+    document.getElementById('recent').hidden = false;
+  }
+  // category filter
+  const chips = [...document.querySelectorAll('.chip')], tiles = [...document.querySelectorAll('.tile')], secs = [...document.querySelectorAll('[data-show]')];
+  const allH = document.getElementById('allH'), allC = document.getElementById('allCount'), hasRecent = rec.length > 0;
+  function filter(f) {
+    let c = 0; tiles.forEach((t) => { const on = f === 'all' || t.dataset.cat === f; t.hidden = !on; if (on) c++; });
+    chips.forEach((ch) => { const on = ch.dataset.f === f; ch.classList.toggle('on', on); ch.setAttribute('aria-pressed', on); });
+    secs.forEach((s) => { const ok = s.dataset.show.split(' ').includes(f); s.hidden = !ok || (s.id === 'recent' && !hasRecent); });
+    allH.textContent = f === 'all' ? 'All games & apps' : chips.find((ch) => ch.dataset.f === f).childNodes[1].textContent.trim();
+    allC.textContent = c + (c === 1 ? ' title' : ' titles');
+  }
+  chips.forEach((ch) => ch.addEventListener('click', () => filter(ch.dataset.f)));
+  document.querySelectorAll('[data-jump]').forEach((a) => a.addEventListener('click', () => filter(a.dataset.jump)));
+  // feedback pop-up
+  const m = document.getElementById('fbModal'), op = document.getElementById('fbOpen'); let back = null;
+  const close = () => { m.hidden = true; if (back) back.focus(); };
+  op.addEventListener('click', () => { back = op; m.hidden = false; const t = m.querySelector('textarea'); if (t) t.focus(); });
+  m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('.x')) close(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) close(); });
+})();
+</script>
 <div class="appsheet" id="appSheet" hidden role="dialog" aria-modal="true" aria-labelledby="appSheetT"><div class="box">
-  <div class="hd"><img src="icons/icon-192.png" alt=""><div><h3 id="appSheetT">Install BG27</h3><small>Free &middot; opens full screen like an app</small></div></div>
+  <div class="hd"><img src="icons/icon-192.png" alt=""><div><h3 id="appSheetT">Install BG Studios</h3><small>Free &middot; opens full screen like an app</small></div></div>
   <ol id="appSteps"></ol>
   <button class="close" type="button">Got it</button>
 </div></div>
@@ -350,7 +390,7 @@ const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platfo
 const SHARE='<svg class="shr" width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="#ffd34d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V2M5 6l4-4 4 4"/><path d="M5 9H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg>';
 st.innerHTML=ios?'<li>Tap the <b>Share</b> button '+SHARE+' in Safari</li><li>Scroll down and tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b>. BG27 appears on your Home Screen</li>'
  :android?'<li>Tap the <b>&#8942;</b> menu in Chrome</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>)</li><li>Tap <b>Install</b></li>'
- :'<li>In Chrome or Edge, click the <b>install icon</b> at the right of the address bar</li><li>Or open the browser menu and choose <b>Install BG27</b></li><li>On a Mac in Safari: <b>File &rarr; Add to Dock</b></li>';
+ :'<li>In Chrome or Edge, click the <b>install icon</b> at the right of the address bar</li><li>Or open the browser menu and choose <b>Install BG Studios</b></li><li>On a Mac in Safari: <b>File &rarr; Add to Dock</b></li>';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.hidden=false});
 addEventListener('appinstalled',()=>{b.hidden=true;dp=null;sh.hidden=true});
 b.addEventListener('click',async()=>{if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;return}sh.hidden=false});
