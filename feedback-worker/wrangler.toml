@@ -1,0 +1,8 @@
+name = "bg27-feedback"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "FB"
+id = "b28dd2aa171b4d629af05ddb58f8b83c"
