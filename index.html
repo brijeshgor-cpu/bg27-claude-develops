@@ -114,14 +114,14 @@ footer span{font-size:14px;color:#b9b1c4}
 <section class="hero" aria-label="Featured game" style="margin-top:6px">
   <div class="hx">
     <span class="badge">FEATURED THIS WEEK</span>
-    <h2>Getaway Driver</h2>
-    <p>Retro arcade police chase. Dodge cops and roadblocks, pick a route at every fork and race the clock to the coast.</p>
+    <h2 id="heroName">Getaway Driver</h2>
+    <p id="heroDesc">Retro arcade police chase. Dodge cops and roadblocks, pick a route at every fork and race the clock to the coast.</p>
     <div class="btns">
-      <a class="play" href="https://brijeshgor-cpu.github.io/bg27-getaway/" data-id="getaway" data-name="BG27 Getaway Driver"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>Play now</a>
+      <a class="play" id="heroPlay" href="https://brijeshgor-cpu.github.io/bg27-getaway/" data-id="getaway" data-name="BG27 Getaway Driver"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>Play now</a>
       <span class="pill" id="twist">Daily challenge</span>
     </div>
   </div>
-  <div class="himg" role="img" aria-label="Getaway Driver: a red convertible racing down a coastal highway at sunset"></div>
+  <div class="himg" id="heroImg" role="img" aria-label="Getaway Driver: a red convertible racing down a coastal highway at sunset"></div>
 </section>
 
 <nav class="chips" id="games" aria-label="Filter by category">
@@ -334,9 +334,66 @@ footer span{font-size:14px;color:#b9b1c4}
   });
 })();
 </script>
+<template id="mmArt"><svg preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BG27 Music Mix TV-style player">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1230"/><stop offset="1" stop-color="#140a18"/></linearGradient>
+            <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".55" stop-color="#c2366e"/><stop offset="1" stop-color="#3b1450"/></linearGradient>
+            <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="rgba(0,0,0,.18)"/></pattern>
+          </defs>
+          <rect width="960" height="540" fill="url(#bg)"/>
+          <rect x="150" y="48" width="660" height="400" rx="34" fill="#1c1020" stroke="#4a2a52" stroke-width="6"/>
+          <rect x="186" y="80" width="500" height="336" rx="22" fill="url(#scr)"/>
+          <circle cx="436" cy="300" r="70" fill="#ffd27a" opacity=".9"/>
+          <g fill="#2a0f2e"><rect x="186" y="300" width="500" height="10" opacity=".55"/><rect x="186" y="322" width="500" height="14" opacity=".6"/><rect x="186" y="350" width="500" height="66"/></g>
+          <g fill="#2a0f2e"><rect x="230" y="250" width="26" height="100"/><rect x="262" y="226" width="34" height="124"/><rect x="560" y="236" width="30" height="114"/><rect x="596" y="210" width="40" height="140"/><path d="M300 350 L300 262 L330 240 L360 262 L360 350Z"/></g>
+          <rect x="186" y="80" width="500" height="336" rx="22" fill="url(#scan)"/>
+          <rect x="206" y="98" width="196" height="38" rx="8" fill="rgba(0,0,0,.45)"/>
+          <text x="222" y="124" font-family="Russo One,Inter,sans-serif" font-size="20" fill="#7dffb0">CH 01 · Bobby's Mix</text>
+          <g transform="translate(212 372)">
+            <rect width="226" height="30" rx="15" fill="rgba(0,0,0,.45)"/>
+            <path d="M18 9 L18 21 L28 15Z" fill="#fff"/><rect x="40" y="9" width="4" height="12" fill="#fff"/><rect x="48" y="9" width="4" height="12" fill="#fff"/>
+            <rect x="66" y="13" width="146" height="4" rx="2" fill="rgba(255,255,255,.3)"/><rect x="66" y="13" width="88" height="4" rx="2" fill="#ffd34d"/>
+          </g>
+          <g transform="translate(712 96)">
+            <circle cx="40" cy="40" r="30" fill="#2b1a30" stroke="#6a4a72" stroke-width="4"/><line x1="40" y1="40" x2="58" y2="24" stroke="#ffd34d" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="40" cy="120" r="22" fill="#2b1a30" stroke="#6a4a72" stroke-width="4"/>
+            <g fill="#ffd34d"><path d="M40 108 L50 124 L30 124Z"/></g>
+            <circle cx="40" cy="180" r="22" fill="#2b1a30" stroke="#6a4a72" stroke-width="4"/>
+            <g fill="#ffd34d"><path d="M40 192 L50 176 L30 176Z"/></g>
+            <g fill="#4a2a52"><rect x="14" y="230" width="52" height="5" rx="2"/><rect x="14" y="242" width="52" height="5" rx="2"/><rect x="14" y="254" width="52" height="5" rx="2"/><rect x="14" y="266" width="52" height="5" rx="2"/></g>
+          </g>
+          <rect x="250" y="448" width="40" height="40" fill="#1c1020"/><rect x="670" y="448" width="40" height="40" fill="#1c1020"/>
+          <g font-family="Inter,sans-serif" font-weight="600" font-size="17" fill="#f4f1f7">
+            <rect x="96" y="494" width="182" height="34" rx="17" fill="rgba(255,255,255,.1)"/><text x="187" y="517" text-anchor="middle">Mumbai Monsoon</text>
+            <rect x="290" y="494" width="84" height="34" rx="17" fill="rgba(255,255,255,.1)"/><text x="332" y="517" text-anchor="middle">Kutch</text>
+            <rect x="386" y="494" width="244" height="34" rx="17" fill="rgba(255,255,255,.1)"/><text x="508" y="517" text-anchor="middle">Bangalore 90s Cinema</text>
+            <rect x="642" y="494" width="84" height="34" rx="17" fill="rgba(255,255,255,.1)"/><text x="684" y="517" text-anchor="middle">Delhi</text>
+            <rect x="738" y="494" width="126" height="34" rx="17" fill="rgba(255,255,255,.1)"/><text x="801" y="517" text-anchor="middle">Chennai</text>
+          </g>
+        </svg></template>
 <script>
 (() => {
   const GAMES = {"getaway": {"n": "Getaway Driver", "u": "https://brijeshgor-cpu.github.io/bg27-getaway/", "img": "getaway.webp", "c": "Arcade", "col": "#ff8a5c"}, "gridlock": {"n": "GridLock", "u": "https://brijeshgor-cpu.github.io/bg27-gridlock/", "img": "gridlock-card.webp", "c": "Arcade", "col": "#ff8a5c"}, "pool": {"n": "Pool", "u": "https://brijeshgor-cpu.github.io/bg27-pool/", "img": "pool-card.webp", "c": "Arcade", "col": "#ff8a5c"}, "clubxi": {"n": "Club XI", "u": "https://brijeshgor-cpu.github.io/bg27-club-xi/", "img": "clubxi-card.webp", "c": "Sport", "col": "#c08cff"}, "poker": {"n": "Poker", "u": "https://brijeshgor-cpu.github.io/bg27poker/", "img": "poker-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "chess": {"n": "Chess", "u": "https://brijeshgor-cpu.github.io/bg27chess/", "img": "chess-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "eights": {"n": "Eights", "u": "https://brijeshgor-cpu.github.io/BG27-Eights/", "img": "eights-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "zero": {"n": "Zero", "u": "https://brijeshgor-cpu.github.io/bg27-zero/", "img": "zero-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "propertywars": {"n": "Property Wars", "u": "https://bg27-property-wars.fc27-fpl.workers.dev", "img": "propertywars-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "luckyseven": {"n": "Lucky Seven", "u": "https://brijeshgor-cpu.github.io/bg27-lucky-seven/", "img": "luckyseven-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "tosso": {"n": "Tosso", "u": "https://brijeshgor-cpu.github.io/bg27-tosso/", "img": "tosso-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "lastchance": {"n": "Last Chance", "u": "https://brijeshgor-cpu.github.io/bg27-last-chance/", "img": "lastchance-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "tilego": {"n": "Tile Go", "u": "https://brijeshgor-cpu.github.io/bg27-tile-go/", "img": "tilego-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "tileshift": {"n": "Tile Shift", "u": "https://brijeshgor-cpu.github.io/bg27-tile-shift/", "img": "tileshift-card.webp", "c": "Cards & Board", "col": "#6aa8ff"}, "wordrush": {"n": "WordRush", "u": "https://bg27-wordrush.pages.dev", "img": "wordrush-card.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "wordhunt": {"n": "Wordhunt", "u": "https://bg27-wordhunt.pages.dev", "img": "wordhunt.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "wordstack": {"n": "Wordstack", "u": "https://bg27-wordstack.pages.dev", "img": "wordstack.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "wordbuild": {"n": "WordBuild", "u": "https://bg27-wordbuild.pages.dev", "img": "wordbuild-card.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "wordcategory": {"n": "WordCategory", "u": "https://bg27-wordcategory.pages.dev", "img": "wordcategory-card.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "wordflow": {"n": "WordFlow", "u": "https://bg27-wordflow.pages.dev", "img": "wordflow-card.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "wordlink": {"n": "WordLink", "u": "https://bg27-wordlink.pages.dev", "img": "wordlink-card.webp", "c": "Word Puzzles", "col": "#5ee08a"}, "musicmix": {"n": "Music Mix", "u": "https://bg27.inquisitivealto3.chatgpt.site", "img": "icons/icon-192.png", "c": "Apps", "col": "#ff7a9a"}, "pulse": {"n": "Pulse News", "u": "https://pulsenewstoday.uk", "img": "pulse-card.webp", "c": "Apps", "col": "#ff7a9a"}};
+
+  // featured game: changes every Monday, all games once each in a shuffled order, then reshuffled
+  (() => {
+    const DESC = {"getaway": "Retro arcade police chase. Dodge cops and roadblocks, pick a route at every fork and race the clock to the coast.", "gridlock": "Build a maze of towers and stop every wave before it reaches the core. Challenge and Classic modes, with bosses to beat.", "pool": "Classic 8-ball with real table physics. Line up the shot, add spin and clear the table.", "clubxi": "Take charge of a club in League Two and manage your way up: pick the team, set the tactics and follow every match live.", "poker": "Texas Hold'em tournaments against AI players. Read the table, pick your moment and go all in.", "chess": "Play chess against 100 opponents, each with their own personality and style.", "eights": "Crazy Eights with your own house rules. Six modes against AI players.", "zero": "Match the colour, shape or number and be the first to empty your hand. Includes a daily challenge.", "propertywars": "Buy, trade and build across London in a fast property card game.", "luckyseven": "Push your luck: keep drawing for points, but one duplicate and you bust.", "tosso": "A four-player shedding card game. Be first to get rid of every card.", "lastchance": "Survive the alien attack in a tense card game set in deep space.", "tilego": "Place tiles and connect five in a row before your opponent does.", "tileshift": "Rummy-style tile game against Fox, Owl and Panda. Make sets and runs to win.", "wordrush": "Six guesses to find the hidden word. A new puzzle every day.", "wordhunt": "A daily themed word search. Find every hidden word.", "wordstack": "Sort 16 words into four hidden groups. A new puzzle every day.", "wordbuild": "Make as many words as you can from seven letters. Every word must use the gold letter.", "wordcategory": "One letter, two minutes: name something in each category before time runs out.", "wordflow": "Find the theme words and the spangram that links them all.", "wordlink": "Link 16 letters into as many words as you can in 3 minutes.", "musicmix": "Retro TV-style music channels. Flick through city mixes and let the music play.", "pulse": "The day's news at a glance, all on one page."};
+    const ids = Object.keys(GAMES).sort(), N = ids.length;
+    const rng = (a) => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const raw = (c) => { const o = ids.slice(), r = rng(c * 7919 + 27); for (let i = N - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+    const order = (c) => { const o = raw(c); if (c > 0 && o[0] === raw(c - 1)[N - 1]) [o[0], o[1]] = [o[1], o[0]]; return o; };
+    const wk = (t) => Math.floor((Math.floor(t / 864e5) + 3) / 7); // weeks start Monday
+    const week = Math.max(0, wk(Date.now()) - wk(Date.UTC(2026, 11, 14))); // rotation began w/c 14 Dec 2026
+    const id = new URLSearchParams(location.search).get('feature') || order(Math.floor(week / N))[week % N];
+    const g = GAMES[id]; if (!g) return;
+    document.getElementById('heroName').textContent = g.n;
+    document.getElementById('heroDesc').textContent = DESC[id] || '';
+    const p = document.getElementById('heroPlay'); p.href = g.u; p.dataset.id = id; p.dataset.name = 'BG27 ' + g.n;
+    const im = document.getElementById('heroImg'); im.setAttribute('aria-label', g.n);
+    if (id === 'musicmix') { im.style.background = '#14101c'; im.innerHTML = document.getElementById('mmArt').innerHTML; }
+    else if (id !== 'getaway') im.style.backgroundImage = 'url(' + g.img + ')';
+    if (id !== 'getaway') { const t = document.getElementById('twist'); t.id = ''; t.textContent = g.c; t.style.borderColor = g.col; t.style.color = g.col; }
+  })();
   const TW = ['Rush Hour','Hot Pursuit','Storm','Glass Car','SWAT Day','Interceptors','Midnight Run'];
   const tw = document.getElementById('twist'); if (tw) tw.textContent = "Today's challenge: " + TW[Math.floor(Date.now() / 86400000) % TW.length];
   const day = new Date().toISOString().slice(0, 10);
