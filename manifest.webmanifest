@@ -1,0 +1,36 @@
+{
+ "name": "BG27 Claude Develops",
+ "short_name": "BG27",
+ "description": "Games, puzzles and apps designed by Bobby G",
+ "id": "/bg27-claude-develops/",
+ "start_url": "/bg27-claude-develops/",
+ "scope": "/bg27-claude-develops/",
+ "display": "standalone",
+ "background_color": "#0d0b14",
+ "theme_color": "#0d0b14",
+ "orientation": "any",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
