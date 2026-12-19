@@ -46,7 +46,24 @@ a.card:hover,a.card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 4
 .fb .msg{font-size:14.5px;color:rgba(244,241,247,.8)}.fb .msg.err{color:#ff8a8a}.fb .done{padding:18px 0 4px;font-size:16px}
 @media(max-width:560px){.fb form{grid-template-columns:1fr}}
 footer{text-align:center;margin-top:40px;color:rgba(244,241,247,.55);font-size:13px}
+.getapp{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:800 15px Inter,system-ui,sans-serif;color:#241a00;background:#ffd34d;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(255,211,77,.25)}
+.getapp:hover{filter:brightness(1.06)}.getapp[hidden]{display:none}
+.appsheet{position:fixed;inset:0;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.appsheet[hidden]{display:none}
+.appsheet .box{background:#1b1626;border:1px solid rgba(255,255,255,.14);border-radius:22px;max-width:420px;width:100%;padding:22px 20px calc(20px + env(safe-area-inset-bottom));color:#f4f1f7;text-align:left}
+.appsheet .hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}.appsheet .hd img{width:52px;height:52px;border-radius:12px}
+.appsheet h3{font-family:"Russo One",sans-serif;font-size:20px}.appsheet .hd small{display:block;color:rgba(244,241,247,.65);font-size:13px}
+.appsheet ol{padding-left:22px;line-height:1.8;font-size:15px}.appsheet b{color:#ffd34d}
+.appsheet .shr{display:inline-block;vertical-align:-4px}
+.appsheet .close{margin-top:16px;width:100%;padding:12px;border-radius:12px;border:0;background:#ffd34d;color:#241a00;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BG27">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 <div class="wrap">
@@ -54,6 +71,7 @@ footer{text-align:center;margin-top:40px;color:rgba(244,241,247,.55);font-size:1
     <div class="tag">BG27</div>
     <h1>BG27 Claude Develops</h1>
     <p class="sub">Card and board games, daily word puzzles, arcade and strategy games, football management, a music player and a news app. All designed by Bobby G.</p>
+    <button class="getapp" id="getApp" type="button">&#128242; Get the app</button>
   </header>
   <a class="arcade" href="word-arcade/" aria-label="Open BG27 Word Arcade: all seven word games">
     <span class="tiles" aria-hidden="true"><i style="background:#5ee08a">W</i><i style="background:#6aa8ff">O</i><i style="background:#f7c948">R</i><i style="background:#c08cff">D</i></span>
@@ -318,6 +336,27 @@ footer{text-align:center;margin-top:40px;color:rgba(244,241,247,.55);font-size:1
       f.outerHTML = '<p class="done">Thanks! Your feedback has been sent.</p>';
     } catch (err) { out.className = "msg err"; out.textContent = err.message === "Failed to fetch" ? "Couldn't send. Check your connection and try again." : err.message; btn.disabled = false; }
   });
+})();
+</script>
+<div class="appsheet" id="appSheet" hidden role="dialog" aria-modal="true" aria-labelledby="appSheetT"><div class="box">
+  <div class="hd"><img src="icons/icon-192.png" alt=""><div><h3 id="appSheetT">Install BG27</h3><small>Free &middot; opens full screen like an app</small></div></div>
+  <ol id="appSteps"></ol>
+  <button class="close" type="button">Got it</button>
+</div></div>
+<script>
+(()=>{const b=document.getElementById('getApp'),sh=document.getElementById('appSheet'),st=document.getElementById('appSteps');if(!b||!sh)return;let dp=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(standalone)b.hidden=true;
+const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/android/i.test(ua);
+const SHARE='<svg class="shr" width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="#ffd34d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V2M5 6l4-4 4 4"/><path d="M5 9H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg>';
+st.innerHTML=ios?'<li>Tap the <b>Share</b> button '+SHARE+' in Safari</li><li>Scroll down and tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b>. BG27 appears on your Home Screen</li>'
+ :android?'<li>Tap the <b>&#8942;</b> menu in Chrome</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>)</li><li>Tap <b>Install</b></li>'
+ :'<li>In Chrome or Edge, click the <b>install icon</b> at the right of the address bar</li><li>Or open the browser menu and choose <b>Install BG27</b></li><li>On a Mac in Safari: <b>File &rarr; Add to Dock</b></li>';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.hidden=false});
+addEventListener('appinstalled',()=>{b.hidden=true;dp=null;sh.hidden=true});
+b.addEventListener('click',async()=>{if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;return}sh.hidden=false});
+sh.addEventListener('click',e=>{if(e.target===sh||e.target.classList.contains('close'))sh.hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')sh.hidden=true});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 })();
 </script>
 </body>
